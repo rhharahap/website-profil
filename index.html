@@ -1,97 +1,567 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profil Bisnis Saya</title>
+
+<title>KITAKANIKAH | Undangan Digital Elegan</title>
+
+<meta name="description" content="KITAKANIKAH menyediakan jasa desain undangan digital pernikahan yang elegan, modern dan mudah dibagikan.">
+
+<meta name="theme-color" content="#111111">
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: Arial, sans-serif;
-  color: #1e293b;
-  background: #f8fafc;
+  background: #101010;
+  color: #f5f0e6;
+  line-height: 1.7;
 }
+
+:root {
+  --gold: #d6b875;
+  --black: #101010;
+  --dark: #191919;
+  --muted: #b5b0a5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 header {
-  background: white;
-  padding: 20px;
-  text-align: center;
-  color: #2563eb;
-  font-size: 22px;
+  background: rgba(16,16,16,.97);
+  border-bottom: 1px solid #34302a;
+  padding: 17px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 23px;
   font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--gold);
 }
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  font-size: 13px;
+  color: #eee;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
 .hero {
-  background: linear-gradient(135deg,#1d4ed8,#0f172a);
-  color: white;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 80px 20px;
+  padding: 90px 7%;
+  background:
+    radial-gradient(ellipse at top, #42351e 0%, transparent 48%),
+    linear-gradient(145deg,#171717,#090909);
 }
-.hero h1 { font-size: 38px; }
-section {
-  padding: 45px 20px;
-  text-align: center;
+
+.hero .eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 22px;
 }
-.card {
-  background: white;
-  margin: 15px auto;
-  padding: 25px;
-  border-radius: 12px;
-  max-width: 450px;
-  box-shadow: 0 3px 12px #ddd;
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 7vw, 70px);
+  font-weight: normal;
+  line-height: 1.2;
+  max-width: 850px;
 }
-button {
-  background: #2563eb;
-  color: white;
-  padding: 14px 25px;
-  border: none;
-  border-radius: 25px;
+
+.hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 24px auto 32px;
   font-size: 16px;
 }
-footer {
-  background: #0f172a;
-  color: white;
+
+.btn {
+  display: inline-block;
+  padding: 14px 27px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: #17130c;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #f0d69b;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 13px 25px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 4px;
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+section {
+  padding: 75px 7%;
+}
+
+.section-heading {
   text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.about strong {
+  color: var(--gold);
+}
+
+.services {
+  background: #171717;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 30px 24px;
+  background: #202020;
+  border: 1px solid #37322a;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.card .number {
+  font-family: Georgia,serif;
+  font-size: 35px;
+  color: var(--gold);
+}
+
+.card h3 {
+  font-family: Georgia,serif;
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.sample {
+  min-height: 290px;
   padding: 20px;
+  border: 1px solid #76623b;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,#51432b,#1b1915 75%);
+}
+
+.sample:nth-child(2) {
+  background:
+    radial-gradient(ellipse at center,#493e37,#171414 75%);
+}
+
+.sample:nth-child(3) {
+  background:
+    radial-gradient(ellipse at center,#46402c,#141414 75%);
+}
+
+.sample small {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.sample h3 {
+  font-family: Georgia,serif;
+  font-size: 29px;
+  font-weight: normal;
+  margin: 18px 0;
+}
+
+.sample p {
+  font-size: 12px;
+  color: #ddd0b8;
+}
+
+.steps {
+  background: #171717;
+}
+
+.step {
+  padding: 22px;
+  border-left: 2px solid var(--gold);
+  background: #202020;
+  margin-bottom: 15px;
+  border-radius: 0 8px 8px 0;
+}
+
+.step h3 {
+  color: var(--gold);
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cta {
+  text-align: center;
+  background: linear-gradient(135deg,#302617,#111);
+}
+
+.cta h2 {
+  font-family: Georgia,serif;
+  font-size: clamp(30px,5vw,44px);
+  font-weight: normal;
+}
+
+.cta p {
+  color: var(--muted);
+  margin: 18px auto 28px;
+}
+
+footer {
+  background: #090909;
+  border-top: 1px solid #383126;
+  padding: 30px 7%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.wa-float {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  background: #25d366;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 40px;
+  font-weight: bold;
+  z-index: 200;
+  box-shadow: 0 4px 15px #0008;
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 4%;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 65px 6%;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .btn-outline {
+    margin: 12px 0 0;
+  }
 }
 </style>
 </head>
+
 <body>
-<header>NAMA BISNIS SAYA</header>
 
-<div class="hero">
-<h1>Selamat Datang</h1>
-<p>Website resmi profil bisnis kami.</p>
-</div>
+<header>
+  <div class="logo">KITAKANIKAH</div>
 
-<section>
-<h2>Tentang Kami</h2>
-<p>Kami hadir memberikan layanan terbaik dan terpercaya.</p>
+  <nav>
+    <a href="#home">Beranda</a>
+    <a href="#about">Tentang</a>
+    <a href="#services">Layanan</a>
+    <a href="#gallery">Galeri</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="eyebrow">DIGITAL WEDDING INVITATION</div>
+
+  <h1>
+    Awali Kisah Cinta<br>
+    dengan <span>Undangan Istimewa</span>
+  </h1>
+
+  <p>
+    Wujudkan undangan pernikahan digital yang
+    elegan, modern dan berkesan.
+    Bagikan momen bahagia Anda dengan mudah
+    kepada keluarga dan orang-orang tercinta.
+  </p>
+
+  <div>
+    <a class="btn"
+       href="https://wa.me/6282277859145?text=Halo%20KITAKANIKAH%2C%20saya%20ingin%20memesan%20undangan%20digital.">
+       Pesan Sekarang
+    </a>
+
+    <a class="btn-outline" href="#gallery">
+       Lihat Desain
+    </a>
+  </div>
 </section>
 
-<section>
-<h2>Layanan Kami</h2>
-<div class="card">
-<h3>Layanan Pertama</h3>
-<p>Informasi layanan bisnis kami.</p>
-</div>
-<div class="card">
-<h3>Layanan Kedua</h3>
-<p>Produk dan layanan berkualitas untuk Anda.</p>
-</div>
+<section id="about">
+  <div class="section-heading">
+    <small>KENALI KAMI</small>
+    <h2>Tentang KITAKANIKAH</h2>
+  </div>
+
+  <div class="about">
+    <p>
+      <strong>KITAKANIKAH</strong> hadir untuk membantu
+      pasangan menciptakan undangan pernikahan digital
+      yang indah dan mudah dibagikan.
+      Kami mengutamakan desain yang menarik,
+      informasi acara yang jelas, dan pengalaman
+      undangan yang praktis bagi para tamu.
+    </p>
+  </div>
 </section>
 
-<section>
-<h2>Hubungi Kami</h2>
-<p>Silakan hubungi kami untuk informasi lebih lanjut.</p>
-<button onclick="window.open('https://wa.me/6281234567890')">
-WhatsApp Kami
-</button>
+<section class="services" id="services">
+  <div class="section-heading">
+    <small>LAYANAN KAMI</small>
+    <h2>Solusi Undangan Digital</h2>
+    <p>Pilih layanan untuk momen istimewa Anda.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Undangan Pernikahan</h3>
+      <p>
+        Undangan digital pernikahan dengan desain
+        elegan dan informasi acara lengkap.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Desain Eksklusif</h3>
+      <p>
+        Tampilan undangan modern yang dapat
+        disesuaikan dengan konsep acara Anda.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Undangan Interaktif</h3>
+      <p>
+        Undangan dengan fitur digital yang
+        memudahkan tamu memperoleh informasi acara.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Personalisasi Tamu</h3>
+      <p>
+        Undangan dapat menggunakan nama tamu
+        agar terasa lebih personal.
+      </p>
+    </div>
+
+  </div>
 </section>
+
+<section id="gallery">
+  <div class="section-heading">
+    <small>INSPIRASI DESAIN</small>
+    <h2>Galeri Undangan</h2>
+    <p>Beberapa konsep tampilan undangan digital.</p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="sample">
+      <small>THE WEDDING OF</small>
+      <h3>Romeo & Juliet</h3>
+      <p>Elegant Classic</p>
+    </div>
+
+    <div class="sample">
+      <small>THE WEDDING OF</small>
+      <h3>Adam & Hawa</h3>
+      <p>Modern Minimalist</p>
+    </div>
+
+    <div class="sample">
+      <small>THE WEDDING OF</small>
+      <h3>Raka & Cinta</h3>
+      <p>Luxury Gold</p>
+    </div>
+
+  </div>
+  <p style="text-align:center;color:#b5b0a5;font-size:12px;margin-top:18px">
+    Tampilan di atas merupakan contoh konsep desain.
+  </p>
+</section>
+
+<section class="steps">
+  <div class="section-heading">
+    <small>PROSES PEMESANAN</small>
+    <h2>Mudah dan Praktis</h2>
+  </div>
+
+  <div class="step">
+    <h3>01. Hubungi Kami</h3>
+    <p>Kirim pesan melalui WhatsApp untuk memulai pemesanan.</p>
+  </div>
+
+  <div class="step">
+    <h3>02. Pilih Desain</h3>
+    <p>Tentukan konsep dan desain undangan yang diinginkan.</p>
+  </div>
+
+  <div class="step">
+    <h3>03. Kirim Data Acara</h3>
+    <p>Berikan informasi pasangan, tanggal, lokasi dan foto.</p>
+  </div>
+
+  <div class="step">
+    <h3>04. Undangan Siap</h3>
+    <p>Periksa hasil undangan dan bagikan kepada para tamu.</p>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Jadikan Momenmu Istimewa</h2>
+
+  <p>
+    Wujudkan undangan digital impianmu bersama
+    KITAKANIKAH.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/6282277859145?text=Halo%20KITAKANIKAH%2C%20saya%20tertarik%20dengan%20layanan%20undangan%20digital.">
+     Hubungi via WhatsApp
+  </a>
+</section>
+
+</main>
 
 <footer>
-© 2026 Profil Bisnis Saya
+  <strong>KITAKANIKAH</strong>
+  <p>Undangan Digital untuk Momen Istimewa</p>
+  <p>© 2026 KITAKANIKAH. Hak cipta dilindungi.</p>
 </footer>
+
+<a class="wa-float"
+   href="https://wa.me/6282277859145?text=Halo%20KITAKANIKAH">
+   WhatsApp
+</a>
+
 </body>
 </html>
