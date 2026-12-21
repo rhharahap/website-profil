@@ -123,10 +123,23 @@ header {
   color: var(--gold);
 }
 
+
 nav {
   display: flex;
-  gap: 22px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
+
+nav::-webkit-scrollbar {
+  display: none;
+}
+
 
 nav a {
   font-size: 13px;
@@ -660,12 +673,10 @@ section {
   <div class="logo">KITAKANIKAH</div>
 
   <nav>
-    <a href="#home">Beranda</a>
-    <a href="#about">Tentang</a>
-    <a href="#services">Layanan</a>
-    <a href="#gallery">Galeri</a>
-    <a href="#contact">Kontak</a>
-  </nav><a href="#paket">Paket Harga</a>
+  <a href="#services">Layanan</a>
+  <a href="#gallery">Galeri</a>
+  <a href="#pricing">Paket Harga</a>
+</nav>
 </header>
 
 <main>
