@@ -11,6 +11,72 @@
 
 <meta name="theme-color" content="#111111">
 
+/* KATALOG PAKET KITAKANIKAH */
+.pricing {
+  background: #101010;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 22px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.price-card {
+  background: #202020;
+  border: 1px solid #55482f;
+  border-radius: 12px;
+  padding: 30px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-card.featured {
+  border: 2px solid #d6b875;
+  background: #292317;
+}
+
+.price-card h3 {
+  color: #d6b875;
+  font-family: Georgia,serif;
+  font-size: 25px;
+}
+
+.price {
+  color: #d6b875;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.price-card ul {
+  list-style: none;
+  text-align: left;
+  margin: 15px 0 25px;
+  flex: 1;
+}
+
+.price-card li {
+  color: #eee;
+  padding: 8px 0;
+  border-bottom: 1px solid #39342c;
+  font-size: 13px;
+}
+
+.price-card li::before {
+  content: "✓ ";
+  color: #d6b875;
+  font-weight: bold;
+}
+
+.price-card .btn {
+  width: 100%;
+  text-align: center;
+}
+
 <style>
 * {
   margin: 0;
@@ -378,7 +444,7 @@ footer strong {
     <a href="#services">Layanan</a>
     <a href="#gallery">Galeri</a>
     <a href="#contact">Kontak</a>
-  </nav>
+  </nav><a href="#paket">Paket Harga</a>
 </header>
 
 <main>
@@ -471,6 +537,81 @@ footer strong {
         Undangan dapat menggunakan nama tamu
         agar terasa lebih personal.
       </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="pricing" id="paket">
+
+  <div class="section-heading">
+    <small>PILIHAN PAKET</small>
+    <h2>Paket Undangan Digital</h2>
+    <p>Pilih paket terbaik untuk hari istimewa Anda.</p>
+  </div>
+
+  <div class="price-grid">
+
+    <!-- BASIC -->
+    <div class="price-card">
+      <h3>BASIC</h3>
+      <div class="price">Rp25.000</div>
+      <p>Undangan sederhana dan elegan.</p>
+
+      <ul>
+        <li>Google Maps</li>
+        <li>Countdown</li>
+        <li>Nama tamu otomatis</li>
+      </ul>
+
+      <a class="btn"
+      href="https://wa.me/6282277859145?text=Halo%20KITAKANIKAH%2C%20saya%20ingin%20memesan%20Paket%20Basic%20Rp25.000.">
+      Pesan Basic
+      </a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="price-card featured">
+      <h3>PREMIUM</h3>
+      <div class="price">Rp50.000</div>
+      <p>Undangan lebih interaktif dan menarik.</p>
+
+      <ul>
+        <li>Google Maps</li>
+        <li>Countdown</li>
+        <li>Nama tamu otomatis</li>
+        <li>Musik otomatis</li>
+        <li>Galeri foto dan video</li>
+        <li>RSVP</li>
+      </ul>
+
+      <a class="btn"
+      href="https://wa.me/6282277859145?text=Halo%20KITAKANIKAH%2C%20saya%20ingin%20memesan%20Paket%20Premium%20Rp50.000.">
+      Pesan Premium
+      </a>
+    </div>
+
+    <!-- EXCLUSIVE -->
+    <div class="price-card">
+      <h3>EXCLUSIVE</h3>
+      <div class="price">Rp100.000</div>
+      <p>Undangan digital dengan fitur lengkap.</p>
+
+      <ul>
+        <li>Google Maps</li>
+        <li>Countdown</li>
+        <li>Nama tamu otomatis</li>
+        <li>Musik otomatis</li>
+        <li>Galeri foto dan video</li>
+        <li>RSVP</li>
+        <li>Buku tamu</li>
+        <li>Amplop digital</li>
+      </ul>
+
+      <a class="btn"
+      href="https://wa.me/6282277859145?text=Halo%20KITAKANIKAH%2C%20saya%20ingin%20memesan%20Paket%20Exclusive%20Rp100.000.">
+      Pesan Exclusive
+      </a>
     </div>
 
   </div>
