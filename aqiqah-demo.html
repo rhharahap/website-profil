@@ -1,184 +1,876 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7efdf">
-<title>Undangan Aqiqah | KITAKANIKAH</title>
-<style>
-:root{--cream:#f7efdf;--paper:#fffaf0;--green:#304b3b;--gold:#bd9148;--ink:#26372c;--muted:#766d5d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}button,a{font:inherit}.cover{min-height:100svh;display:grid;place-items:center;padding:28px 18px;text-align:center;background:radial-gradient(circle at 50% 20%,#fff9e9 0,#eadcbd 58%,#c9b487 100%);position:relative;overflow:hidden}.cover:before,.cover:after{content:'✦';position:absolute;color:#bd9148;font-size:80px;opacity:.22}.cover:before{top:8%;left:8%}.cover:after{right:8%;bottom:10%}.cover-inner{width:min(100%,480px);padding:38px 24px;border:1px solid #bd9148;border-radius:180px 180px 24px 24px;background:#fffaf0d9;box-shadow:0 18px 55px #58452620}.brand{letter-spacing:3px;font-size:13px;color:var(--green);font-weight:bold}.ornament{color:var(--gold);font-size:28px;margin:10px}.cover h1{font-size:clamp(38px,10vw,58px);line-height:1.1;color:var(--green);margin:12px 0}.cover h2{font-size:22px;color:#987139;font-weight:normal}.small{font-size:13px;color:var(--muted)}.btn{display:inline-block;border:0;border-radius:28px;background:var(--green);color:white;padding:12px 24px;text-decoration:none;cursor:pointer;box-shadow:0 5px 14px #26372c22}.btn.gold{background:linear-gradient(135deg,#d9b56e,#a9782f);color:#241b0c}.invitation{display:none;animation:appear 1s ease}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}section{padding:54px 18px;text-align:center}.section-inner{max-width:680px;margin:auto}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}.section-title{font-size:clamp(28px,7vw,38px);color:var(--green);line-height:1.2;margin:8px 0 18px}.intro{background:var(--paper)}.arabic{font-size:25px;color:var(--green)}.baby-art{width:190px;height:190px;border-radius:50%;margin:24px auto 12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff 0,#f5dfbd 58%,#d4b77e 100%);border:7px solid #fff;outline:2px solid var(--gold);font-size:105px;box-shadow:0 12px 30px #4a39231c}.baby-name{font-size:clamp(30px,8vw,42px);color:var(--green);margin:8px 0}.quote{color:var(--muted);font-style:italic}.details{background:#e9e1cf}.panel{background:var(--paper);border:1px solid #dfc99f;border-radius:20px;padding:24px;margin:18px auto;box-shadow:0 10px 28px #51412612}.detail-row{padding:12px;border-bottom:1px solid #eee2ca}.detail-row:last-child{border:0}.detail-label{font-size:12px;letter-spacing:2px;color:#987139}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:20px}.time-box{background:var(--green);color:white;border-radius:12px;padding:12px 4px}.time-box strong{display:block;font-size:25px}.time-box span{font-size:11px}.gallery{background:var(--paper)}.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.gallery-item{background:#efe4ce;border:1px solid #dfc99f;border-radius:16px;padding:12px}.gallery-art{height:145px;border-radius:12px;display:grid;place-items:center;font-size:72px;background:linear-gradient(145deg,#fff8e8,#e4d1a9)}.gallery-item p{margin:8px 0 0;color:var(--green);font-size:14px}.gift{background:var(--paper)}.gift-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}.gift-card{background:#fff;border:1px solid #dfc99f;border-radius:16px;padding:20px;text-align:left;box-shadow:0 8px 22px #5141260d}.gift-card h3{color:var(--green);margin:0 0 8px}.gift-icon{font-size:30px}.gift-value{background:#f7efdf;border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}.copy-btn{border:0;border-radius:22px;background:var(--green);color:white;padding:9px 16px;cursor:pointer}.copy-btn:disabled{opacity:.45;cursor:not-allowed}.gift-note{background:#f3ead8;border-left:3px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;color:var(--muted);text-align:left;margin-top:18px}.rsvp{background:#e9e1cf}.footer{background:var(--green);color:#fffaf0;padding:38px 18px;text-align:center}.music{position:fixed;right:14px;bottom:14px;z-index:5;border:1px solid #e5c98d;border-radius:30px;background:var(--green);color:white;padding:11px 15px;box-shadow:0 5px 18px #0002;display:none}.note{font-size:12px;color:var(--muted)}@media(min-width:600px){.gallery-grid{grid-template-columns:repeat(4,1fr)}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:70px 24px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Aqiqah | KITAKANIKAH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f3e9;
+      color: #344438;
+      line-height: 1.7;
+    }
+
+    button, a {
+      font-family: inherit;
+    }
+
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      background:
+        linear-gradient(rgba(25, 45, 34, .72), rgba(25, 45, 34, .78)),
+        url('https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: #fff;
+    }
+
+    .cover-content {
+      max-width: 480px;
+      width: 100%;
+      border: 1px solid rgba(221, 190, 119, .8);
+      padding: 42px 24px;
+      background: rgba(22, 39, 29, .38);
+      border-radius: 180px 180px 18px 18px;
+    }
+
+    .cover-brand {
+      color: #e6c77f;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 8vw, 48px);
+      line-height: 1.2;
+      margin: 18px 0;
+      color: #f4dfae;
+    }
+
+    .cover p {
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .cover .baby-icon {
+      font-size: 66px;
+      margin: 18px 0;
+    }
+
+    .gold-button {
+      display: inline-block;
+      border: none;
+      background: #d9b66e;
+      color: #25382b;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .25s;
+      margin-top: 22px;
+    }
+
+    .gold-button:hover {
+      background: #f0d99f;
+      transform: translateY(-2px);
+    }
+
+    #invitation {
+      display: none;
+    }
+
+    .hero {
+      min-height: 78vh;
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(29, 51, 38, .72), rgba(29, 51, 38, .78)),
+        url('https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+    }
+
+    .hero-inner {
+      max-width: 650px;
+    }
+
+    .hero small {
+      letter-spacing: 4px;
+      color: #e6c77f;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 9vw, 62px);
+      color: #f1d99f;
+      line-height: 1.2;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 65px 20px;
+      text-align: center;
+    }
+
+    .section-inner {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: #a78343;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 6vw, 38px);
+      color: #385440;
+      margin: 10px 0 22px;
+    }
+
+    .ornament {
+      color: #bd9954;
+      font-size: 25px;
+      margin: 18px 0;
+    }
+
+    .arabic {
+      font-size: 27px;
+      line-height: 2;
+      color: #49634d;
+      margin: 20px 0;
+    }
+
+    .quote {
+      max-width: 600px;
+      margin: 25px auto;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #657466;
+    }
+
+    .event-card {
+      max-width: 570px;
+      margin: 25px auto;
+      padding: 30px 22px;
+      border: 1px solid #d9c69d;
+      border-radius: 16px;
+      background: #fffdf7;
+      box-shadow: 0 8px 25px rgba(50, 60, 40, .06);
+    }
+
+    .event-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #9b7940;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .event-detail {
+      margin: 13px 0;
+      font-size: 14px;
+    }
+
+    .event-detail strong {
+      color: #385440;
+      display: block;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+
+    .count-box {
+      background: #385440;
+      color: white;
+      border-radius: 10px;
+      min-width: 72px;
+      padding: 12px 8px;
+    }
+
+    .count-box strong {
+      display: block;
+      font-size: 23px;
+      color: #f0d99f;
+    }
+
+    .count-box span {
+      font-size: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 600px;
+      margin: 25px auto;
+    }
+
+    .gallery-item {
+      min-height: 170px;
+      border-radius: 12px;
+      background: #e9e2d1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a765f;
+      font-size: 13px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gift-card {
+      max-width: 570px;
+      margin: 18px auto;
+      padding: 25px 20px;
+      background: #fffdf7;
+      border: 1px solid #d9c69d;
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    .gift-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #98783f;
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .gift-card p {
+      font-size: 13px;
+      margin: 6px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-button {
+      margin-top: 13px;
+      border: 1px solid #a88b54;
+      color: #6c5730;
+      background: transparent;
+      border-radius: 20px;
+      padding: 8px 17px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .copy-button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .qris-image {
+      display: block;
+      max-width: 250px;
+      width: 100%;
+      margin: 15px auto;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .gift-note {
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+    }
+
+    .rsvp-card {
+      max-width: 570px;
+      margin: auto;
+      padding: 28px 20px;
+      background: #385440;
+      color: white;
+      border-radius: 16px;
+    }
+
+    .rsvp-card h2 {
+      color: #f1d99f;
+    }
+
+    .rsvp-card p {
+      font-size: 13px;
+    }
+
+    .closing {
+      padding: 60px 20px;
+      background: #263d2d;
+      color: white;
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-family: 'Playfair Display', serif;
+      color: #f1d99f;
+      font-size: 30px;
+      margin: 15px 0;
+    }
+
+    .closing p {
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 20px;
+      text-align: center;
+      background: #1c3023;
+      color: #d7c69e;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .music-button {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 10;
+      border: none;
+      border-radius: 50px;
+      padding: 11px 16px;
+      background: #d9b66e;
+      color: #263d2d;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(0,0,0,.2);
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .section {
+        padding: 52px 16px;
+      }
+
+      .gallery-item,
+      .gallery-item img {
+        min-height: 135px;
+      }
+
+      .count-box {
+        min-width: 65px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="cover" id="cover">
-  <div class="cover-inner">
-    <div class="brand">KITAKANIKAH</div>
-    <div class="small">DIGITAL INVITATION & GREETING STUDIO</div>
-    <div class="ornament">✧ ❋ ✧</div>
-    <p class="eyebrow">TASYAKURAN KELAHIRAN</p>
-    <h1>Undangan<br>Aqiqah</h1>
-    <div class="baby-art" aria-label="Ilustrasi bayi">👶🏻</div>
-    <h2>Ananda Muhammad Rafi</h2>
-    <p class="small">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-    <button class="btn gold" onclick="openInvitation()">Buka Undangan ✨</button>
-  </div>
-</div>
 
-<main class="invitation" id="invitation">
-  <section class="intro">
-    <div class="section-inner">
-      <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <p class="eyebrow">ASSALAMU’ALAIKUM WARAHMATULLAHI WABARAKATUH</p>
-      <h2 class="section-title">Dengan penuh rasa syukur</h2>
-      <p>Kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara tasyakuran aqiqah putra kami tercinta.</p>
-      <div class="baby-art">👶🏻</div>
-      <h2 class="baby-name">Ananda Muhammad Rafi</h2>
-      <p class="quote">“Semoga tumbuh menjadi anak yang saleh, sehat, berbakti kepada orang tua, serta membawa kebahagiaan.”</p>
+  <!-- HALAMAN PEMBUKA -->
+  <section class="cover" id="cover">
+    <div class="cover-content">
+      <div class="cover-brand">KITAKANIKAH</div>
+      <p>Undangan Tasyakuran Aqiqah</p>
+      <div class="baby-icon">👶🏻</div>
+      <h1 id="coverBabyName">Ananda Muhammad Rafi</h1>
+      <p>Kepada Bapak/Ibu/Saudara/i</p>
+      <p>Dengan penuh rasa syukur, kami mengundang Anda.</p>
+      <button class="gold-button" onclick="openInvitation()">Buka Undangan</button>
     </div>
   </section>
 
-  <section class="details">
-    <div class="section-inner">
-      <p class="eyebrow">MOHON KEHADIRAN</p>
-      <h2 class="section-title">Waktu & Tempat</h2>
-      <div class="panel">
-        <div class="detail-row"><div class="detail-label">HARI / TANGGAL</div><strong>Minggu, 14 Juni 2027</strong></div>
-        <div class="detail-row"><div class="detail-label">WAKTU</div><strong>10.00 WIB – Selesai</strong></div>
-        <div class="detail-row"><div class="detail-label">LOKASI</div><strong>Rumah Keluarga</strong><br><span>Silakan ganti dengan alamat acara</span></div>
-        <a class="btn gold" href="https://www.google.com/maps/search/?api=1&query=lokasi+acara" target="_blank" rel="noopener">Lihat Lokasi di Google Maps</a>
-      </div>
-      <h2 class="section-title">Menuju Hari Bahagia</h2>
-      <div class="countdown" aria-live="polite">
-        <div class="time-box"><strong id="days">0</strong><span>HARI</span></div>
-        <div class="time-box"><strong id="hours">0</strong><span>JAM</span></div>
-        <div class="time-box"><strong id="minutes">0</strong><span>MENIT</span></div>
-        <div class="time-box"><strong id="seconds">0</strong><span>DETIK</span></div>
-      </div>
-      <p class="note">Tanggal di atas masih contoh dan dapat diganti sesuai acara pelanggan.</p>
-    </div>
-  </section>
+  <!-- ISI UNDANGAN -->
+  <main id="invitation">
 
-  <section class="gallery">
-    <div class="section-inner">
-      <p class="eyebrow">MOMEN KECIL PENUH CINTA</p>
-      <h2 class="section-title">Galeri Kenangan</h2>
-      <p>Ilustrasi bayi sementara. Foto ini dapat diganti dengan foto dari keluarga pemesan.</p>
-      <div class="gallery-grid">
-        <div class="gallery-item"><div class="gallery-art">👶🏻</div><p>Senyum pertama</p></div>
-        <div class="gallery-item"><div class="gallery-art">🧸</div><p>Teman kecil</p></div>
-        <div class="gallery-item"><div class="gallery-art">🌙</div><p>Penuh doa</p></div>
-        <div class="gallery-item"><div class="gallery-art">🤍</div><p>Kasih keluarga</p></div>
+    <section class="hero">
+      <div class="hero-inner">
+        <small>UNDANGAN TASYAKURAN AQIQAH</small>
+        <div class="ornament">✦</div>
+        <p>Dengan penuh rasa syukur kepada Allah SWT</p>
+        <h1 id="heroBabyName">Ananda Muhammad Rafi</h1>
+        <p>Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara tasyakuran aqiqah putra kami.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="gift" id="kado-online">
-    <div class="section-inner">
-      <p class="eyebrow">TANDA KASIH UNTUK KELUARGA</p>
-      <h2 class="section-title">Kado Online</h2>
-      <p>Bagi keluarga dan sahabat yang ingin mengirimkan tanda kasih, dapat menggunakan pilihan di bawah ini.</p>
-      <div class="gift-grid">
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-label">BISMILLAHIRRAHMANIRRAHIM</div>
+        <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h2>Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+        <div class="ornament">❀</div>
+        <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan tasyakuran aqiqah putra kami.</p>
+        <h2 id="introBabyName">Ananda Muhammad Rafi</h2>
+        <p class="quote">"Setiap anak tergadai dengan aqiqahnya. Disembelihkan untuknya pada hari ketujuh, dicukur rambutnya, dan diberi nama."</p>
+        <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      </div>
+    </section>
+
+    <section class="section" style="background:#eee9dc;">
+      <div class="section-inner">
+        <div class="section-label">WAKTU DAN TEMPAT</div>
+        <h2>Detail Acara</h2>
+
+        <div class="event-card">
+          <h3>Tasyakuran Aqiqah</h3>
+
+          <div class="event-detail">
+            <strong>Hari dan Tanggal</strong>
+            <span id="eventDateText">Minggu, 14 Juni 2027</span>
+          </div>
+
+          <div class="event-detail">
+            <strong>Waktu</strong>
+            <span id="eventTimeText">10.00 WIB – Selesai</span>
+          </div>
+
+          <div class="event-detail">
+            <strong>Tempat</strong>
+            <span id="eventAddressText">Rumah Keluarga</span>
+          </div>
+
+          <a id="mapsButton" class="gold-button" href="https://www.google.com/maps/search/?api=1&query=lokasi+acara" target="_blank" rel="noopener">Lihat Lokasi</a>
+        </div>
+
+        <h2>Menuju Hari Bahagia</h2>
+        <div class="countdown">
+          <div class="count-box"><strong id="days">0</strong><span>Hari</span></div>
+          <div class="count-box"><strong id="hours">0</strong><span>Jam</span></div>
+          <div class="count-box"><strong id="minutes">0</strong><span>Menit</span></div>
+          <div class="count-box"><strong id="seconds">0</strong><span>Detik</span></div>
+        </div>
+        <p id="countdownMessage" class="gift-note"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-label">MOMEN BAHAGIA</div>
+        <h2>Galeri Foto</h2>
+        <p>Beberapa momen kebahagiaan keluarga kami.</p>
+
+        <div class="gallery" id="gallery">
+          <div class="gallery-item">Foto 1</div>
+          <div class="gallery-item">Foto 2</div>
+          <div class="gallery-item">Foto 3</div>
+          <div class="gallery-item">Foto 4</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#eee9dc;">
+      <div class="section-inner">
+        <div class="section-label">TANDA KASIH</div>
+        <h2>Kado Online</h2>
+        <p>Doa dan kehadiran Anda merupakan hadiah terindah bagi kami. Namun, apabila ingin memberikan tanda kasih, dapat melalui informasi berikut.</p>
+
         <div class="gift-card">
-          <div class="gift-icon">🏦</div>
           <h3>Transfer Bank</h3>
-          <p class="note">Bank tujuan</p>
-          <strong id="bankName">Akan diisi oleh pemesan</strong>
-          <div class="gift-value" id="bankAccount">Nomor rekening belum diatur</div>
-          <p class="note">Atas nama: <strong id="bankOwner">Nama pemilik rekening</strong></p>
-          <button class="copy-btn" onclick="copyGift('bankAccount')" disabled>Salin nomor rekening</button>
+          <p>Bank: <strong id="bankName">Belum diatur</strong></p>
+          <p>Nomor rekening: <strong id="bankAccount">Belum diatur</strong></p>
+          <p>Atas nama: <strong id="bankOwner">Belum diatur</strong></p>
+          <button class="copy-button" id="copyBankButton" onclick="copyGift('bankAccount')" disabled>Salin Nomor Rekening</button>
         </div>
+
         <div class="gift-card">
-          <div class="gift-icon">📱</div>
           <h3>E-Wallet</h3>
-          <p class="note">DANA / GoPay / OVO / ShopeePay</p>
-          <strong id="walletName">Akan diisi oleh pemesan</strong>
-          <div class="gift-value" id="walletNumber">Nomor e-wallet belum diatur</div>
-          <p class="note">Atas nama: <strong id="walletOwner">Nama pemilik akun</strong></p>
-          <button class="copy-btn" onclick="copyGift('walletNumber')" disabled>Salin nomor e-wallet</button>
+          <p>Jenis: <strong id="walletName">Belum diatur</strong></p>
+          <p>Nomor: <strong id="walletNumber">Belum diatur</strong></p>
+          <p>Atas nama: <strong id="walletOwner">Belum diatur</strong></p>
+          <button class="copy-button" id="copyWalletButton" onclick="copyGift('walletNumber')" disabled>Salin Nomor E-Wallet</button>
         </div>
+
         <div class="gift-card">
-          <div class="gift-icon">▦</div>
           <h3>QRIS</h3>
-          <p>Scan QRIS resmi milik keluarga untuk mengirimkan kado.</p>
-          <div class="gift-value" style="text-align:center;padding:22px">QRIS pemesan akan ditampilkan di sini</div>
-          <p class="note">QRIS asli perlu diunggah oleh pemesan. Jangan gunakan QR contoh untuk transaksi.</p>
+          <p class="gift-note" id="qrisPlaceholder">QRIS keluarga akan ditampilkan di sini.</p>
+          <img id="qrisImage" class="qris-image" alt="Kode QRIS penerima" hidden>
+          <p class="gift-note">Pastikan nama penerima sesuai sebelum melakukan pembayaran.</p>
         </div>
-        <div class="gift-card">
-          <div class="gift-icon">💌</div>
-          <h3>Konfirmasi Kado</h3>
-          <p>Setelah mengirimkan kado, tamu dapat memberi kabar kepada keluarga melalui WhatsApp.</p>
-          <a class="btn gold" href="https://wa.me/628227859145?text=Assalamu%27alaikum%2C%20saya%20sudah%20mengirimkan%20kado%20untuk%20acara%20Aqiqah%20Ananda%20Muhammad%20Rafi." target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+
+        <p class="gift-note">Terima kasih atas doa dan tanda kasih yang diberikan.</p>
+        <a id="giftWhatsappButton" class="gold-button" href="#" target="_blank" rel="noopener">Konfirmasi Kado via WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="rsvp-card">
+          <div class="section-label" style="color:#e6c77f;">KONFIRMASI KEHADIRAN</div>
+          <h2>RSVP</h2>
+          <p>Mohon konfirmasi kehadiran melalui WhatsApp agar kami dapat mempersiapkan acara dengan baik.</p>
+          <a id="rsvpButton" class="gold-button" href="#" target="_blank" rel="noopener">Konfirmasi Kehadiran</a>
         </div>
       </div>
-      <div class="gift-note"><strong>Catatan untuk demo:</strong> Data rekening, e-wallet, dan QRIS belum diisi. Saat undangan dipesan, bagian ini diganti dengan data pembayaran milik keluarga pemesan, bukan rekening KITAKANIKAH.</div>
-    </div>
-  </section>
+    </section>
 
-  <section class="rsvp">
-    <div class="section-inner">
-      <p class="eyebrow">KONFIRMASI KEHADIRAN</p>
-      <h2 class="section-title">Kami Menantikan Kehadiran Anda</h2>
-      <p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-      <a class="btn" href="https://wa.me/628227859145?text=Assalamu%27alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20pada%20acara%20Aqiqah%20Ananda%20Muhammad%20Rafi." target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
-    </div>
-  </section>
-  <footer class="footer">
-    <div class="arabic">جَزَاكُمُ اللَّهُ خَيْرًا</div>
-    <h2>Terima Kasih</h2>
-    <p>Atas doa dan kehadiran Bapak/Ibu/Saudara/i.</p>
-    <strong>KITAKANIKAH</strong><br><small>Digital Invitation & Greeting Studio</small>
-  </footer>
-</main>
+    <section class="closing">
+      <div class="ornament">✦</div>
+      <h2>Terima Kasih</h2>
+      <p>Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
+      <p style="margin-top:20px;">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <h2 id="closingBabyName">Ananda Muhammad Rafi</h2>
+      <p>Keluarga Besar</p>
+    </section>
 
-<button class="music" id="musicButton" onclick="toggleMusic()">♫ Musik: Mati</button>
-<script>
-// Tanggal contoh acara. Ganti sesuai pesanan pelanggan.
-const eventDate = new Date('2027-06-14T10:00:00+07:00').getTime();
-function updateCountdown(){
-  const distance = eventDate - Date.now();
-  if(distance <= 0){ ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='0'); return; }
-  document.getElementById('days').textContent=Math.floor(distance/86400000);
-  document.getElementById('hours').textContent=Math.floor(distance%86400000/3600000);
-  document.getElementById('minutes').textContent=Math.floor(distance%3600000/60000);
-  document.getElementById('seconds').textContent=Math.floor(distance%60000/1000);
-}
-updateCountdown(); setInterval(updateCountdown,1000);
+    <footer class="footer">
+      <span>KITAKANIKAH</span> · UNDANGAN DIGITAL
+    </footer>
 
-// Musik instrumental orisinal sederhana dibuat dengan Web Audio API.
-// Browser baru mengizinkan audio setelah pengunjung menekan tombol.
-let audioContext=null, musicTimer=null, musicPlaying=false, noteIndex=0;
-const melody=[392,440,523.25,440,349.23,392,440,392,329.63,392,440,523.25,440,392,349.23,329.63];
-function playNote(){
-  if(!audioContext || !musicPlaying) return;
-  const now=audioContext.currentTime, freq=melody[noteIndex%melody.length]; noteIndex++;
-  const osc=audioContext.createOscillator(), gain=audioContext.createGain();
-  osc.type='sine'; osc.frequency.value=freq;
-  gain.gain.setValueAtTime(0.0001,now); gain.gain.exponentialRampToValueAtTime(0.055,now+0.04); gain.gain.exponentialRampToValueAtTime(0.0001,now+0.75);
-  osc.connect(gain); gain.connect(audioContext.destination); osc.start(now); osc.stop(now+0.8);
-}
-async function toggleMusic(){
-  const button=document.getElementById('musicButton');
-  if(!audioContext){ const AudioCtx=window.AudioContext||window.webkitAudioContext; if(!AudioCtx){button.textContent='Audio tidak didukung';return;} audioContext=new AudioCtx(); }
-  if(audioContext.state==='suspended') await audioContext.resume();
-  musicPlaying=!musicPlaying;
-  if(musicPlaying){playNote();musicTimer=setInterval(playNote,850);button.textContent='♫ Musik: Nyala';}
-  else{clearInterval(musicTimer);button.textContent='♫ Musik: Mati';}
-}
-function copyGift(elementId){
-  const value=document.getElementById(elementId).textContent.trim();
-  if(!value || value.includes('belum diatur')){alert('Nomor pembayaran belum diatur oleh pemesan.');return;}
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(value).then(()=>alert('Nomor berhasil disalin.')).catch(()=>alert('Tidak dapat menyalin. Silakan salin manual.'));
-  }else{alert('Silakan salin nomor secara manual.');}
-}
-function openInvitation(){
-  document.getElementById('cover').style.display='none';
-  document.getElementById('invitation').style.display='block';
-  document.getElementById('musicButton').style.display='block';
-  window.scrollTo(0,0);
-  toggleMusic();
-}
-</script>
+  </main>
+
+  <button class="music-button" id="musicButton" onclick="toggleMusic()">♫ Musik: Mati</button>
+
+  <script>
+    // ==================================================
+    // PENGATURAN DATA UNDANGAN
+    // UBAH DATA PELANGGAN HANYA DI BAGIAN INI
+    // ==================================================
+
+    const dataUndangan = {
+      namaBayi: "Ananda Muhammad Rafi",
+
+      // Format tanggal: TAHUN-BULAN-TANGGAL
+      tanggal: "2027-06-14",
+
+      // Jam acara format 24 jam
+      jam: "10:00",
+
+      waktuTampil: "10.00 WIB – Selesai",
+
+      alamat: "Rumah Keluarga",
+
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=lokasi+acara",
+
+      // Data rekening bank
+      bankName: "",
+      bankAccount: "",
+      bankOwner: "",
+
+      // Data e-wallet
+      walletName: "",
+      walletNumber: "",
+      walletOwner: "",
+
+      // Nama file foto QRIS yang sudah diunggah ke GitHub.
+      // Contoh: "qris-pemesan.jpg"
+      // Kosongkan jika belum ada.
+      qrisImage: "",
+
+      // Nomor WhatsApp keluarga/penerima konfirmasi.
+      // Gunakan kode negara, tanpa tanda + atau angka 0 di depan.
+      // Contoh nomor Indonesia: 6281234567890
+      whatsapp: "628227859145",
+
+      // Foto galeri. Isi dengan nama file yang sudah diunggah.
+      // Contoh: "foto-bayi-1.jpg"
+      gallery: [
+        "",
+        "",
+        "",
+        ""
+      ]
+    };
+
+    // ==================================================
+    // MENAMPILKAN DATA UNDANGAN
+    // BAGIAN INI TIDAK PERLU DIUBAH
+    // ==================================================
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value || "-";
+    }
+
+    function formatTanggal(tanggal) {
+      const date = new Date(tanggal + "T12:00:00+07:00");
+
+      return new Intl.DateTimeFormat("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Jakarta"
+      }).format(date);
+    }
+
+    function setupInvitation() {
+      const nama = dataUndangan.namaBayi;
+
+      setText("coverBabyName", nama);
+      setText("heroBabyName", nama);
+      setText("introBabyName", nama);
+      setText("closingBabyName", nama);
+
+      setText("eventDateText", formatTanggal(dataUndangan.tanggal));
+      setText("eventTimeText", dataUndangan.waktuTampil);
+      setText("eventAddressText", dataUndangan.alamat);
+
+      document.getElementById("mapsButton").href =
+        dataUndangan.mapsUrl || "#";
+
+      setText("bankName", dataUndangan.bankName || "Belum diatur");
+      setText("bankAccount", dataUndangan.bankAccount || "Belum diatur");
+      setText("bankOwner", dataUndangan.bankOwner || "Belum diatur");
+
+      setText("walletName", dataUndangan.walletName || "Belum diatur");
+      setText("walletNumber", dataUndangan.walletNumber || "Belum diatur");
+      setText("walletOwner", dataUndangan.walletOwner || "Belum diatur");
+
+      document.getElementById("copyBankButton").disabled =
+        !dataUndangan.bankAccount;
+
+      document.getElementById("copyWalletButton").disabled =
+        !dataUndangan.walletNumber;
+
+      const qris = document.getElementById("qrisImage");
+      const qrisPlaceholder = document.getElementById("qrisPlaceholder");
+
+      if (dataUndangan.qrisImage) {
+        qris.src = dataUndangan.qrisImage;
+        qris.hidden = false;
+        qrisPlaceholder.hidden = true;
+      } else {
+        qris.hidden = true;
+        qrisPlaceholder.hidden = false;
+      }
+
+      // Galeri foto
+      const gallery = document.getElementById("gallery");
+
+      gallery.innerHTML = "";
+
+      dataUndangan.gallery.forEach((foto, index) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+
+        if (foto) {
+          const img = document.createElement("img");
+          img.src = foto;
+          img.alt = "Foto kenangan " + (index + 1);
+          item.appendChild(img);
+        } else {
+          item.textContent = "Foto " + (index + 1);
+        }
+
+        gallery.appendChild(item);
+      });
+
+      // Tombol WhatsApp
+      const nomorWA = dataUndangan.whatsapp.replace(/\D/g, "");
+      const pesanRSVP =
+        "Assalamu'alaikum, saya ingin mengonfirmasi kehadiran pada acara aqiqah " +
+        nama + ".";
+
+      const pesanKado =
+        "Assalamu'alaikum, saya ingin mengonfirmasi pemberian kado untuk acara aqiqah " +
+        nama + ".";
+
+      document.getElementById("rsvpButton").href =
+        "https://wa.me/" + nomorWA + "?text=" +
+        encodeURIComponent(pesanRSVP);
+
+      document.getElementById("giftWhatsappButton").href =
+        "https://wa.me/" + nomorWA + "?text=" +
+        encodeURIComponent(pesanKado);
+    }
+
+    // ==================================================
+    // HITUNG MUNDUR
+    // ==================================================
+
+    function updateCountdown() {
+      const eventDate = new Date(
+        dataUndangan.tanggal + "T" + dataUndangan.jam + ":00+07:00"
+      ).getTime();
+
+      const now = Date.now();
+      const distance = eventDate - now;
+
+      if (distance <= 0) {
+        setText("days", "0");
+        setText("hours", "0");
+        setText("minutes", "0");
+        setText("seconds", "0");
+
+        setText(
+          "countdownMessage",
+          "Acara telah dimulai atau telah selesai. Terima kasih."
+        );
+
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
+      );
+      const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+      );
+
+      setText("days", days);
+      setText("hours", hours);
+      setText("minutes", minutes);
+      setText("seconds", seconds);
+
+      setText("countdownMessage", "Kami menantikan kehadiran Anda.");
+    }
+
+    // ==================================================
+    // SALIN NOMOR REKENING / E-WALLET
+    // ==================================================
+
+    async function copyGift(elementId) {
+      const value = document.getElementById(elementId).textContent;
+
+      if (!value || value === "Belum diatur") {
+        alert("Data belum diisi.");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(value);
+        alert("Nomor berhasil disalin.");
+      } catch (error) {
+        alert("Gagal menyalin. Silakan salin nomor secara manual.");
+      }
+    }
+
+    // ==================================================
+    // MUSIK LATAR SEDERHANA
+    // Melodi asli menggunakan Web Audio API
+    // ==================================================
+
+    let audioContext = null;
+    let musicTimer = null;
+    let musicPlaying = false;
+    let noteIndex = 0;
+
+    const melody = [
+      392, 440, 494, 440,
+      392, 330, 349, 392,
+      440, 494, 523, 494,
+      440, 392, 349, 330
+    ];
+
+    function playNote(frequency) {
+      if (!audioContext) return;
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.045,
+        audioContext.currentTime + 0.08
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 0.65
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.7);
+    }
+
+    async function toggleMusic() {
+      const button = document.getElementById("musicButton");
+
+      if (musicPlaying) {
+        clearInterval(musicTimer);
+        musicPlaying = false;
+        button.textContent = "♫ Musik: Mati";
+        return;
+      }
+
+      try {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+          alert("Browser tidak mendukung pemutar musik ini.");
+          return;
+        }
+
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+          await audioContext.resume();
+        }
+
+        musicPlaying = true;
+        button.textContent = "♫ Musik: Nyala";
+
+        playNote(melody[noteIndex]);
+
+        musicTimer = setInterval(() => {
+          noteIndex = (noteIndex + 1) % melody.length;
+          playNote(melody[noteIndex]);
+        }, 650);
+
+      } catch (error) {
+        alert("Musik tidak dapat diputar pada perangkat ini.");
+      }
+    }
+
+    // ==================================================
+    // BUKA UNDANGAN
+    // ==================================================
+
+    function openInvitation() {
+      document.getElementById("cover").style.display = "none";
+      document.getElementById("invitation").style.display = "block";
+      document.getElementById("musicButton").style.display = "block";
+
+      window.scrollTo(0, 0);
+
+      toggleMusic();
+    }
+
+    // Jalankan pengaturan saat halaman dibuka
+    setupInvitation();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
 </body>
 </html>
