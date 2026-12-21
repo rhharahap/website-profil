@@ -429,7 +429,86 @@ footer strong {
   .btn-outline {
     margin: 12px 0 0;
   }
+
+/* PERBAIKAN KATALOG KITAKANIKAH */
+.pricing {
+  padding: 45px 5%;
+  background: #101010;
 }
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 25px auto;
+  align-items: stretch;
+}
+
+.price-card {
+  width: 100%;
+  min-width: 0;
+  padding: 25px 18px;
+  border-radius: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.price-card h3 {
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.price {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.price-card p {
+  font-size: 15px;
+}
+
+.price-card ul {
+  padding: 0;
+  margin: 15px 0;
+}
+
+.price-card li {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.price-card .btn {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+    gap: 20px;
+  }
+
+  .price-card {
+    padding: 28px 22px;
+  }
+
+  .price-card h3 {
+    font-size: 25px;
+  }
+
+  .price {
+    font-size: 28px;
+  }
+
+  .price-card li {
+    font-size: 15px;
+  }
+}
+
 </style>
 </head>
 
