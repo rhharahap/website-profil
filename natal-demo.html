@@ -2347,66 +2347,9 @@ onclick="openGift()">
 </footer>
 
 <script>
+"use strict";
 
-// ========================
-// ANIMASI SALJU
-// ========================
-
-const canvas = document.getElementById("snow");
-const ctx = canvas.getContext("2d");
-
-let flakes = [];
-
-function resize() {
-
-canvas.width = canvas.clientWidth;
-canvas.height = canvas.clientHeight;
-
-flakes = Array.from({length:100}, () => ({
-x:Math.random()*canvas.width,
-y:Math.random()*canvas.height,
-r:Math.random()*3+1,
-speed:Math.random()*1.5+.5,
-drift:Math.random()*.8-.4
-}));
-
-}
-
-function snow() {
-
-ctx.clearRect(0,0,canvas.width,canvas.height);
-
-flakes.forEach(f => {
-
-ctx.beginPath();
-ctx.fillStyle="rgba(255,255,255,.8)";
-ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-ctx.fill();
-
-f.y += f.speed;
-f.x += f.drift;
-
-if(f.y>canvas.height) {
-f.y=-5;
-f.x=Math.random()*canvas.width;
-}
-
-if(f.x>canvas.width) f.x=0;
-if(f.x<0) f.x=canvas.width;
-
-});
-
-requestAnimationFrame(snow);
-
-}
-
-window.addEventListener("resize",resize);
-resize();
-snow();
-
-// ========================
-// PENGATURAN KARTU DARI TAUTAN
-// ========================
+// Data personal dari parameter tautan
 const params = new URLSearchParams(window.location.search);
 const getParam = (key) => (params.get(key) || "").trim();
 const setText = (id, value) => {
@@ -2417,16 +2360,11 @@ const recipientName = getParam("untuk") || "Keluarga dan sahabat terkasih";
 const familyName = getParam("keluarga");
 const senderName = getParam("dari");
 const customMessage = getParam("pesan");
-
-if (getParam("untuk")) {
-  document.title = "Ucapan Natal untuk " + recipientName + " | KITAKANIKAH";
-}
+if (getParam("untuk")) document.title = "Ucapan Natal untuk " + recipientName + " | KITAKANIKAH";
 if (senderName) setText("senderGreeting", "Dengan kasih, " + senderName);
 if (customMessage) setText("customGreeting", customMessage);
 
-// ========================
-// ANIMASI SALJU
-// ========================
+// Animasi salju
 const canvas = document.getElementById("snow");
 const ctx = canvas ? canvas.getContext("2d") : null;
 let flakes = [];
@@ -2434,149 +2372,121 @@ function resize() {
   if (!canvas || !ctx) return;
   canvas.width = canvas.clientWidth;
   canvas.height = canvas.clientHeight;
-  flakes = Array.from({length: 85}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 2.5 + .7,
-    speed: Math.random() * 1.4 + .45,
-    drift: Math.random() * .7 - .35
+  flakes = Array.from({length:85}, () => ({
+    x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+    r:Math.random()*2.5+.7, speed:Math.random()*1.4+.45,
+    drift:Math.random()*.7-.35
   }));
 }
 function snow() {
   if (!canvas || !ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   flakes.forEach(f => {
-    ctx.beginPath();
-    ctx.fillStyle = "rgba(255,255,255,.8)";
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fill();
-    f.y += f.speed;
-    f.x += f.drift;
-    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-    if (f.x > canvas.width) f.x = 0;
-    if (f.x < 0) f.x = canvas.width;
+    ctx.beginPath(); ctx.fillStyle="rgba(255,255,255,.8)";
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+    f.y += f.speed; f.x += f.drift;
+    if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width;}
+    if(f.x>canvas.width)f.x=0;
+    if(f.x<0)f.x=canvas.width;
   });
   requestAnimationFrame(snow);
 }
-window.addEventListener("resize", resize);
+window.addEventListener("resize",resize);
 resize();
 snow();
 
-// ========================
-// UCAPAN NATAL
-// ========================
-let greetingOpened = false;
+// Efek ornamen
+function launchOrnaments(total) {
+  const symbols=["✨","⭐","🎄","🔴","🟡","❄️","🎁","🌟"];
+  for(let i=0;i<total;i++) {
+    setTimeout(() => {
+      const item=document.createElement("div");
+      item.className="magic";
+      item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      item.style.left=Math.random()*100+"vw";
+      item.style.top=(45+Math.random()*40)+"vh";
+      item.style.setProperty("--x",(Math.random()*400-200)+"px");
+      item.style.setProperty("--y",(-150-Math.random()*450)+"px");
+      document.body.appendChild(item);
+      setTimeout(()=>item.remove(),3100);
+    },i*35);
+  }
+}
+
+// Tombol buka ucapan
+let greetingOpened=false;
 function openGreeting() {
-  if (greetingOpened) return;
-  greetingOpened = true;
-  document.getElementById("greeting").classList.add("show");
-  document.getElementById("openGreeting").textContent = "✨ UCAPAN TELAH DIBUKA";
+  if(greetingOpened)return;
+  const greeting=document.getElementById("greeting");
+  const button=document.getElementById("openGreeting");
+  if(!greeting || !button)return;
+  greetingOpened=true;
+  greeting.classList.add("show");
+  button.textContent="✨ UCAPAN TELAH DIBUKA";
   launchOrnaments(55);
 }
 
-// ========================
-// ORNAMEN NATAL
-// ========================
-function launchOrnaments(total) {
-  const symbols = ["✨","⭐","🎄","🔴","🟡","❄️","🎁","🌟"];
-  for (let i = 0; i < total; i++) {
-    setTimeout(() => {
-      const item = document.createElement("div");
-      item.className = "magic";
-      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      item.style.left = Math.random() * 100 + "vw";
-      item.style.top = (45 + Math.random() * 40) + "vh";
-      item.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
-      item.style.setProperty("--y", (-150 - Math.random() * 450) + "px");
-      document.body.appendChild(item);
-      setTimeout(() => item.remove(), 3100);
-    }, i * 35);
-  }
-}
-
-// ========================
-// KADO NATAL
-// ========================
-let giftOpened = false;
+// Tombol buka hadiah
+let giftOpened=false;
 function openGift() {
-  if (giftOpened) return;
-  giftOpened = true;
-  document.getElementById("giftBox").classList.add("opened");
-  setText("recipientGreeting", "Selamat Natal untuk " + recipientName + "!");
-  setText("familyGreeting", familyName ? "Khusus untuk " + familyName + "." : "");
-  document.getElementById("giftInfo").classList.add("show");
-  document.getElementById("openGiftButton").textContent = "💝 HADIAH TELAH DIBUKA";
+  if(giftOpened)return;
+  const box=document.getElementById("giftBox");
+  const info=document.getElementById("giftInfo");
+  const button=document.getElementById("openGiftButton");
+  if(!box || !info || !button)return;
+  giftOpened=true;
+  box.classList.add("opened");
+  setText("recipientGreeting","Selamat Natal untuk "+recipientName+"!");
+  setText("familyGreeting",familyName ? "Khusus untuk "+familyName+"." : "");
+  info.classList.add("show");
+  button.textContent="💝 HADIAH TELAH DIBUKA";
   launchOrnaments(60);
 }
 
-// ========================
-// TAMPILKAN METODE HADIAH
-// ========================
+// Metode pengiriman hadiah
 function showPayments() {
-  const bank = getParam("bank");
-  const account = getParam("rek");
-  const bankOwner = getParam("pemilik");
-  const wallet = getParam("wallet");
-  const walletNumber = getParam("nomor");
-  const walletOwner = getParam("walletOwner");
-  const qris = getParam("qris");
-  const wa = getParam("wa").replace(/[^0-9]/g, "");
-
-  const hasBank = !!(bank && account && bankOwner);
-  const hasWallet = !!(wallet && walletNumber && walletOwner);
-  const hasQris = !!qris;
-  document.getElementById("bankCard").hidden = !hasBank;
-  document.getElementById("walletCard").hidden = !hasWallet;
-  document.getElementById("qrisCard").hidden = !hasQris;
-  document.getElementById("paymentUnavailable").hidden = hasBank || hasWallet || hasQris;
-  document.getElementById("whatsappCard").hidden = !/^62[0-9]{8,13}$/.test(wa);
-
-  if (hasBank) {
-    setText("bankName", bank);
-    setText("bankNumber", account);
-    setText("bankOwner", bankOwner);
-  }
-  if (hasWallet) {
-    setText("walletName", wallet);
-    setText("walletNumber", walletNumber);
-    setText("walletOwner", walletOwner);
-  }
-  if (hasQris) {
-    const img = document.getElementById("qrisImage");
-    img.src = qris;
-    img.onerror = () => {
-      document.getElementById("qrisCard").hidden = true;
-      document.getElementById("paymentUnavailable").hidden = false;
-      document.getElementById("paymentUnavailable").querySelector("p").textContent =
-        "Gambar QRIS tidak dapat dimuat. Silakan hubungi pengirim kartu untuk informasi hadiah.";
+  const bank=getParam("bank"), account=getParam("rek"), bankOwner=getParam("pemilik");
+  const wallet=getParam("wallet"), walletNumber=getParam("nomor"), walletOwner=getParam("walletOwner");
+  const qris=getParam("qris");
+  const wa=getParam("wa").replace(/[^0-9]/g,"");
+  const hasBank=!!(bank&&account&&bankOwner);
+  const hasWallet=!!(wallet&&walletNumber&&walletOwner);
+  const hasQris=!!qris;
+  document.getElementById("bankCard").hidden=!hasBank;
+  document.getElementById("walletCard").hidden=!hasWallet;
+  document.getElementById("qrisCard").hidden=!hasQris;
+  document.getElementById("paymentUnavailable").hidden=hasBank||hasWallet||hasQris;
+  document.getElementById("whatsappCard").hidden=!/^62[0-9]{8,13}$/.test(wa);
+  if(hasBank){setText("bankName",bank);setText("bankNumber",account);setText("bankOwner",bankOwner);}
+  if(hasWallet){setText("walletName",wallet);setText("walletNumber",walletNumber);setText("walletOwner",walletOwner);}
+  if(hasQris){
+    const img=document.getElementById("qrisImage");
+    img.onerror=()=>{
+      document.getElementById("qrisCard").hidden=true;
+      document.getElementById("paymentUnavailable").hidden=false;
+      document.getElementById("paymentUnavailable").querySelector("p").textContent="Gambar QRIS tidak dapat dimuat. Silakan hubungi pengirim kartu.";
     };
+    img.src=qris;
   }
-  if (/^62[0-9]{8,13}$/.test(wa)) {
-    const message = "Halo, saya ingin mengonfirmasi pengiriman hadiah Natal untuk " +
-      recipientName + ". Terima kasih.";
-    document.getElementById("confirmWhatsApp").href =
-      "https://wa.me/" + wa + "?text=" + encodeURIComponent(message);
+  if(/^62[0-9]{8,13}$/.test(wa)){
+    const message="Halo, saya ingin mengonfirmasi pengiriman hadiah Natal untuk "+recipientName+". Terima kasih.";
+    document.getElementById("confirmWhatsApp").href="https://wa.me/"+wa+"?text="+encodeURIComponent(message);
   }
-
-  const section = document.getElementById("paymentSection");
+  const section=document.getElementById("paymentSection");
   section.classList.add("show");
-  section.scrollIntoView({behavior:"smooth", block:"start"});
+  section.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-// ========================
-// SALIN NOMOR REKENING / E-WALLET
-// ========================
+// Salin nomor rekening / e-wallet
 function copyText(elementId) {
-  const el = document.getElementById(elementId);
-  const value = el ? el.textContent.trim() : "";
-  if (!value) return;
-  if (navigator.clipboard && window.isSecureContext) {
+  const el=document.getElementById(elementId);
+  const value=el ? el.textContent.trim() : "";
+  if(!value)return;
+  if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(value)
-      .then(() => alert("Nomor berhasil disalin!"))
-      .catch(() => alert("Silakan salin nomor ini: " + value));
-  } else {
-    alert("Salin nomor berikut: " + value);
-  }
+      .then(()=>alert("Nomor berhasil disalin!"))
+      .catch(()=>alert("Silakan salin nomor ini: "+value));
+  } else alert("Salin nomor berikut: "+value);
 }
 </script>
 
