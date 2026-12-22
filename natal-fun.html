@@ -116,6 +116,7 @@ button:hover,.share:hover{transform:translateY(-2px)}
     <img class="qris-image" id="qrisImage" alt="QRIS penerima">
     <p class="qris-note" id="qrisNote">QRIS penerima akan ditampilkan di sini.</p>
   </div>
+  <a id="giftConfirm" class="copy-money" style="display:none;text-align:center;text-decoration:none" target="_blank" rel="noopener">💌 Konfirmasi hadiah melalui WhatsApp</a>
   <p class="money-thanks">Thank You & Merry Christmas! ❤️</p>
   <p class="intro">Semoga kebaikan yang dibagikan kembali menjadi sukacita berlipat ganda.</p>
   <p class="money-setup">Catatan: detail pembayaran perlu diisi oleh pemilik undangan. KITAKANIKAH tidak menerima atau menahan dana.</p>
@@ -142,6 +143,8 @@ openBtn.addEventListener("click",()=>{
 
 const moneySection=document.getElementById("moneyGifts");
 const paymentParams={
+const giftWa=(params.get("wa")||"").replace(/[^0-9]/g,"");
+if(/^62[0-9]{8,13}$/.test(giftWa)){const a=document.getElementById("giftConfirm");a.href="https://wa.me/"+giftWa+"?text="+encodeURIComponent("Halo, saya ingin mengonfirmasi pengiriman hadiah Natal. Terima kasih.");a.style.display="block";}
  bankName:params.get("bank")||"",
  bankNumber:params.get("rek")||"",
  bankOwner:params.get("pemilik")||"",
