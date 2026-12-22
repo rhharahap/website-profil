@@ -1128,6 +1128,279 @@ footer {
   }
 }
 
+  
+/* =========================================
+   ROYAL CHRISTMAS TREE — LUXURY EDITION
+========================================= */
+
+/* Area pohon */
+.tree {
+  width: 300px !important;
+  height: 390px !important;
+  margin: 12px auto 10px !important;
+  transform: scale(.92) !important;
+  filter:
+    drop-shadow(0 15px 18px #0009)
+    drop-shadow(0 0 28px #d9b66b65) !important;
+}
+
+/* Cahaya di belakang pohon */
+.tree::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 340px;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    #e9c87530 0%,
+    #e9c87512 45%,
+    transparent 72%
+  );
+  filter: blur(15px);
+  z-index: 0;
+}
+
+/* Bintang puncak */
+.tree .star {
+  top: -2px;
+  font-size: 58px;
+  color: #ffe8a3;
+  z-index: 10;
+  text-shadow:
+    0 0 8px #fff2c4,
+    0 0 20px #f6d477,
+    0 0 42px #d9a943;
+  animation: royalStar 2s ease-in-out infinite alternate;
+}
+
+/* Bentuk dahan pohon yang lebih rimbun */
+.tree .layer {
+  border: 0 !important;
+  width: 0;
+  height: 0;
+  background:
+    linear-gradient(
+      115deg,
+      #0b3826 0%,
+      #246b43 28%,
+      #12452e 58%,
+      #082b1d 100%
+    );
+  filter: drop-shadow(0 7px 5px #03170f);
+  z-index: 2;
+  clip-path: polygon(
+    50% 0%,
+    61% 17%,
+    72% 27%,
+    84% 42%,
+    100% 65%,
+    89% 69%,
+    95% 77%,
+    78% 81%,
+    88% 91%,
+    50% 100%,
+    12% 91%,
+    22% 81%,
+    5% 77%,
+    11% 69%,
+    0% 65%,
+    16% 42%,
+    28% 27%,
+    39% 17%
+  );
+}
+
+/* Lapisan atas */
+.tree .layer.one {
+  top: 35px !important;
+  left: 50%;
+  width: 132px;
+  height: 125px;
+  background: linear-gradient(
+    120deg,
+    #32794e,
+    #185335 55%,
+    #0b3423
+  );
+}
+
+/* Lapisan tengah */
+.tree .layer.two {
+  top: 112px !important;
+  left: 50%;
+  width: 220px;
+  height: 155px;
+  background: linear-gradient(
+    115deg,
+    #286b43,
+    #174c31 48%,
+    #0a3020
+  );
+}
+
+/* Lapisan bawah */
+.tree .layer.three {
+  top: 208px !important;
+  left: 50%;
+  width: 290px;
+  height: 170px;
+  background: linear-gradient(
+    115deg,
+    #205c39,
+    #12442c 52%,
+    #082b1d
+  );
+}
+
+/* Garis pita emas pada tiap lapisan */
+.tree .layer::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 30%;
+  left: 12%;
+  bottom: 8%;
+  border-bottom: 2px solid #e7c778;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 5px #f5d98b);
+  opacity: .85;
+}
+
+/* Batang pohon */
+.tree .trunk {
+  width: 43px;
+  height: 48px;
+  bottom: -2px;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #482918,
+    #a16d3e,
+    #54301d
+  );
+  border: 1px solid #d5ad66;
+  border-radius: 3px;
+}
+
+/* Lampu pohon */
+.tree .lights {
+  inset: 35px 18px 30px;
+  z-index: 6;
+}
+
+.tree .light {
+  width: 10px;
+  height: 10px;
+  background: #fff0b7;
+  border-radius: 50%;
+  box-shadow:
+    0 0 7px 3px #ffe7a1,
+    0 0 17px 5px #e9bd5b;
+  animation: royalLights 1.8s ease-in-out infinite alternate;
+}
+
+.tree .light:nth-child(2n) {
+  animation-delay: .5s;
+}
+
+.tree .light:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+/* Bola Natal emas */
+.tree .ornament {
+  z-index: 8;
+  font-size: 0 !important;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff5cb,
+    #e8c46c 35%,
+    #a97827 80%
+  );
+  border: 1px solid #fff0b5;
+  box-shadow:
+    0 0 9px #e9c87590,
+    inset -2px -3px 4px #754d17;
+  animation: royalBauble 3s ease-in-out infinite;
+}
+
+.tree .ornament::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff8db;
+  top: 3px;
+  left: 3px;
+}
+
+.tree > .ornament:nth-of-type(7) {
+  top: 112px;
+  left: 82px;
+}
+
+.tree > .ornament:nth-of-type(8) {
+  top: 165px;
+  right: 65px;
+  animation-delay: .6s;
+}
+
+.tree > .ornament:nth-of-type(9) {
+  top: 255px;
+  left: 48px;
+  animation-delay: 1s;
+}
+
+.tree > .ornament:nth-of-type(10) {
+  top: 300px;
+  right: 52px;
+  animation-delay: 1.4s;
+}
+
+/* Animasi eksklusif */
+@keyframes royalStar {
+  from {
+    transform: translateX(-50%) scale(.92);
+    filter: brightness(.9);
+  }
+  to {
+    transform: translateX(-50%) scale(1.12);
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes royalLights {
+  from {
+    opacity: .55;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes royalBauble {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Penyesuaian HP */
+@media (max-width: 600px) {
+  .tree {
+    transform: scale(.76) !important;
+    margin-top: -20px !important;
+    margin-bottom: -35px !important;
+  }
+}
+
 </style>
 </head>
 
