@@ -1,1 +1,97 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b51f32">
+<title>Merry Christmas Fun | KITAKANIKAH</title>
+<style>
+:root{--red:#b51f32;--deep:#741526;--green:#176344;--cream:#fff8e9;--gold:#ffd36a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#326b50,#102d25 65%,#081c18);color:var(--cream);font-family:Arial,sans-serif;overflow-x:hidden}
+.scene{min-height:100svh;display:grid;place-items:center;padding:34px 16px;position:relative;overflow:hidden}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:relative;z-index:1;width:min(100%,520px);padding:30px 22px 28px;text-align:center;background:linear-gradient(155deg,#fffdf4,#f7e8ca);color:#26382d;border:5px solid var(--gold);outline:2px solid #fff2c2;outline-offset:5px;border-radius:28px;box-shadow:0 25px 70px #0008}
+.brand{font-size:11px;letter-spacing:4px;font-weight:800;color:var(--green)}
+h1{font-family:Georgia,serif;font-size:clamp(42px,10vw,64px);line-height:1;margin:18px 0 8px;color:var(--red);text-shadow:2px 3px 0 #f5d9a2}
+.tagline{margin:0;color:#526254}
+.characters{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px 0;font-size:clamp(48px,13vw,76px)}
+.characters span{display:inline-block;animation:bob 2s ease-in-out infinite}
+.characters span:nth-child(2){animation-delay:.3s}.characters span:nth-child(3){animation-delay:.6s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.garland{height:7px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--gold) 14px 28px,var(--green) 28px 42px);margin:20px 0}
+.message{display:none;margin:22px 0 8px;padding:18px;border-radius:18px;background:#eaf3e6;border:1px dashed #4b8b63;line-height:1.7}
+.message.show{display:block;animation:pop .65s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+button,.share{display:inline-block;border:0;border-radius:999px;padding:14px 22px;margin:8px 4px;background:var(--red);color:white;font-weight:800;text-decoration:none;font-size:14px;cursor:pointer;box-shadow:0 5px 0 var(--deep);transition:.2s}
+button:hover,.share:hover{transform:translateY(-2px)}
+.share{background:var(--green);box-shadow:0 5px 0 #0b3d29}
+.from{font-size:12px;color:#687568;margin-top:20px}
+.back{display:inline-block;margin-top:22px;color:#fff1c7;text-decoration:none;font-size:13px}
+.confetti{position:fixed;z-index:5;top:-30px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="scene">
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="card">
+<div class="brand">KITAKANIKAH PRESENTS</div>
+<h1>Merry<br>Christmas!</h1>
+<p class="tagline">Ho ho ho! Sebarkan tawa dan kehangatan Natal. 🎄</p>
+<div class="characters" aria-label="Sinterklas, rusa, dan manusia salju"><span>🎅</span><span>🦌</span><span>⛄</span></div>
+<div class="garland"></div>
+<p>Hadiah kecil berisi doa dan sukacita sedang menunggumu.</p>
+<button id="open" type="button">🎁 BUKA UCAPAN</button>
+<div class="message" id="message" aria-live="polite">
+<h2>🎄 Selamat Natal! 🎄</h2>
+<p id="recipient"></p>
+<p>Semoga rumah dipenuhi tawa, hati dipenuhi damai, dan hari-hari baru membawa kesehatan, kasih, serta berkat yang melimpah.</p>
+<strong>Have a holly jolly Christmas! ❤️</strong>
+</div>
+<div><button class="share" id="share" type="button">💌 BAGIKAN KARTU</button></div>
+<div class="from">Dengan kasih, dari KITAKANIKAH</div>
+<a class="back" href="index.html#services">← Kembali ke katalog KITAKANIKAH</a>
+</main>
+</section>
+<script>
+const params=new URLSearchParams(location.search);
+const nama=params.get("untuk");
+document.getElementById("recipient").textContent=nama?"Untuk "+nama+" dan keluarga tercinta:":"Untuk keluarga dan sahabat tercinta:";
+const openBtn=document.getElementById("open");
+openBtn.addEventListener("click",()=>{
+ document.getElementById("message").classList.add("show");
+ openBtn.textContent="✨ UCAPAN TELAH DIBUKA";
+ openBtn.disabled=true;
+ burst();
+});
+function burst(){
+ const icons=["🎄","🎁","⭐","❄️","❤️","✨"];
+ for(let i=0;i<32;i++){
+  const el=document.createElement("span");el.className="confetti";
+  el.textContent=icons[Math.floor(Math.random()*icons.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.setProperty("--drift",(Math.random()*180-90)+"px");
+  el.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
+ }
+}
+document.getElementById("share").addEventListener("click",async()=>{
+ const url=location.href;
+ const data={title:"Merry Christmas - KITAKANIKAH",text:"Ada kartu ucapan Natal ceria untukmu! 🎄",url};
+ try{
+  if(navigator.share) await navigator.share(data);
+  else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);alert("Link kartu berhasil disalin. Silakan bagikan melalui WhatsApp.");}
+  else prompt("Salin link kartu ini:",url);
+ }catch(e){if(e.name!=="AbortError") alert("Silakan salin alamat halaman dari browser untuk membagikan kartu.");}
+});
+const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");
+let flakes=[];
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:65},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:1+Math.random()*2.5,v:.5+Math.random()*1.2,d:Math.random()-.5}));}
+function snow(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle="rgba(255,255,255,.8)";for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.d;if(f.y>h){f.y=-5;f.x=Math.random()*w;}if(f.x>w)f.x=0;if(f.x<0)f.x=w;}requestAnimationFrame(snow);}
+window.addEventListener("resize",resize);resize();snow();
+</script>
+</body>
+</html>
