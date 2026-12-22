@@ -32,7 +32,7 @@ button{border:0;border-radius:30px;padding:14px 23px;background:linear-gradient(
 .greeting{font-size:clamp(24px,5vw,35px);color:#b05a68;margin:10px 0}
 .message{font:15px/1.8 Arial,sans-serif;color:#506879;white-space:pre-line}
 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
-.gift{background:#e4f3f7;border:1px solid #c5e3ec;border-radius:14px;padding:14px 5px;font:12px Arial,sans-serif;color:#315c73}
+.gift{background:#e4f3f7;border:1px solid #c5e3ec;border-radius:14px;padding:14px 5px;font:12px Arial,sans-serif;color:#315c73;cursor:pointer}.gift.active{outline:3px solid #d49c42;background:#fff4d7}
 .gift b{display:block;font-size:30px;margin-bottom:8px}
 .payment{margin-top:20px;padding:18px;border-radius:16px;background:#eaf4f5;text-align:left;font:13px/1.7 Arial,sans-serif;color:#38586b}
 .payment h3{text-align:center;color:#245879;font:normal 22px Georgia,serif;margin:0 0 10px}
@@ -59,8 +59,8 @@ footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
 <p class="message" id="message">Semoga kasih dan damai Natal selalu menyertai setiap langkah. Kiranya tahun yang baru dipenuhi harapan, kesehatan, dan kebahagiaan.</p>
 <p class="message" id="sender"></p>
 <h2>Hadiah Kecil dari Wonderland</h2>
-<div class="gifts"><div class="gift"><b>🔔</b>Lonceng Harapan</div><div class="gift"><b>🧸</b>Peluk Hangat</div><div class="gift"><b>🎁</b>Kejutan Natal</div></div>
-<div class="payment" id="payment"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div id="payDetails">Detail hadiah belum diatur oleh pengirim kartu.</div><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
+<div class="gifts"><button type="button" class="gift" onclick="chooseGift(this,0)"><b>🔔</b>Lonceng Harapan</button><button type="button" class="gift" onclick="chooseGift(this,1)"><b>🧸</b>Peluk Hangat</button><button type="button" class="gift" onclick="chooseGift(this,2)"><b>🎁</b>Kejutan Natal</button></div><p id="giftChoice" class="message">Pilih salah satu hadiah virtual di atas.</p>
+<div class="payment" id="payment"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div id="payChoices" class="actions"></div><div id="payDetails">Detail hadiah belum diatur oleh pengirim kartu.</div><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
 <div class="actions"><button onclick="shareCard()">Bagikan Kartu</button><button onclick="window.location.href='natal-katalog.html'">Pilih Kartu Lain</button></div>
 </div>
 </section></main>
@@ -74,15 +74,12 @@ document.getElementById('recipient').textContent='Untuk '+recipient;
 document.getElementById('message').textContent=message;
 if(sender)document.getElementById('sender').textContent='Dengan kasih, '+sender;
 function openCard(){document.getElementById('inside').style.display='block';document.getElementById('openBtn').style.display='none';document.getElementById('inside').scrollIntoView({behavior:'smooth',block:'nearest'});}
-const details=[];
-if(params.get('bank'))details.push('<p><b>Bank:</b> '+safe(params.get('bank'))+'</p>');
-if(params.get('rek'))details.push('<p><b>No. rekening:</b> '+safe(params.get('rek'))+' <button onclick="copyText(\''+safeJS(params.get('rek'))+'\')">Salin</button></p>');
-if(params.get('pemilik'))details.push('<p><b>Atas nama:</b> '+safe(params.get('pemilik'))+'</p>');
-if(params.get('wallet'))details.push('<p><b>E-wallet:</b> '+safe(params.get('wallet'))+'</p>');
-if(params.get('nomor'))details.push('<p><b>Nomor:</b> '+safe(params.get('nomor'))+' <button onclick="copyText(\''+safeJS(params.get('nomor'))+'\')">Salin</button></p>');
-if(params.get('walletOwner'))details.push('<p><b>Atas nama:</b> '+safe(params.get('walletOwner'))+'</p>');
-if(params.get('qris'))details.push('<p><b>QRIS:</b><br><img src="'+safe(params.get('qris'))+'" alt="QRIS" style="display:block;max-width:190px;width:100%;margin:8px auto;border-radius:10px"></p>');
-if(details.length)document.getElementById('payDetails').innerHTML=details.join('');
+function chooseGift(el,index){document.querySelectorAll('.gift').forEach(x=>x.classList.remove('active'));el.classList.add('active');const names=['Lonceng Harapan','Peluk Hangat','Kejutan Natal'];document.getElementById('giftChoice').textContent='Kamu memilih: '+names[index]+' 🎁';}
+const payChoices=document.getElementById('payChoices'),payDetails=document.getElementById('payDetails'),options=[];
+if(params.get('bank')||params.get('rek'))options.push({name:'Transfer Bank',html:(params.get('bank')?'<p><b>Bank:</b> '+safe(params.get('bank'))+'</p>':'')+(params.get('rek')?'<p><b>No. rekening:</b> '+safe(params.get('rek'))+'</p>':'')+(params.get('pemilik')?'<p><b>Atas nama:</b> '+safe(params.get('pemilik'))+'</p>':'')});
+if(params.get('wallet')||params.get('nomor'))options.push({name:'E-Wallet',html:(params.get('wallet')?'<p><b>E-wallet:</b> '+safe(params.get('wallet'))+'</p>':'')+(params.get('nomor')?'<p><b>Nomor:</b> '+safe(params.get('nomor'))+'</p>':'')+(params.get('walletOwner')?'<p><b>Atas nama:</b> '+safe(params.get('walletOwner'))+'</p>':'')});
+if(params.get('qris'))options.push({name:'QRIS',html:'<p style="text-align:center"><img src="'+safe(params.get('qris'))+'" alt="QRIS" style="display:block;max-width:190px;width:100%;margin:8px auto;border-radius:10px">Scan QRIS untuk mengirim hadiah.</p>'});
+if(options.length){payDetails.textContent='Pilih metode hadiah yang ingin digunakan:';options.forEach(opt=>{const btn=document.createElement('button');btn.type='button';btn.textContent=opt.name;btn.onclick=()=>{payDetails.innerHTML=opt.html;payChoices.querySelectorAll('button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');};payChoices.appendChild(btn);});payChoices.children[0].click();}
 function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeJS(v){return String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 function copyText(v){navigator.clipboard?.writeText(v).then(()=>alert('Berhasil disalin')).catch(()=>alert('Silakan salin: '+v));}
