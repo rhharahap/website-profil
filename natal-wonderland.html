@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173c62">
+<title>Christmas Wonderland | KITAKANIKAH</title>
+<style>
+:root{--night:#102b4c;--blue:#1e5278;--ice:#dff5ff;--gold:#ffd77b;--pink:#ffb8cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff;background:linear-gradient(180deg,#0b2342,#174b70 58%,#286c83);overflow-x:hidden}
+header{position:relative;z-index:2;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff25;font-family:Arial,sans-serif}
+.logo{font-weight:800;letter-spacing:2px;color:var(--gold)}header a{color:#fff;text-decoration:none;font-size:13px}
+.scene{position:relative;min-height:270px;overflow:hidden;text-align:center;padding:48px 15px 0;background:radial-gradient(ellipse at 50% 85%,#d4f3ff 0,#9ed9ed 22%,transparent 55%)}
+.moon{position:absolute;right:13%;top:35px;width:68px;height:68px;border-radius:50%;background:#fff2c8;box-shadow:0 0 45px #fff5bd}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:47px 43px;opacity:.65}
+.scene h1{position:relative;margin:10px 0 6px;font-size:clamp(35px,7vw,60px);font-weight:normal;text-shadow:0 4px 15px #09213b}
+.scene p{position:relative;margin:0;color:#e5f7ff;letter-spacing:3px;font:11px Arial,sans-serif}
+.village{position:relative;display:flex;justify-content:center;align-items:end;gap:12px;margin:28px auto 0;max-width:620px;height:100px}
+.house{position:relative;width:90px;height:60px;background:#f4e7d0;border:3px solid #fff;box-shadow:0 0 20px #bceeff}
+.house:before{content:"";position:absolute;left:-10px;top:-31px;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:34px solid #bd5264}
+.house:after{content:"";position:absolute;left:35px;bottom:0;width:20px;height:34px;background:#815b50}
+.house:nth-child(2){height:80px;background:#d8e9f0}.house:nth-child(2):before{border-bottom-color:#4c8d9c}
+.house:nth-child(3){height:52px}.window{position:absolute;z-index:1;left:12px;top:12px;width:13px;height:15px;background:#ffdc79;box-shadow:48px 0 #ffdc79}
+main{max-width:760px;margin:-1px auto 55px;padding:0 18px;position:relative;z-index:1}
+.card{background:linear-gradient(145deg,#fffdf4,#eaf7fa);color:#25435a;border:5px solid #d5eff7;border-radius:24px;padding:clamp(22px,5vw,42px);text-align:center;box-shadow:0 18px 50px #061a3080}
+.tag{font:11px Arial,sans-serif;letter-spacing:4px;color:#4382a0}
+h2{font-size:clamp(26px,5vw,39px);font-weight:normal;color:#245879;margin:12px 0}
+.intro{font:14px/1.8 Arial,sans-serif;color:#526b7b;max-width:520px;margin:0 auto}
+button{border:0;border-radius:30px;padding:14px 23px;background:linear-gradient(100deg,#d49c42,#f4d987);color:#173c62;font-weight:bold;cursor:pointer;margin:18px 5px 0}
+#inside{display:none;margin-top:25px;border-top:1px solid #c6e1e9;padding-top:22px}
+.greeting{font-size:clamp(24px,5vw,35px);color:#b05a68;margin:10px 0}
+.message{font:15px/1.8 Arial,sans-serif;color:#506879;white-space:pre-line}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.gift{background:#e4f3f7;border:1px solid #c5e3ec;border-radius:14px;padding:14px 5px;font:12px Arial,sans-serif;color:#315c73}
+.gift b{display:block;font-size:30px;margin-bottom:8px}
+.payment{margin-top:20px;padding:18px;border-radius:16px;background:#eaf4f5;text-align:left;font:13px/1.7 Arial,sans-serif;color:#38586b}
+.payment h3{text-align:center;color:#245879;font:normal 22px Georgia,serif;margin:0 0 10px}
+.payment p{margin:5px 0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.actions button{margin:8px 0 0}
+footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
+.snow{position:fixed;top:-15px;color:#fff;pointer-events:none;z-index:3;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px)}}
+@media(max-width:480px){.village{gap:7px}.house{transform:scale(.82);transform-origin:bottom}.gifts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">KITAKANIKAH</div><a href="natal-katalog.html">← Katalog Natal</a></header>
+<section class="scene"><div class="stars"></div><div class="moon"></div><h1>Christmas Wonderland</h1><p>A LITTLE MAGIC, A LOT OF LOVE</p><div class="village"><div class="house"><i class="window"></i></div><div class="house"><i class="window"></i></div><div class="house"><i class="window"></i></div></div></section>
+<main><section class="card">
+<div class="tag">A MAGICAL CHRISTMAS GREETING</div>
+<h2>Keajaiban Natal untukmu</h2>
+<p class="intro">Di malam yang penuh cahaya, semoga kehangatan Natal membawa damai, sukacita, dan keajaiban kecil ke dalam hidup kita.</p>
+<button id="openBtn" onclick="openCard()">✨ Buka Kartu Natal ✨</button>
+<div id="inside">
+<div class="tag">MERRY CHRISTMAS</div>
+<div class="greeting" id="recipient">Untuk keluarga tercinta</div>
+<p class="message" id="message">Semoga kasih dan damai Natal selalu menyertai setiap langkah. Kiranya tahun yang baru dipenuhi harapan, kesehatan, dan kebahagiaan.</p>
+<p class="message" id="sender"></p>
+<h2>Hadiah Kecil dari Wonderland</h2>
+<div class="gifts"><div class="gift"><b>🔔</b>Lonceng Harapan</div><div class="gift"><b>🧸</b>Peluk Hangat</div><div class="gift"><b>🎁</b>Kejutan Natal</div></div>
+<div class="payment" id="payment"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div id="payDetails">Detail hadiah belum diatur oleh pengirim kartu.</div><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
+<div class="actions"><button onclick="shareCard()">Bagikan Kartu</button><button onclick="window.location.href='natal-katalog.html'">Pilih Kartu Lain</button></div>
+</div>
+</section></main>
+<footer>© 2026 KITAKANIKAH · Semoga Natalmu penuh keajaiban.</footer>
+<script>
+const params=new URLSearchParams(location.search);
+const recipient=params.get('untuk')||'Keluarga Tercinta';
+const sender=params.get('dari')||'';
+const message=params.get('pesan')||'Semoga kasih dan damai Natal selalu menyertai setiap langkah. Kiranya tahun yang baru dipenuhi harapan, kesehatan, dan kebahagiaan.';
+document.getElementById('recipient').textContent='Untuk '+recipient;
+document.getElementById('message').textContent=message;
+if(sender)document.getElementById('sender').textContent='Dengan kasih, '+sender;
+function openCard(){document.getElementById('inside').style.display='block';document.getElementById('openBtn').style.display='none';document.getElementById('inside').scrollIntoView({behavior:'smooth',block:'nearest'});}
+const details=[];
+if(params.get('bank'))details.push('<p><b>Bank:</b> '+safe(params.get('bank'))+'</p>');
+if(params.get('rek'))details.push('<p><b>No. rekening:</b> '+safe(params.get('rek'))+' <button onclick="copyText(\''+safeJS(params.get('rek'))+'\')">Salin</button></p>');
+if(params.get('pemilik'))details.push('<p><b>Atas nama:</b> '+safe(params.get('pemilik'))+'</p>');
+if(params.get('wallet'))details.push('<p><b>E-wallet:</b> '+safe(params.get('wallet'))+'</p>');
+if(params.get('nomor'))details.push('<p><b>Nomor:</b> '+safe(params.get('nomor'))+' <button onclick="copyText(\''+safeJS(params.get('nomor'))+'\')">Salin</button></p>');
+if(params.get('walletOwner'))details.push('<p><b>Atas nama:</b> '+safe(params.get('walletOwner'))+'</p>');
+if(params.get('qris'))details.push('<p><b>QRIS:</b><br><img src="'+safe(params.get('qris'))+'" alt="QRIS" style="display:block;max-width:190px;width:100%;margin:8px auto;border-radius:10px"></p>');
+if(details.length)document.getElementById('payDetails').innerHTML=details.join('');
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeJS(v){return String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+function copyText(v){navigator.clipboard?.writeText(v).then(()=>alert('Berhasil disalin')).catch(()=>alert('Silakan salin: '+v));}
+function shareCard(){const url=location.href;if(navigator.share)navigator.share({title:'Christmas Wonderland',text:'Ada ucapan Natal spesial untukmu 🎄',url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert('Link kartu berhasil disalin'));else prompt('Salin link kartu ini:',url);}
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';s.style.fontSize=(9+Math.random()*12)+'px';document.body.appendChild(s);}
+</script>
+</body></html>
