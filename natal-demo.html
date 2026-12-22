@@ -2298,88 +2298,42 @@ onclick="openGift()">
 
 <!-- INFORMASI TRANSFER -->
 
-<div class="payment-section" id="paymentSection">
+<div class="payment-section" id="paymentSection" aria-live="polite">
 
-<div class="payment-card">
-
+<div class="payment-card" id="bankCard" hidden>
 <h3>🏦 Transfer Bank</h3>
-
 <p>Nama Bank:</p>
-<p><strong>GANTI NAMA BANK</strong></p>
-
+<p><strong id="bankName">Belum diatur</strong></p>
 <p>Nomor Rekening:</p>
-
-<div class="account-number" id="bankNumber">
-0000000000
+<div class="account-number" id="bankNumber"></div>
+<p>Atas Nama: <strong id="bankOwner">Belum diatur</strong></p>
+<button class="copy-btn" onclick="copyText('bankNumber')">📋 SALIN NOMOR REKENING</button>
 </div>
 
-<p>Atas Nama: GANTI NAMA PEMILIK</p>
-
-<button class="copy-btn"
-onclick="copyText('bankNumber')">
-📋 SALIN NOMOR REKENING
-</button>
-
-</div>
-
-<div class="payment-card">
-
+<div class="payment-card" id="walletCard" hidden>
 <h3>📱 Dompet Digital</h3>
-
-<p>Nama layanan: GANTI DANA / GOPAY / OVO</p>
-
+<p>Nama layanan: <strong id="walletName">Belum diatur</strong></p>
 <p>Nomor tujuan:</p>
-
-<div class="account-number" id="walletNumber">
-08XXXXXXXXXX
+<div class="account-number" id="walletNumber"></div>
+<p>Atas Nama: <strong id="walletOwner">Belum diatur</strong></p>
+<button class="copy-btn" onclick="copyText('walletNumber')">📋 SALIN NOMOR DOMPET DIGITAL</button>
 </div>
 
-<p>Atas Nama: GANTI NAMA PEMILIK</p>
-
-<button class="copy-btn"
-onclick="copyText('walletNumber')">
-📋 SALIN NOMOR DOMPET DIGITAL
-</button>
-
-</div>
-
-<div class="payment-card">
-
+<div class="payment-card" id="qrisCard" hidden>
 <h3>💳 Pembayaran QRIS</h3>
-
-<p style="text-align:center">
-Scan QRIS untuk mengirimkan hadiah Natal.
-</p>
-
-<!-- GANTI DENGAN FILE QRIS ASLI -->
-
-<div class="qris-placeholder">
-Masukkan gambar QRIS asli di sini
+<p style="text-align:center">Pindai kode QRIS berikut untuk mengirimkan hadiah Natal.</p>
+<img id="qrisImage" alt="QRIS penerima hadiah Natal" style="display:block;width:min(100%,260px);height:auto;margin:18px auto;border-radius:12px;background:#fff;padding:8px">
 </div>
 
-<p style="text-align:center;font-size:12px">
-QRIS akan aktif setelah gambar asli dipasang.
-</p>
-
+<div class="payment-card" id="paymentUnavailable" hidden>
+<h3>🎁 Informasi Hadiah</h3>
+<p>Informasi rekening, dompet digital, atau QRIS belum ditambahkan oleh pemilik kartu. Silakan hubungi pengirim kartu untuk detail hadiah.</p>
 </div>
 
-<div class="payment-card">
-
+<div class="payment-card" id="whatsappCard" hidden>
 <h3>💌 Konfirmasi Hadiah</h3>
-
-<p>
-Setelah melakukan transfer, silakan
-konfirmasi melalui WhatsApp.
-</p>
-
-<a class="confirm-btn"
-id="confirmWhatsApp"
-href="#"
-target="_blank"
-rel="noopener">
-KONFIRMASI MELALUI WHATSAPP
-</a>
-
+<p>Setelah mengirim hadiah, konfirmasi melalui WhatsApp.</p>
+<a class="confirm-btn" id="confirmWhatsApp" href="#" target="_blank" rel="noopener">KONFIRMASI MELALUI WHATSAPP</a>
 </div>
 
 </div>
@@ -2449,163 +2403,179 @@ resize();
 snow();
 
 // ========================
-// UCAPAN OTOMATIS
+// PENGATURAN KARTU DARI TAUTAN
 // ========================
+const params = new URLSearchParams(window.location.search);
+const getParam = (key) => (params.get(key) || "").trim();
+const setText = (id, value) => {
+  const el = document.getElementById(id);
+  if (el && value) el.textContent = value;
+};
+const recipientName = getParam("untuk") || "Keluarga dan sahabat terkasih";
+const familyName = getParam("keluarga");
+const senderName = getParam("dari");
+const customMessage = getParam("pesan");
 
+if (getParam("untuk")) {
+  document.title = "Ucapan Natal untuk " + recipientName + " | KITAKANIKAH";
+}
+if (senderName) setText("senderGreeting", "Dengan kasih, " + senderName);
+if (customMessage) setText("customGreeting", customMessage);
+
+// ========================
+// ANIMASI SALJU
+// ========================
+const canvas = document.getElementById("snow");
+const ctx = canvas ? canvas.getContext("2d") : null;
+let flakes = [];
+function resize() {
+  if (!canvas || !ctx) return;
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+  flakes = Array.from({length: 85}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.5 + .7,
+    speed: Math.random() * 1.4 + .45,
+    drift: Math.random() * .7 - .35
+  }));
+}
+function snow() {
+  if (!canvas || !ctx) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  flakes.forEach(f => {
+    ctx.beginPath();
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+    f.y += f.speed;
+    f.x += f.drift;
+    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+    if (f.x > canvas.width) f.x = 0;
+    if (f.x < 0) f.x = canvas.width;
+  });
+  requestAnimationFrame(snow);
+}
+window.addEventListener("resize", resize);
+resize();
+snow();
+
+// ========================
+// UCAPAN NATAL
+// ========================
 let greetingOpened = false;
-
 function openGreeting() {
-
-if(greetingOpened) return;
-
-greetingOpened = true;
-
-const greeting = document.getElementById("greeting");
-
-greeting.classList.add("show");
-
-document.getElementById("openGreeting").textContent =
-"✨ UCAPAN TELAH DIBUKA";
-
-launchOrnaments(55);
-
+  if (greetingOpened) return;
+  greetingOpened = true;
+  document.getElementById("greeting").classList.add("show");
+  document.getElementById("openGreeting").textContent = "✨ UCAPAN TELAH DIBUKA";
+  launchOrnaments(55);
 }
 
 // ========================
 // ORNAMEN NATAL
 // ========================
-
 function launchOrnaments(total) {
-
-const symbols = [
-"✨","⭐","🎄","🔴","🟡","❄️","🎁","🌟"
-];
-
-for(let i=0;i<total;i++) {
-
-setTimeout(() => {
-
-const item = document.createElement("div");
-
-item.className="magic";
-
-item.textContent =
-symbols[Math.floor(Math.random()*symbols.length)];
-
-item.style.left =
-Math.random()*100+"vw";
-
-item.style.top =
-(45+Math.random()*40)+"vh";
-
-item.style.setProperty("--x",
-(Math.random()*400-200)+"px");
-
-item.style.setProperty("--y",
-(-150-Math.random()*450)+"px");
-
-document.body.appendChild(item);
-
-setTimeout(() => item.remove(),3100);
-
-},i*35);
-
-}
-
+  const symbols = ["✨","⭐","🎄","🔴","🟡","❄️","🎁","🌟"];
+  for (let i = 0; i < total; i++) {
+    setTimeout(() => {
+      const item = document.createElement("div");
+      item.className = "magic";
+      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.top = (45 + Math.random() * 40) + "vh";
+      item.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+      item.style.setProperty("--y", (-150 - Math.random() * 450) + "px");
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 3100);
+    }, i * 35);
+  }
 }
 
 // ========================
 // KADO NATAL
 // ========================
-
-
 let giftOpened = false;
-
-const recipientName = "Bapak Andi dan Ibu Maria";
-const familyName = "serta seluruh keluarga tercinta";
-
 function openGift() {
-
-  if(giftOpened) return;
-
+  if (giftOpened) return;
   giftOpened = true;
-
-  document.getElementById("giftBox")
-    .classList.add("opened");
-
-  document.getElementById("recipientGreeting")
-    .textContent = "Selamat Natal untuk " + recipientName + "!";
-
-  document.getElementById("familyGreeting")
-    .textContent = "Khusus untuk " + familyName + ".";
-
-  document.getElementById("giftInfo")
-    .classList.add("show");
-
-  document.getElementById("openGiftButton")
-    .textContent = "💝 HADIAH TELAH DIBUKA";
-
+  document.getElementById("giftBox").classList.add("opened");
+  setText("recipientGreeting", "Selamat Natal untuk " + recipientName + "!");
+  setText("familyGreeting", familyName ? "Khusus untuk " + familyName + "." : "");
+  document.getElementById("giftInfo").classList.add("show");
+  document.getElementById("openGiftButton").textContent = "💝 HADIAH TELAH DIBUKA";
   launchOrnaments(60);
-
 }
 
 // ========================
-// INFORMASI PEMBAYARAN
+// TAMPILKAN METODE HADIAH
 // ========================
-
 function showPayments() {
+  const bank = getParam("bank");
+  const account = getParam("rek");
+  const bankOwner = getParam("pemilik");
+  const wallet = getParam("wallet");
+  const walletNumber = getParam("nomor");
+  const walletOwner = getParam("walletOwner");
+  const qris = getParam("qris");
+  const wa = getParam("wa").replace(/[^0-9]/g, "");
 
-const section =
-document.getElementById("paymentSection");
+  const hasBank = !!(bank && account && bankOwner);
+  const hasWallet = !!(wallet && walletNumber && walletOwner);
+  const hasQris = !!qris;
+  document.getElementById("bankCard").hidden = !hasBank;
+  document.getElementById("walletCard").hidden = !hasWallet;
+  document.getElementById("qrisCard").hidden = !hasQris;
+  document.getElementById("paymentUnavailable").hidden = hasBank || hasWallet || hasQris;
+  document.getElementById("whatsappCard").hidden = !/^62[0-9]{8,13}$/.test(wa);
 
-section.classList.add("show");
+  if (hasBank) {
+    setText("bankName", bank);
+    setText("bankNumber", account);
+    setText("bankOwner", bankOwner);
+  }
+  if (hasWallet) {
+    setText("walletName", wallet);
+    setText("walletNumber", walletNumber);
+    setText("walletOwner", walletOwner);
+  }
+  if (hasQris) {
+    const img = document.getElementById("qrisImage");
+    img.src = qris;
+    img.onerror = () => {
+      document.getElementById("qrisCard").hidden = true;
+      document.getElementById("paymentUnavailable").hidden = false;
+      document.getElementById("paymentUnavailable").querySelector("p").textContent =
+        "Gambar QRIS tidak dapat dimuat. Silakan hubungi pengirim kartu untuk informasi hadiah.";
+    };
+  }
+  if (/^62[0-9]{8,13}$/.test(wa)) {
+    const message = "Halo, saya ingin mengonfirmasi pengiriman hadiah Natal untuk " +
+      recipientName + ". Terima kasih.";
+    document.getElementById("confirmWhatsApp").href =
+      "https://wa.me/" + wa + "?text=" + encodeURIComponent(message);
+  }
 
-section.scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-
+  const section = document.getElementById("paymentSection");
+  section.classList.add("show");
+  section.scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 // ========================
-// SALIN NOMOR REKENING
+// SALIN NOMOR REKENING / E-WALLET
 // ========================
-
 function copyText(elementId) {
-
-const text =
-document.getElementById(elementId).innerText.trim();
-
-if(navigator.clipboard && window.isSecureContext) {
-
-navigator.clipboard.writeText(text)
-.then(() => alert("Nomor berhasil disalin!"))
-.catch(() => alert("Silakan salin nomor secara manual: "+text));
-
-} else {
-
-alert("Salin nomor berikut: "+text);
-
+  const el = document.getElementById(elementId);
+  const value = el ? el.textContent.trim() : "";
+  if (!value) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(value)
+      .then(() => alert("Nomor berhasil disalin!"))
+      .catch(() => alert("Silakan salin nomor ini: " + value));
+  } else {
+    alert("Salin nomor berikut: " + value);
+  }
 }
-
-}
-
-// ========================
-// KONFIRMASI WHATSAPP
-// ========================
-
-// GANTI NOMOR INI DENGAN NOMOR WHATSAPP PEMILIK
-// Gunakan format 62, tanpa tanda + atau angka 0 di depan.
-
-const whatsappNumber = "628XXXXXXXXXX";
-
-const message =
-"Halo, saya ingin mengonfirmasi pengiriman hadiah Natal KITAKANIKAH. Terima kasih.";
-
-document.getElementById("confirmWhatsApp").href =
-"https://wa.me/"+whatsappNumber+
-"?text="+encodeURIComponent(message);
-
 </script>
 
 </body>
