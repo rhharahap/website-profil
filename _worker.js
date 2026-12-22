@@ -122,9 +122,10 @@ export default {
         if (match && request.method === "PUT") {
           const id = match[1];
           let body;
-          try { body = cleanRecord(await request.json()); }
+          let requestedStatus = "draft";
+          try { const input = await request.json(); requestedStatus = input.status === "active" ? "active" : "draft"; body = cleanRecord(input); }
           catch (error) { return json({ error: error.message || "Data tidak valid." }, 400); }
-          const status = body.status === "active" ? "active" : "draft";
+          const status = requestedStatus;
           const rows = await sql`
             update public.service_records set
               service_type=${body.service_type}, recipient_name=${body.recipient_name},
