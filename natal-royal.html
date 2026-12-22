@@ -191,7 +191,7 @@
         </div>
       </section>
 
-      <button type="button" class="edit-trigger" id="editToggle">✏️ Edit Nama, Foto &amp; Kado Online</button>
+      <button type="button" class="edit-trigger" id="editToggle" style="display:none">✏️ Edit Nama, Foto &amp; Kado Online</button>
 
       <section class="editor" id="editorPanel">
         <div class="editor-head">
@@ -321,7 +321,10 @@
       bank:"BCA / E-WALLET (CONTOH)",norek:"1234567890",an:"Keluarga Besar KITAKANIKAH"
     };
     const sp=new URLSearchParams(location.search);
-    Object.keys(els).forEach(k=>{if(sp.get(k))els[k].value=sp.get(k);});
+if(sp.get("admin")==="1"){
+  document.getElementById("editToggle").style.display="inline-flex";
+}
+Object.keys(els).forEach(k=>{if(sp.get(k))els[k].value=sp.get(k);});
 
     function render(){
       const to=els.to.value.trim()||def.to;
