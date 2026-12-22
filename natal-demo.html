@@ -1026,24 +1026,34 @@ setTimeout(() => item.remove(),3100);
 // KADO NATAL
 // ========================
 
+
 let giftOpened = false;
+
+const recipientName = "Bapak Andi dan Ibu Maria";
+const familyName = "serta seluruh keluarga tercinta";
 
 function openGift() {
 
-if(giftOpened) return;
+  if(giftOpened) return;
 
-giftOpened = true;
+  giftOpened = true;
 
-document.getElementById("giftBox")
-.classList.add("opened");
+  document.getElementById("giftBox")
+    .classList.add("opened");
 
-document.getElementById("giftInfo")
-.classList.add("show");
+  document.getElementById("recipientGreeting")
+    .textContent = "Selamat Natal untuk " + recipientName + "!";
 
-document.getElementById("openGiftButton").textContent =
-"💝 HADIAH TELAH DIBUKA";
+  document.getElementById("familyGreeting")
+    .textContent = "Khusus untuk " + familyName + ".";
 
-launchOrnaments(30);
+  document.getElementById("giftInfo")
+    .classList.add("show");
+
+  document.getElementById("openGiftButton")
+    .textContent = "💝 HADIAH TELAH DIBUKA";
+
+  launchOrnaments(60);
 
 }
 
