@@ -1,9 +1,10 @@
 
+import { neon } from "@neondatabase/serverless";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // API untuk menyimpan ucapan Natal
     if (url.pathname === "/api/submit" && request.method === "POST") {
       try {
         const data = await request.json();
@@ -18,26 +19,30 @@ export default {
           }, { status: 400 });
         }
 
-        await env.DB.prepare(`
+        const sql = neon(env.DATABASE_URL);
+
+        await sql`
           INSERT INTO customers (
             slug, recipient_name, family_name, greeting,
             bank_name, bank_account, bank_owner,
             ewallet_name, ewallet_number, qris_image_url,
             whatsapp_number, status
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')
-        `).bind(
-          slug,
-          recipientName,
-          data.family_name || null,
-          data.greeting || null,
-          data.bank_name || null,
-          data.bank_account || null,
-          data.bank_owner || null,
-          data.ewallet_name || null,
-          data.ewallet_number || null,
-          data.qris_image_url || null,
-          data.whatsapp_number || null
-        ).run();
+          )
+          VALUES (
+            ${slug},
+            ${recipientName},
+            ${data.family_name || null},
+            ${data.greeting || null},
+            ${data.bank_name || null},
+            ${data.bank_account || null},
+            ${data.bank_owner || null},
+            ${data.ewallet_name || null},
+            ${data.ewallet_number || null},
+            ${data.qris_image_url || null},
+            ${data.whatsapp_number || null},
+            'active'
+          )
+        `;
 
         return Response.json({
           success: true,
@@ -45,6 +50,8 @@ export default {
         });
 
       } catch (error) {
+        console.error("Database error:", error);
+
         return Response.json({
           success: false,
           message: "Gagal menyimpan data."
@@ -52,7 +59,6 @@ export default {
       }
     }
 
-    // Menyajikan file website
     return env.ASSETS.fetch(request);
   }
 };
