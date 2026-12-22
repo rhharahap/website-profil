@@ -1,0 +1,9 @@
+
+{
+  "name": "website-profil",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
