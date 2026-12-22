@@ -399,10 +399,13 @@ button:disabled {
 .gift-info p {
   line-height: 1.8;
   font-size: 14px;
-  color: #f3e8d0;
 }
 
 /* PEMBAYARAN */
+
+/* Lanjutan CSS dan JavaScript tersedia pada file lengkap. */
+</style>
+</head>
 
 .payment-section {
   display: none;
@@ -520,130 +523,34 @@ footer {
 }
 
 @keyframes greetingIn {
-  from {opacity:0;transform:translateY(25px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
-@media(max-width:480px) {
+@media(max-width:600px) {
   .tree {
-    transform: scale(.85);
-    margin-top: -10px;
-    margin-bottom: 0;
+    transform:scale(.85);
+    margin-bottom:-10px;
   }
 
-  .content {padding:25px 15px}
-  .gift-section h2 {font-size:27px}
-}
-  
-/* SINTERKLAS KELUAR DARI KADO */
-
-.santa {
-  position: absolute;
-  left: 50%;
-  bottom: 35px;
-  transform: translate(-50%, 100px) scale(.5);
-  opacity: 0;
-  font-size: 75px;
-  z-index: 1;
-  transition:
-    transform 1.3s cubic-bezier(.2,.8,.2,1),
-    opacity .8s;
-  white-space: nowrap;
-}
-
-.gift-box.opened .santa {
-  transform: translate(-50%, -65px) scale(1.2);
-  opacity: 1;
-  z-index: 5;
-  animation: santaWave 2s 1.3s infinite ease-in-out;
-}
-
-.gift-box.opened .gift-lid {
-  z-index: 1;
-}
-
-.gift-box.opened .gift-body {
-  z-index: 2;
-}
-
-@keyframes santaWave {
-  0%,100% {
-    rotate: 0deg;
+  .subtitle {
+    font-size:14px;
   }
-  25% {
-    rotate: 8deg;
+
+  .gift-section h2 {
+    font-size:27px;
   }
-  75% {
-    rotate: -8deg;
+
+  .payment-card {
+    padding:16px;
   }
 }
-
-/* BALON UCAPAN SANTA */
-
-.santa-greeting {
-  background: linear-gradient(145deg,#163d2b,#092318);
-  border: 1px solid #e9c875;
-  border-radius: 15px;
-  padding: 22px;
-  margin: 20px auto;
-  line-height: 1.9;
-  box-shadow: 0 0 25px #e9c87525;
-  animation: greetingIn 1.2s ease;
-}
-
-.santa-greeting h3 {
-  color: #e9c875;
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.santa-greeting .recipient {
-  color: #ffe49a;
-  font-weight: bold;
-  font-size: 17px;
-}
-
-.santa-greeting .santa-sign {
-  color: #e9c875;
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-/* ANIMASI SINTERKLAS */
-
-.santa {
-  position: absolute;
-  left: 50%;
-  bottom: 35px;
-  transform: translate(-50%, 100px) scale(.5);
-  opacity: 0;
-  font-size: 75px;
-  z-index: 1;
-  transition:
-    transform 1.3s cubic-bezier(.2,.8,.2,1),
-    opacity .8s;
-  white-space: nowrap;
-}
-
-.gift-box.opened .santa {
-  transform: translate(-50%, -65px) scale(1.2);
-  opacity: 1;
-  z-index: 5;
-  animation: santaWave 2s 1.3s infinite ease-in-out;
-}
-
-@keyframes santaWave {
-  0%,100% {
-    rotate: 0deg;
-  }
-  25% {
-    rotate: 8deg;
-  }
-  75% {
-    rotate: -8deg;
-  }
-}
-
 </style>
 </head>
 
@@ -728,7 +635,6 @@ Salam hangat dan penuh kasih.
 </strong>
 
 </div>
-
 </div>
 </section>
 
@@ -746,75 +652,63 @@ spesial yang ingin kami bagikan.
 Silakan buka hadiah Natal berikut.
 </p>
 
-
 <div class="gift-box" id="giftBox"
 onclick="openGift()">
 
 <div class="santa">🎅</div>
-
 <div class="gift-lid"></div>
 <div class="gift-bow">🎀</div>
 <div class="gift-body"></div>
 
 </div>
 
-
 <button id="openGiftButton" onclick="openGift()">
 🎁 BUKA HADIAH
 </button>
 
-
 <div class="gift-info" id="giftInfo">
 
-  <div class="santa-greeting">
+<div class="santa-greeting">
+<h3>🎅 HO HO HO!</h3>
+<h3>MERRY CHRISTMAS!</h3>
 
-    <h3>🎅 HO HO HO!</h3>
+<p class="recipient" id="recipientGreeting"></p>
+<p id="familyGreeting"></p>
 
-    <h3>MERRY CHRISTMAS!</h3>
+<p>
+Semoga damai Natal selalu memenuhi rumah tangga,
+membawa kesehatan, kebahagiaan, kasih,
+dan berkat yang melimpah.
+</p>
 
-    <p class="recipient" id="recipientGreeting"></p>
-
-    <p id="familyGreeting"></p>
-
-    <p>
-      Semoga damai Natal selalu memenuhi rumah tangga,
-      membawa kesehatan, kebahagiaan, kasih,
-      dan berkat yang melimpah.
-    </p>
-
-    <p class="santa-sign">
-      Salam hangat dari Sinterklas! 🎄
-    </p>
-
-  </div>
-
-  <p>
-    Terima kasih telah menjadi bagian dari
-    kebahagiaan kami. Jika berkenan memberikan
-    hadiah Natal, silakan gunakan pilihan
-    pengiriman hadiah berikut.
-  </p>
-
-  <div class="gold-line"></div>
-
-  <button onclick="showPayments()">
-    LIHAT CARA MENGIRIM HADIAH
-  </button>
-
+<p class="santa-sign">
+Salam hangat dari Sinterklas! 🎄
+</p>
 </div>
 
+<p>
+Terima kasih telah menjadi bagian dari
+kebahagiaan kami. Jika berkenan memberikan
+hadiah Natal, silakan gunakan pilihan
+pengiriman hadiah berikut.
+</p>
+
+<div class="gold-line"></div>
+
+<button onclick="showPayments()">
+LIHAT CARA MENGIRIM HADIAH
+</button>
+
+</div>
 
 <!-- INFORMASI TRANSFER -->
 
 <div class="payment-section" id="paymentSection">
 
 <div class="payment-card">
-
 <h3>🏦 Transfer Bank</h3>
-
 <p>Nama Bank:</p>
 <p><strong>GANTI NAMA BANK</strong></p>
-
 <p>Nomor Rekening:</p>
 
 <div class="account-number" id="bankNumber">
@@ -827,15 +721,11 @@ onclick="openGift()">
 onclick="copyText('bankNumber')">
 📋 SALIN NOMOR REKENING
 </button>
-
 </div>
 
 <div class="payment-card">
-
 <h3>📱 Dompet Digital</h3>
-
 <p>Nama layanan: GANTI DANA / GOPAY / OVO</p>
-
 <p>Nomor tujuan:</p>
 
 <div class="account-number" id="walletNumber">
@@ -848,18 +738,14 @@ onclick="copyText('bankNumber')">
 onclick="copyText('walletNumber')">
 📋 SALIN NOMOR DOMPET DIGITAL
 </button>
-
 </div>
 
 <div class="payment-card">
-
 <h3>💳 Pembayaran QRIS</h3>
 
 <p style="text-align:center">
 Scan QRIS untuk mengirimkan hadiah Natal.
 </p>
-
-<!-- GANTI DENGAN FILE QRIS ASLI -->
 
 <div class="qris-placeholder">
 Masukkan gambar QRIS asli di sini
@@ -868,11 +754,9 @@ Masukkan gambar QRIS asli di sini
 <p style="text-align:center;font-size:12px">
 QRIS akan aktif setelah gambar asli dipasang.
 </p>
-
 </div>
 
 <div class="payment-card">
-
 <h3>💌 Konfirmasi Hadiah</h3>
 
 <p>
@@ -887,18 +771,14 @@ target="_blank"
 rel="noopener">
 KONFIRMASI MELALUI WHATSAPP
 </a>
-
 </div>
 
 </div>
-
 </section>
 
 <footer>
 © 2026 KITAKANIKAH · CHRISTMAS EDITION
 </footer>
-
-<script>
 
 // ========================
 // ANIMASI SALJU
@@ -910,73 +790,64 @@ const ctx = canvas.getContext("2d");
 let flakes = [];
 
 function resize() {
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
 
-canvas.width = canvas.clientWidth;
-canvas.height = canvas.clientHeight;
-
-flakes = Array.from({length:100}, () => ({
-x:Math.random()*canvas.width,
-y:Math.random()*canvas.height,
-r:Math.random()*3+1,
-speed:Math.random()*1.5+.5,
-drift:Math.random()*.8-.4
-}));
-
+  flakes = Array.from({length:100}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 3 + 1,
+    speed: Math.random() * 1.5 + .5,
+    drift: Math.random() * .8 - .4
+  }));
 }
 
 function snow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
+  flakes.forEach(f => {
+    ctx.beginPath();
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
 
-flakes.forEach(f => {
+    f.y += f.speed;
+    f.x += f.drift;
 
-ctx.beginPath();
-ctx.fillStyle="rgba(255,255,255,.8)";
-ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-ctx.fill();
+    if (f.y > canvas.height) {
+      f.y = -5;
+      f.x = Math.random() * canvas.width;
+    }
 
-f.y += f.speed;
-f.x += f.drift;
+    if (f.x > canvas.width) f.x = 0;
+    if (f.x < 0) f.x = canvas.width;
+  });
 
-if(f.y>canvas.height) {
-f.y=-5;
-f.x=Math.random()*canvas.width;
+  requestAnimationFrame(snow);
 }
 
-if(f.x>canvas.width) f.x=0;
-if(f.x<0) f.x=canvas.width;
-
-});
-
-requestAnimationFrame(snow);
-
-}
-
-window.addEventListener("resize",resize);
+window.addEventListener("resize", resize);
 resize();
 snow();
 
 // ========================
-// UCAPAN OTOMATIS
+// UCAPAN NATAL
 // ========================
 
 let greetingOpened = false;
 
 function openGreeting() {
+  if (greetingOpened) return;
 
-if(greetingOpened) return;
+  greetingOpened = true;
 
-greetingOpened = true;
+  const greeting = document.getElementById("greeting");
+  greeting.classList.add("show");
 
-const greeting = document.getElementById("greeting");
+  document.getElementById("openGreeting").textContent =
+    "✨ UCAPAN TELAH DIBUKA";
 
-greeting.classList.add("show");
-
-document.getElementById("openGreeting").textContent =
-"✨ UCAPAN TELAH DIBUKA";
-
-launchOrnaments(55);
-
+  launchOrnaments(55);
 }
 
 // ========================
@@ -984,48 +855,42 @@ launchOrnaments(55);
 // ========================
 
 function launchOrnaments(total) {
+  const symbols = [
+    "✨", "⭐", "🎄", "🔴",
+    "🟡", "❄️", "🎁", "🌟"
+  ];
 
-const symbols = [
-"✨","⭐","🎄","🔴","🟡","❄️","🎁","🌟"
-];
+  for (let i = 0; i < total; i++) {
+    setTimeout(() => {
+      const item = document.createElement("div");
+      item.className = "magic";
 
-for(let i=0;i<total;i++) {
+      item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
 
-setTimeout(() => {
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.top = (45 + Math.random() * 40) + "vh";
 
-const item = document.createElement("div");
+      item.style.setProperty(
+        "--x",
+        (Math.random() * 400 - 200) + "px"
+      );
 
-item.className="magic";
+      item.style.setProperty(
+        "--y",
+        (-150 - Math.random() * 450) + "px"
+      );
 
-item.textContent =
-symbols[Math.floor(Math.random()*symbols.length)];
+      document.body.appendChild(item);
 
-item.style.left =
-Math.random()*100+"vw";
-
-item.style.top =
-(45+Math.random()*40)+"vh";
-
-item.style.setProperty("--x",
-(Math.random()*400-200)+"px");
-
-item.style.setProperty("--y",
-(-150-Math.random()*450)+"px");
-
-document.body.appendChild(item);
-
-setTimeout(() => item.remove(),3100);
-
-},i*35);
-
-}
-
+      setTimeout(() => item.remove(), 3100);
+    }, i * 35);
+  }
 }
 
 // ========================
 // KADO NATAL
 // ========================
-
 
 let giftOpened = false;
 
@@ -1033,8 +898,7 @@ const recipientName = "Bapak Andi dan Ibu Maria";
 const familyName = "serta seluruh keluarga tercinta";
 
 function openGift() {
-
-  if(giftOpened) return;
+  if (giftOpened) return;
 
   giftOpened = true;
 
@@ -1054,7 +918,6 @@ function openGift() {
     .textContent = "💝 HADIAH TELAH DIBUKA";
 
   launchOrnaments(60);
-
 }
 
 // ========================
@@ -1062,17 +925,15 @@ function openGift() {
 // ========================
 
 function showPayments() {
+  const section =
+    document.getElementById("paymentSection");
 
-const section =
-document.getElementById("paymentSection");
+  section.classList.add("show");
 
-section.classList.add("show");
-
-section.scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 // ========================
@@ -1080,39 +941,35 @@ block:"start"
 // ========================
 
 function copyText(elementId) {
+  const text =
+    document.getElementById(elementId).innerText.trim();
 
-const text =
-document.getElementById(elementId).innerText.trim();
-
-if(navigator.clipboard && window.isSecureContext) {
-
-navigator.clipboard.writeText(text)
-.then(() => alert("Nomor berhasil disalin!"))
-.catch(() => alert("Silakan salin nomor secara manual: "+text));
-
-} else {
-
-alert("Salin nomor berikut: "+text);
-
-}
-
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Nomor berhasil disalin!"))
+      .catch(() =>
+        alert("Silakan salin nomor secara manual: " + text)
+      );
+  } else {
+    alert("Salin nomor berikut: " + text);
+  }
 }
 
 // ========================
 // KONFIRMASI WHATSAPP
 // ========================
 
-// GANTI NOMOR INI DENGAN NOMOR WHATSAPP PEMILIK
-// Gunakan format 62, tanpa tanda + atau angka 0 di depan.
+// GANTI NOMOR DENGAN NOMOR WHATSAPP PEMILIK
+// Format 62, tanpa tanda + atau angka 0 di depan.
 
 const whatsappNumber = "628XXXXXXXXXX";
 
 const message =
-"Halo, saya ingin mengonfirmasi pengiriman hadiah Natal KITAKANIKAH. Terima kasih.";
+  "Halo, saya ingin mengonfirmasi pengiriman hadiah Natal KITAKANIKAH. Terima kasih.";
 
 document.getElementById("confirmWhatsApp").href =
-"https://wa.me/"+whatsappNumber+
-"?text="+encodeURIComponent(message);
+  "https://wa.me/" + whatsappNumber +
+  "?text=" + encodeURIComponent(message);
 
 </script>
 
