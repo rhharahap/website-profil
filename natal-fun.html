@@ -45,6 +45,23 @@ button:hover,.share:hover{transform:translateY(-2px)}
 .gift-result.show{display:block;animation:pop .5s ease both}
 @media(max-width:380px){.gift-options{grid-template-columns:1fr}.gift-choice span{display:inline-block;margin:0 8px 0 0}}
 
+
+/* SANTA'S GIFT CORNER */
+.money-gifts{display:none;margin:25px 0 12px;padding:18px 14px;border-radius:20px;background:linear-gradient(145deg,#174b35,#0d3528);color:#fff8e9;border:2px solid #d9ad4e;box-shadow:0 8px 22px #1238}
+.money-gifts.show{display:block;animation:pop .7s ease both}
+.money-gifts h3{margin:0;color:#ffdc83;font: bold 25px Georgia,serif}
+.money-gifts .intro{font-size:13px;line-height:1.6;color:#f8e9c8}
+.money-card{margin-top:12px;padding:14px;text-align:left;background:#fff8e9;color:#294332;border-radius:14px;border:1px solid #e7c875}
+.money-card h4{margin:0 0 9px;color:#a52b2b;font-size:16px}
+.money-line{font-size:13px;line-height:1.6;margin:5px 0;overflow-wrap:anywhere}
+.money-line strong{display:inline-block;min-width:94px}
+.copy-money{padding:9px 14px;margin:9px 0 0;font-size:12px;background:#176344;box-shadow:0 3px 0 #0b3d29}
+.qris-wrap{text-align:center}
+.qris-image{display:none;width:min(100%,220px);margin:12px auto;border:8px solid white;border-radius:10px;background:white}
+.qris-note{font-size:12px;color:#6b765e}
+.money-thanks{margin:17px 0 2px;color:#ffdc83;font: bold 20px Georgia,serif}
+.money-setup{font-size:11px;color:#f4dca8;margin-top:10px;line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -75,6 +92,35 @@ button:hover,.share:hover{transform:translateY(-2px)}
   </div>
   <div class="gift-result" id="giftResult" aria-live="polite"></div>
 </div>
+
+<section class="money-gifts" id="moneyGifts" aria-live="polite">
+  <div style="font-size:35px;margin-bottom:5px">🎅🎁✨</div>
+  <h3>Santa's Gift Corner</h3>
+  <p class="intro">A little gift, a lot of Christmas joy!<br>Ingin berbagi tanda kasih Natal? Hadiahmu akan langsung menuju penerima. ❤️</p>
+  <div class="money-card" id="bankCard">
+    <h4>🏦 Hadiah via Transfer Bank</h4>
+    <p class="money-line"><strong>Bank:</strong> <span id="bankName">Belum diatur</span></p>
+    <p class="money-line"><strong>No. rekening:</strong> <span id="bankNumber">Belum diatur</span></p>
+    <p class="money-line"><strong>Atas nama:</strong> <span id="bankOwner">Belum diatur</span></p>
+    <button class="copy-money" type="button" id="copyBank">📋 Salin nomor rekening</button>
+  </div>
+  <div class="money-card" id="walletCard">
+    <h4>📱 Hadiah via E-Wallet</h4>
+    <p class="money-line"><strong>Layanan:</strong> <span id="walletName">Belum diatur</span></p>
+    <p class="money-line"><strong>Nomor:</strong> <span id="walletNumber">Belum diatur</span></p>
+    <p class="money-line"><strong>Atas nama:</strong> <span id="walletOwner">Belum diatur</span></p>
+    <button class="copy-money" type="button" id="copyWallet">📋 Salin nomor e-wallet</button>
+  </div>
+  <div class="money-card qris-wrap" id="qrisCard">
+    <h4>✨ Hadiah via QRIS</h4>
+    <img class="qris-image" id="qrisImage" alt="QRIS penerima">
+    <p class="qris-note" id="qrisNote">QRIS penerima akan ditampilkan di sini.</p>
+  </div>
+  <p class="money-thanks">Thank You & Merry Christmas! ❤️</p>
+  <p class="intro">Semoga kebaikan yang dibagikan kembali menjadi sukacita berlipat ganda.</p>
+  <p class="money-setup">Catatan: detail pembayaran perlu diisi oleh pemilik undangan. KITAKANIKAH tidak menerima atau menahan dana.</p>
+</section>
+
 <div><button class="share" id="share" type="button">💌 BAGIKAN KARTU</button></div>
 <div class="from">Dengan kasih, dari KITAKANIKAH</div>
 <a class="back" href="index.html#services">← Kembali ke katalog KITAKANIKAH</a>
@@ -90,8 +136,44 @@ openBtn.addEventListener("click",()=>{
  openBtn.textContent="✨ UCAPAN TELAH DIBUKA";
  openBtn.disabled=true;
  document.getElementById("virtualGifts").classList.add("show");
+ moneySection.classList.add("show");
  burst();
 });
+
+const moneySection=document.getElementById("moneyGifts");
+const paymentParams={
+ bankName:params.get("bank")||"",
+ bankNumber:params.get("rek")||"",
+ bankOwner:params.get("pemilik")||"",
+ walletName:params.get("wallet")||"",
+ walletNumber:params.get("nomor")||"",
+ walletOwner:params.get("walletOwner")||"",
+ qris:params.get("qris")||""
+};
+function setPaymentText(id,value){document.getElementById(id).textContent=value||"Belum diatur";}
+setPaymentText("bankName",paymentParams.bankName);
+setPaymentText("bankNumber",paymentParams.bankNumber);
+setPaymentText("bankOwner",paymentParams.bankOwner);
+setPaymentText("walletName",paymentParams.walletName);
+setPaymentText("walletNumber",paymentParams.walletNumber);
+setPaymentText("walletOwner",paymentParams.walletOwner);
+if(paymentParams.qris){
+ const qris=document.getElementById("qrisImage");
+ qris.src=paymentParams.qris;
+ qris.style.display="block";
+ document.getElementById("qrisNote").style.display="none";
+ qris.addEventListener("error",()=>{qris.style.display="none";document.getElementById("qrisNote").textContent="Gambar QRIS tidak dapat dimuat. Periksa tautan gambar QRIS.";document.getElementById("qrisNote").style.display="block";});
+}
+async function copyPayment(value,label){
+ if(!value){alert("Nomor "+label+" belum diatur oleh pemilik undangan.");return;}
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);alert("Nomor "+label+" berhasil disalin.");}
+  else{const field=document.createElement("textarea");field.value=value;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();alert("Nomor "+label+" berhasil disalin.");}
+ }catch(e){alert("Silakan salin secara manual: "+value);}
+}
+document.getElementById("copyBank").addEventListener("click",()=>copyPayment(paymentParams.bankNumber,"rekening"));
+document.getElementById("copyWallet").addEventListener("click",()=>copyPayment(paymentParams.walletNumber,"e-wallet"));
+
 function burst(){
  const icons=["🎄","🎁","⭐","❄️","❤️","✨"];
  for(let i=0;i<32;i++){
