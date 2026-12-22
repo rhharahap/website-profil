@@ -919,6 +919,215 @@ footer {
   }
 }
 
+/* =====================================
+   MODERN ROYAL CHRISTMAS THEME
+   Forest Green • Ivory • Champagne Gold
+===================================== */
+
+:root {
+  --green: #123a2b;
+  --dark: #071c15;
+  --gold: #d9b66b;
+  --cream: #fffaf0;
+}
+
+body {
+  background: #071c15;
+  color: #fffaf0;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.scene {
+  background:
+    radial-gradient(ellipse at 50% 45%, #315b43 0%, transparent 60%),
+    linear-gradient(145deg, #071c15, #153e2e 55%, #06150f);
+}
+
+.content {
+  max-width: 760px;
+  padding: 55px 24px;
+}
+
+.brand {
+  color: #e5c982;
+  letter-spacing: 7px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+h1 {
+  color: #f6e8c5;
+  font-size: clamp(42px, 8vw, 76px);
+  letter-spacing: 2px;
+  text-shadow: 0 5px 30px #0008;
+}
+
+.subtitle {
+  color: #eee5d4;
+  font-size: 17px;
+  letter-spacing: .5px;
+}
+
+.gold-line {
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e6c77e, transparent);
+}
+
+.from,
+.section-label {
+  color: #e6c77e;
+  letter-spacing: 5px;
+}
+
+button {
+  background: linear-gradient(135deg, #e9d49c, #c6a45d);
+  border: 1px solid #f6e8c5;
+  color: #153b2b;
+  border-radius: 4px;
+  padding: 15px 27px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  box-shadow: 0 8px 25px #0003;
+}
+
+button:hover {
+  background: #fff4d9;
+  color: #123a2b;
+  transform: translateY(-2px);
+}
+
+.greeting,
+.gift-info,
+.santa-greeting {
+  background: linear-gradient(145deg, #fffaf0, #f0e6d1);
+  color: #244333;
+  border: 1px solid #d9b66b;
+  border-radius: 5px;
+  box-shadow: 0 18px 45px #0004;
+}
+
+.greeting h2,
+.gift-info h3,
+.santa-greeting h3 {
+  color: #9a7534;
+}
+
+.greeting p,
+.gift-info p,
+.santa-greeting p {
+  color: #385342;
+}
+
+.santa-greeting .recipient {
+  color: #8a672d;
+}
+
+.santa-greeting .santa-sign {
+  color: #9a7534;
+}
+
+.gift-section {
+  background:
+    radial-gradient(ellipse at top, #244d38, transparent 70%),
+    #081c15;
+  padding: 85px 20px;
+}
+
+.gift-section h2 {
+  color: #f2dfb4;
+  font-size: clamp(29px, 5vw, 40px);
+  letter-spacing: 1px;
+}
+
+.gift-description {
+  color: #e9e0d0;
+  font-size: 15px;
+}
+
+.gift-body {
+  background: linear-gradient(135deg, #1b5039, #0b2b1e);
+  border: 2px solid #d9b66b;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.gift-lid {
+  background: linear-gradient(135deg, #286044, #123a2b);
+  border-color: #d9b66b;
+}
+
+.gift-body:before,
+.gift-lid:before {
+  background: linear-gradient(90deg, #c49b50, #f7e5ad, #c49b50);
+}
+
+.gift-bow {
+  color: #e8cd8e;
+}
+
+.payment-section {
+  margin-top: 35px;
+}
+
+.payment-card {
+  background: linear-gradient(145deg, #fffaf0, #f0e6d1);
+  color: #244333;
+  border: 1px solid #d9b66b;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px #0003;
+  padding: 25px;
+}
+
+.payment-card h3 {
+  color: #8a672d;
+}
+
+.payment-card p {
+  color: #385342;
+}
+
+.account-number {
+  color: #123a2b;
+}
+
+.copy-btn {
+  background: #153e2e;
+  color: #f4e5bd;
+  border-color: #d9b66b;
+}
+
+.confirm-btn {
+  background: #153e2e;
+  color: #f4e5bd;
+  border: 1px solid #d9b66b;
+}
+
+.qris-placeholder {
+  color: #8a672d;
+  border-color: #b99a5c;
+}
+
+footer {
+  background: #04120d;
+  color: #d9b66b;
+  letter-spacing: 3px;
+  padding: 30px 15px;
+}
+
+@media(max-width:480px) {
+  .content {
+    padding: 35px 18px;
+  }
+
+  .gift-section {
+    padding: 65px 18px;
+  }
+
+  .payment-card {
+    padding: 20px;
+  }
+}
+
 </style>
 </head>
 
