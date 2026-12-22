@@ -71,7 +71,7 @@ footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
 <p class="message" id="sender"></p>
 <h2>Hadiah Kecil dari Wonderland</h2>
 <div class="gifts"><button type="button" class="gift" onclick="chooseGift(this,0)"><b>🔔</b>Lonceng Harapan</button><button type="button" class="gift" onclick="chooseGift(this,1)"><b>🧸</b>Peluk Hangat</button><button type="button" class="gift" onclick="chooseGift(this,2)"><b>🎁</b>Kejutan Natal</button></div><p id="giftChoice" class="message">Pilih salah satu hadiah virtual di atas.</p>
-<div class="payment" id="payment" aria-label="Christmas Gift Corner"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div class="payment-tabs"><button type="button" data-pay="bank">🏦 Transfer Bank</button><button type="button" data-pay="wallet">📱 E-Wallet</button><button type="button" data-pay="qris">▦ QRIS</button></div><div id="payDetails" class="payment-detail" aria-live="polite">Pilih metode kado online di atas.</div><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
+<div class="payment" id="payment" aria-label="Christmas Gift Corner"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div class="payment-tabs"><button type="button" data-pay="bank">🏦 Transfer Bank</button><button type="button" data-pay="wallet">📱 E-Wallet</button><button type="button" data-pay="qris">▦ QRIS</button></div><div id="payDetails" class="payment-detail" aria-live="polite">Pilih metode kado online di atas.</div><a id="giftConfirm" href="#" target="_blank" rel="noopener" style="display:none;margin:14px auto 0;padding:11px 15px;border-radius:10px;background:#245879;color:white;text-align:center;text-decoration:none">💌 Konfirmasi hadiah melalui WhatsApp</a><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
 <div class="actions"><button onclick="shareCard()">Bagikan Kartu</button><button onclick="window.location.href='natal-katalog.html'">Pilih Kartu Lain</button></div>
 </div>
 </section></main>
@@ -80,6 +80,8 @@ footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
 const params=new URLSearchParams(location.search);
 const recipient=params.get('untuk')||'Keluarga Tercinta';
 const sender=params.get('dari')||'';
+const giftWa=(params.get('wa')||'').replace(/[^0-9]/g,'');
+if(/^62[0-9]{8,13}$/.test(giftWa)){const a=document.getElementById('giftConfirm');a.href='https://wa.me/'+giftWa+'?text='+encodeURIComponent('Halo, saya ingin mengonfirmasi pengiriman hadiah Natal. Terima kasih.');a.style.display='block';}
 const message=params.get('pesan')||'Semoga kasih dan damai Natal selalu menyertai setiap langkah. Kiranya tahun yang baru dipenuhi harapan, kesehatan, dan kebahagiaan.';
 document.getElementById('recipient').textContent='Untuk '+recipient;
 document.getElementById('message').textContent=message;
