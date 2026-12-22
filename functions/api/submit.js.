@@ -12,29 +12,62 @@ export async function onRequestPost(context) {
 
     const data = await context.request.json();
 
-    const nama = String(data.nama || "").trim();
-    const ucapan = String(data.ucapan || "").trim();
+    const recipientName = String(data.recipient_name || "").trim();
+    const slug = String(data.slug || "").trim().toLowerCase();
 
-    if (!nama || !ucapan) {
-      return Response.json(
-        { success: false, message: "Nama dan ucapan wajib diisi." },
-        { status: 400 }
-      );
+    if (!recipientName || !slug) {
+      return Response.json({
+        success: false,
+        message: "Nama penerima dan slug wajib diisi."
+      }, { status: 400 });
     }
 
-    await db.prepare(
-      "INSERT INTO natal_customers (nama, ucapan) VALUES (?, ?)"
-    ).bind(nama, ucapan).run();
+    if (!/^[a-z0-9-]+$/.test(slug)) {
+      return Response.json({
+        success: false,
+        message: "Format slug tidak valid."
+      }, { status: 400 });
+    }
+
+    await db.prepare(`
+      INSERT INTO customers (
+        slug,
+        recipient_name,
+        family_name,
+        greeting,
+        bank_name,
+        bank_account,
+        bank_owner,
+        ewallet_name,
+        ewallet_number,
+        qris_image_url,
+        whatsapp_number,
+        status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')
+    `).bind(
+      slug,
+      recipientName,
+      data.family_name || null,
+      data.greeting || null,
+      data.bank_name || null,
+      data.bank_account || null,
+      data.bank_owner || null,
+      data.ewallet_name || null,
+      data.ewallet_number || null,
+      data.qris_image_url || null,
+      data.whatsapp_number || null
+    ).run();
 
     return Response.json({
       success: true,
-      message: "Ucapan Natal berhasil disimpan."
+      message: "Data Natal berhasil disimpan.",
+      slug
     });
 
   } catch (error) {
-    return Response.json(
-      { success: false, message: "Terjadi kesalahan server." },
-      { status: 500 }
-    );
+    return Response.json({
+      success: false,
+      message: "Gagal menyimpan data. Periksa kemungkinan slug sudah digunakan."
+    }, { status: 500 });
   }
 }
