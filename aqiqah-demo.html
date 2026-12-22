@@ -622,6 +622,16 @@
     }
 
     function setupInvitation() {
+      // Data kado dapat diatur melalui halaman pengaturan-kado.html.
+      const params = new URLSearchParams(window.location.search);
+      dataUndangan.bankName = params.get("bank") || dataUndangan.bankName;
+      dataUndangan.bankAccount = params.get("rek") || dataUndangan.bankAccount;
+      dataUndangan.bankOwner = params.get("pemilik") || dataUndangan.bankOwner;
+      dataUndangan.walletName = params.get("wallet") || dataUndangan.walletName;
+      dataUndangan.walletNumber = params.get("nomor") || dataUndangan.walletNumber;
+      dataUndangan.walletOwner = params.get("walletOwner") || dataUndangan.walletOwner;
+      dataUndangan.qrisImage = params.get("qris") || dataUndangan.qrisImage;
+      dataUndangan.whatsapp = params.get("wa") || dataUndangan.whatsapp;
       const nama = dataUndangan.namaBayi;
 
       setText("coverBabyName", nama);
