@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koleksi Kartu Ucapan Natal Digital — KITAKANIKAH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(160deg, #0b1d26 0%, #143642 50%, #0f2027 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: #facc15;
+      text-decoration: none;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .preview {
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .preview .icon {
+      font-size: 3.1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .preview .label-theme {
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .preview.royal {
+      background: linear-gradient(135deg, #4a0404 0%, #7f1d1d 55%, #b45309 100%);
+      color: #fde68a;
+    }
+
+    .preview.warm {
+      background: linear-gradient(135deg, #451a03 0%, #9a3412 55%, #d97706 100%);
+      color: #ffedd5;
+    }
+
+    .preview.white {
+      background: linear-gradient(135deg, #dbeafe 0%, #f8fafc 55%, #bfdbfe 100%);
+      color: #1e3a8a;
+    }
+
+    .preview.white .label-theme {
+      background: rgba(30, 58, 138, 0.12);
+    }
+
+    .preview.fun {
+      background: linear-gradient(135deg, #dc2626 0%, #16a34a 55%, #f59e0b 100%);
+      color: #ffffff;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-body h2 {
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .btn-preview {
+      display: block;
+      text-align: center;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-preview:hover {
+      background: #fde047;
+      transform: scale(1.02);
+    }
+
+    .classic-box {
+      margin-top: 40px;
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .classic-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .classic-box p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .btn-classic {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+
+    .btn-classic:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snowContainer"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <a href="index.html" class="brand">KITAKANIKAH</a>
+      <a href="index.html" class="btn-back">← Kembali ke Beranda</a>
+    </header>
+
+    <section class="hero">
+      <span class="badge">✨ Edisi Spesial Natal</span>
+      <h1>Koleksi Kartu Ucapan Natal Digital</h1>
+      <p>
+        Pilih desain favorit Anda. Setiap kartu dilengkapi animasi hidup,
+        ucapan yang dapat dipersonalisasi nama pengirim & penerima, serta tombol
+        berbagi langsung ke WhatsApp.
+      </p>
+    </section>
+
+    <main class="grid">
+      <article class="card">
+        <div class="preview royal">
+          <div class="icon">👑</div>
+          <span class="label-theme">Mewah & Elegan</span>
+        </div>
+        <div class="card-body">
+          <h2>Royal Christmas</h2>
+          <p>Nuansa merah marun dan emas klasik dengan kilau bintang, ornamen mewah, dan sentuhan elegan.</p>
+          <a href="natal-royal.html" class="btn-preview">Lihat Preview</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview warm">
+          <div class="icon">🕯️</div>
+          <span class="label-theme">Hangat & Cozy</span>
+        </div>
+        <div class="card-body">
+          <h2>Warm Christmas</h2>
+          <p>Atmosfer hangat dengan cahaya lampu bokeh keemasan, lilin Natal, dan pesan penuh kehangatan.</p>
+          <a href="natal-warm.html" class="btn-preview">Lihat Preview</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview white">
+          <div class="icon">❄️</div>
+          <span class="label-theme">Minimalis & Bersih</span>
+        </div>
+        <div class="card-body">
+          <h2>White Christmas</h2>
+          <p>Dominasi putih salju dan biru es lembut dengan efek kaca modern serta hujan salju yang tenang.</p>
+          <a href="natal-white.html" class="btn-preview">Lihat Preview</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview fun">
+          <div class="icon">🎅</div>
+          <span class="label-theme">Ceria & Interaktif</span>
+        </div>
+        <div class="card-body">
+          <h2>Merry Christmas Fun</h2>
+          <p>Penuh warna cerah, animasi ceria, kotak hadiah kejutan, dan konfeti untuk suasana Natal yang meriah.</p>
+          <a href="natal-fun.html" class="btn-preview">Lihat Preview</a>
+        </div>
+      </article>
+    </main>
+
+    <section class="classic-box">
+      <div>
+        <h3>🎄 Demo Kartu Natal Klasik (Versi Sebelumnya)</h3>
+        <p>Kartu interaktif dengan pohon, lampu, salju, kotak hadiah, dan karakter Sinterklas tetap bisa Anda buka.</p>
+      </div>
+      <a href="natal-demo.html" class="btn-classic">Buka Versi Klasik</a>
+    </section>
+
+    <footer>
+      © <span id="year"></span> KITAKANIKAH — Kartu Ucapan & Undangan Digital
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const snowContainer = document.getElementById("snowContainer");
+    const flakes = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 35; i++) {
+      const el = document.createElement("span");
+      el.className = "snowflake";
+      el.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = 10 + Math.random() * 14 + "px";
+      el.style.animationDuration = 6 + Math.random() * 10 + "s";
+      el.style.animationDelay = Math.random() * 8 + "s";
+      el.style.opacity = 0.35 + Math.random() * 0.55;
+      snowContainer.appendChild(el);
+    }
+  </script>
+</body>
+</html>
