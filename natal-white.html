@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>White Christmas — Kartu Ucapan Natal Digital | KITAKANIKAH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(165deg, #bfdbfe 0%, #eff6ff 48%, #dbeafe 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Hujan salju halus */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snow {
+      position: absolute;
+      top: -20px;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(59, 130, 246, 0.45);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(14px) rotate(180deg); }
+      100% { transform: translateY(108vh) translateX(-10px) rotate(360deg); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 52px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 64, 175, 0.2);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      color: #1e3a8a;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Kartu efek kaca (glassmorphism) */
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(30, 58, 138, 0.14);
+    }
+
+    .snowflake-hero {
+      font-size: 3.4rem;
+      display: inline-block;
+      color: #2563eb;
+      text-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      animation: spinSlow 14s linear infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #3b82f6;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 5.5vw, 2.8rem);
+      color: #1e3a8a;
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 64px;
+      height: 2px;
+      margin: 0 auto 18px;
+      background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+    }
+
+    .to-label {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .recipient {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 4px 0 16px;
+    }
+
+    .message {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: #334155;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    .sender {
+      font-size: 0.95rem;
+      color: #1e40af;
+      margin-bottom: 20px;
+    }
+
+    .btn-gift {
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s;
+    }
+
+    .btn-gift:active {
+      transform: scale(0.96);
+    }
+
+    .gift-note {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(219, 234, 254, 0.75);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #1e3a8a;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .editor {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.08);
+    }
+
+    .editor h2 {
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: #334155;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #25d366;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #60a5fa;
+      background: rgba(255, 255, 255, 0.7);
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #1e40af;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="natal-katalog.html" class="btn-nav">← Koleksi Natal</a>
+      <a href="index.html" class="btn-nav">Beranda</a>
+    </nav>
+
+    <main class="card">
+      <div class="snowflake-hero" aria-hidden="true">❄</div>
+      <div class="eyebrow">White Christmas Edition</div>
+      <h1>Damai Natal yang Suci & Tenang</h1>
+      <div class="divider"></div>
+
+      <div class="to-label">Teruntuk,</div>
+      <div class="recipient" id="displayTo">Keluarga & Sahabat Tercinta</div>
+
+      <p class="message" id="displayMsg">
+        Seperti salju putih yang lembut menyelimuti bumi, semoga kasih dan damai
+        Natal membawa ketenangan, kemurnian hati, serta harapan baru yang cerah
+        untuk Anda dan keluarga tercinta.
+      </p>
+
+      <div class="sender">Salam damai, <strong id="displayFrom">Keluarga Besar KITAKANIKAH</strong></div>
+
+      <button type="button" class="btn-gift" id="giftBtn">❄️ Turunkan Salju & Buka Pesan</button>
+      <div class="gift-note" id="giftNote">
+        🕊️ Selamat Hari Natal dan Tahun Baru. Semoga setiap hari di depan dipenuhi keteduhan, kesehatan, dan berkat yang melimpah.
+      </div>
+    </main>
+
+    <section class="editor">
+      <h2>Personalisasi & Bagikan Kartu Ini</h2>
+      <div class="field">
+        <label for="inputTo">Nama Penerima</label>
+        <input type="text" id="inputTo" placeholder="Contoh: Ibu Maria & Keluarga" />
+      </div>
+      <div class="field">
+        <label for="inputFrom">Nama Pengirim</label>
+        <input type="text" id="inputFrom" placeholder="Contoh: Keluarga Besar Harahap" />
+      </div>
+      <div class="field">
+        <label for="inputMsg">Ucapan Natal</label>
+        <textarea id="inputMsg" placeholder="Tulis ucapan Natal pribadi Anda di sini..."></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-wa" id="btnWa">📲 Bagikan ke WhatsApp</button>
+        <button type="button" class="btn-copy" id="btnCopy">🔗 Salin Tautan Personal</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </section>
+
+    <footer>
+      KITAKANIKAH — White Christmas Digital Card
+    </footer>
+  </div>
+
+  <script>
+    const snowLayer = document.getElementById("snowLayer");
+    const flakes = ["❄", "❅", "❆", "✻", "•"];
+
+    function spawnSnow(count) {
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("span");
+        s.className = "snow";
+        s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.fontSize = 10 + Math.random() * 18 + "px";
+        s.style.animationDuration = 6 + Math.random() * 9 + "s";
+        s.style.animationDelay = Math.random() * 4 + "s";
+        s.style.opacity = 0.55 + Math.random() * 0.45;
+        snowLayer.appendChild(s);
+      }
+    }
+
+    spawnSnow(34);
+
+    // Tombol salju interaktif & buka pesan
+    const giftBtn = document.getElementById("giftBtn");
+    const giftNote = document.getElementById("giftNote");
+    let extraAdded = false;
+    giftBtn.addEventListener("click", () => {
+      const isOpen = giftNote.style.display === "block";
+      giftNote.style.display = isOpen ? "none" : "block";
+      giftBtn.textContent = isOpen ? "❄️ Turunkan Salju & Buka Pesan" : "✨ Tutup Pesan Damai";
+      if (!extraAdded) {
+        spawnSnow(20);
+        extraAdded = true;
+      }
+    });
+
+    // Personalisasi real-time & parameter URL
+    const inputTo = document.getElementById("inputTo");
+    const inputFrom = document.getElementById("inputFrom");
+    const inputMsg = document.getElementById("inputMsg");
+    const displayTo = document.getElementById("displayTo");
+    const displayFrom = document.getElementById("displayFrom");
+    const displayMsg = document.getElementById("displayMsg");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const defaultTo = displayTo.textContent;
+    const defaultFrom = displayFrom.textContent;
+    const defaultMsg = displayMsg.textContent.trim();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("to")) {
+      displayTo.textContent = params.get("to");
+      inputTo.value = params.get("to");
+    }
+    if (params.get("from")) {
+      displayFrom.textContent = params.get("from");
+      inputFrom.value = params.get("from");
+    }
+    if (params.get("msg")) {
+      displayMsg.textContent = params.get("msg");
+      inputMsg.value = params.get("msg");
+    }
+
+    function updateCard() {
+      displayTo.textContent = inputTo.value.trim() || defaultTo;
+      displayFrom.textContent = inputFrom.value.trim() || defaultFrom;
+      displayMsg.textContent = inputMsg.value.trim() || defaultMsg;
+    }
+
+    inputTo.addEventListener("input", updateCard);
+    inputFrom.addEventListener("input", updateCard);
+    inputMsg.addEventListener("input", updateCard);
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href.split("?")[0]);
+      if (inputTo.value.trim()) url.searchParams.set("to", inputTo.value.trim());
+      if (inputFrom.value.trim()) url.searchParams.set("from", inputFrom.value.trim());
+      if (inputMsg.value.trim()) url.searchParams.set("msg", inputMsg.value.trim());
+      return url.toString();
+    }
+
+    document.getElementById("btnWa").addEventListener("click", () => {
+      const toName = inputTo.value.trim() || defaultTo;
+      const fromName = inputFrom.value.trim() || defaultFrom;
+      const shareUrl = buildShareUrl();
+      const text = `❄️ *Selamat Hari Natal* untuk *${toName}*\n\n${displayMsg.textContent.trim()}\n\nSalam damai,\n*${fromName}*\n\nBuka kartu ucapan interaktifnya di sini:\n${shareUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildShareUrl());
+        statusMsg.textContent = "Tautan personal berhasil disalin!";
+      } catch {
+        statusMsg.textContent = "Gagal menyalin otomatis. Salin tautan dari address bar browser.";
+      }
+      setTimeout(() => (statusMsg.textContent = ""), 3000);
+    });
+  </script>
+</body>
+</html>
