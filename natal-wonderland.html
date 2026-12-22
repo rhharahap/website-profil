@@ -40,8 +40,16 @@ button{border:0;border-radius:30px;padding:14px 23px;background:linear-gradient(
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .actions button{margin:8px 0 0}
 footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
-.snow{position:fixed;top:-15px;color:#fff;pointer-events:none;z-index:3;animation:fall linear infinite;text-shadow:0 0 8px #fff}
-@keyframes fall{to{transform:translateY(110vh) translateX(25px)}}
+.snow,.ornament{position:fixed;top:-35px;pointer-events:none;z-index:8;animation:fall linear infinite;text-shadow:0 0 12px #fff}
+.snow{color:#fff}.ornament{filter:drop-shadow(0 2px 8px #fff8)}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@keyframes giftPop{0%{transform:scale(.82) rotate(-5deg);opacity:.45}65%{transform:scale(1.09) rotate(3deg)}100%{transform:scale(1);opacity:1}}
+@keyframes sparkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.35)}}
+@keyframes cornerReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.gift.active{animation:giftPop .55s ease both;box-shadow:0 0 22px #e6b95d99}
+.gift.active b{animation:sparkle .8s ease-in-out 2}
+.payment.reveal{animation:cornerReveal .8s ease both;box-shadow:0 0 24px #d49c4266}
+#giftChoice{min-height:28px}
 @media(max-width:480px){.village{gap:7px}.house{transform:scale(.82);transform-origin:bottom}.gifts{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -73,20 +81,21 @@ const message=params.get('pesan')||'Semoga kasih dan damai Natal selalu menyerta
 document.getElementById('recipient').textContent='Untuk '+recipient;
 document.getElementById('message').textContent=message;
 if(sender)document.getElementById('sender').textContent='Dengan kasih, '+sender;
-function openCard(){document.getElementById('inside').style.display='block';document.getElementById('openBtn').style.display='none';document.getElementById('inside').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function chooseGift(el,index){document.querySelectorAll('.gift').forEach(x=>x.classList.remove('active'));el.classList.add('active');const names=['Lonceng Harapan','Peluk Hangat','Kejutan Natal'];document.getElementById('giftChoice').textContent='Kamu memilih: '+names[index]+' 🎁';}
+function dropOrnaments(){const symbols=['❄','✨','🎄','🔔','⭐','🎁','❅'];for(let i=0;i<48;i++){const s=document.createElement('span');s.className=i%3===0?'ornament':'snow';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(Math.random()*2)+'s';s.style.fontSize=(12+Math.random()*18)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),17000);}}
+function openCard(){const inside=document.getElementById('inside');inside.style.display='block';document.getElementById('openBtn').style.display='none';dropOrnaments();const corner=document.getElementById('payment');corner.classList.add('reveal');showPayment('bank');inside.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function chooseGift(el,index){document.querySelectorAll('.gift').forEach(x=>{x.classList.remove('active');x.style.animation='none';});void el.offsetWidth;el.style.animation='';el.classList.add('active');const names=['Lonceng Harapan','Peluk Hangat','Kejutan Natal'];const lines=['Semoga setiap bunyi lonceng membawa kabar baik dan harapan baru.','Semoga kehangatan dan kasih selalu memelukmu di hari Natal.','Semoga kejutan kecil ini membawa sukacita besar untukmu.'];document.getElementById('giftChoice').textContent='🎉 '+names[index]+' — '+lines[index];dropOrnaments();}
 function showPayment(type){const box=document.getElementById('payDetails');document.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('active',x.dataset.pay===type));box.innerHTML='';
 const fields=type==='bank'?[['Bank',params.get('bank')],['No. rekening',params.get('rek')],['Atas nama',params.get('pemilik')]]:type==='wallet'?[['Layanan',params.get('wallet')],['Nomor',params.get('nomor')],['Atas nama',params.get('walletOwner')]]:[];
 const heading=document.createElement('h4');heading.textContent=type==='bank'?'Hadiah melalui Transfer Bank':type==='wallet'?'Hadiah melalui E-Wallet':'Hadiah melalui QRIS';box.appendChild(heading);
 if(type==='qris'){const url=params.get('qris');if(url){const img=document.createElement('img');img.src=url;img.alt='QRIS penerima';img.style.cssText='display:block;max-width:210px;width:100%;margin:12px auto;border:7px solid #fff;border-radius:8px';img.onerror=()=>{img.replaceWith(document.createTextNode('Gambar QRIS tidak dapat dimuat.'))};box.appendChild(img);}else{box.appendChild(document.createTextNode('QRIS belum diatur oleh pemilik kartu.'));}return;}
 fields.forEach(([label,value])=>{const p=document.createElement('p');const strong=document.createElement('b');strong.textContent=label+': ';p.appendChild(strong);p.appendChild(document.createTextNode(value||'Belum diatur'));box.appendChild(p);});
-const key=type==='bank'?'rek':'nomor';if(params.get(key)){const btn=document.createElement('button');btn.type='button';btn.textContent=type==='bank'?'Salin nomor rekening':'Salin nomor e-wallet';btn.onclick=()=>copyText(key);box.appendChild(btn);}
+const key=type==='bank'?'rek':'nomor';if(params.get(key)){const btn=document.createElement('button');btn.type='button';btn.textContent=type==='bank'?'Salin nomor rekening':'Salin nomor e-wallet';btn.onclick=()=>copyPaymentValue(key);box.appendChild(btn);}
 }
-function copyText(key){const value=params.get(key)||'';if(!value){alert('Informasi belum diatur oleh pemilik kartu.');return;}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>alert('Berhasil disalin.')).catch(()=>prompt('Salin nomor ini:',value));}else{prompt('Salin nomor ini:',value);}}
+function copyPaymentValue(key){const value=params.get(key)||'';if(!value){alert('Informasi belum diatur oleh pemilik kartu.');return;}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>alert('Berhasil disalin.')).catch(()=>prompt('Salin nomor ini:',value));}else{prompt('Salin nomor ini:',value);}}
 document.querySelectorAll('[data-pay]').forEach(btn=>btn.addEventListener('click',()=>showPayment(btn.dataset.pay)));
 function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeJS(v){return String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
-function copyText(v){navigator.clipboard?.writeText(v).then(()=>alert('Berhasil disalin')).catch(()=>alert('Silakan salin: '+v));}
+
 function shareCard(){const url=location.href;if(navigator.share)navigator.share({title:'Christmas Wonderland',text:'Ada ucapan Natal spesial untukmu 🎄',url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert('Link kartu berhasil disalin'));else prompt('Salin link kartu ini:',url);}
 for(let i=0;i<34;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';s.style.fontSize=(9+Math.random()*12)+'px';document.body.appendChild(s);}
 </script>
