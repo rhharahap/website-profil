@@ -1,0 +1,40 @@
+
+export async function onRequestPost(context) {
+  try {
+    const db = context.env.DB;
+
+    if (!db) {
+      return Response.json(
+        { success: false, message: "Database belum terhubung." },
+        { status: 500 }
+      );
+    }
+
+    const data = await context.request.json();
+
+    const nama = String(data.nama || "").trim();
+    const ucapan = String(data.ucapan || "").trim();
+
+    if (!nama || !ucapan) {
+      return Response.json(
+        { success: false, message: "Nama dan ucapan wajib diisi." },
+        { status: 400 }
+      );
+    }
+
+    await db.prepare(
+      "INSERT INTO natal_customers (nama, ucapan) VALUES (?, ?)"
+    ).bind(nama, ucapan).run();
+
+    return Response.json({
+      success: true,
+      message: "Ucapan Natal berhasil disimpan."
+    });
+
+  } catch (error) {
+    return Response.json(
+      { success: false, message: "Terjadi kesalahan server." },
+      { status: 500 }
+    );
+  }
+}
