@@ -16,12 +16,13 @@
 
 :root {
   --green: #102c20;
+  --dark: #071b14;
   --gold: #e9c875;
   --cream: #fff5dc;
 }
 
 body {
-  background: var(--green);
+  background: var(--dark);
   color: var(--cream);
   font-family: Georgia, serif;
   overflow-x: hidden;
@@ -31,13 +32,13 @@ body {
   min-height: 100vh;
   position: relative;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 60%, #315b3b 0%, transparent 55%),
-    linear-gradient(180deg, #071b14, #163d2b 65%, #071b14);
+    radial-gradient(ellipse at 50% 60%, #315b3b, transparent 55%),
+    linear-gradient(180deg,#071b14,#163d2b 65%,#071b14);
 }
 
 #snow {
@@ -46,31 +47,31 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 5;
+  z-index: 2;
 }
 
 .content {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding: 40px 20px;
-  animation: appear 2s ease;
+  max-width: 700px;
+  padding: 40px 18px;
 }
 
 .brand {
   color: var(--gold);
   letter-spacing: 5px;
   font-size: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
 .tree {
   position: relative;
   width: 250px;
   height: 330px;
-  margin: 0 auto 25px;
+  margin: 0 auto 15px;
   animation: float 4s ease-in-out infinite;
-  filter: drop-shadow(0 0 30px #e8bd5960);
+  filter: drop-shadow(0 0 25px #e8bd5960);
 }
 
 .star {
@@ -93,10 +94,10 @@ body {
   border-left: 105px solid transparent;
   border-right: 105px solid transparent;
   border-bottom: 125px solid #205c39;
-  filter: drop-shadow(0 4px 8px #06150d);
 }
 
 .layer.one { top: 32px; }
+
 .layer.two {
   top: 100px;
   border-left-width: 130px;
@@ -104,6 +105,7 @@ body {
   border-bottom-width: 145px;
   border-bottom-color: #174a2e;
 }
+
 .layer.three {
   top: 175px;
   border-left-width: 155px;
@@ -125,8 +127,7 @@ body {
 .lights {
   position: absolute;
   inset: 40px 25px 35px;
-  z-index: 3;
-  pointer-events: none;
+  z-index: 4;
 }
 
 .light {
@@ -139,31 +140,30 @@ body {
   animation: blink 1.5s infinite alternate;
 }
 
-.light:nth-child(1) {top: 40px;left: 48%}
-.light:nth-child(2) {top: 95px;left: 25%}
-.light:nth-child(3) {top: 115px;left: 75%}
-.light:nth-child(4) {top: 165px;left: 15%}
-.light:nth-child(5) {top: 190px;left: 80%}
-.light:nth-child(6) {top: 235px;left: 45%}
-.light:nth-child(7) {top: 275px;left: 65%}
-.light:nth-child(8) {top: 145px;left: 48%}
+.light:nth-child(1) {top:40px;left:48%}
+.light:nth-child(2) {top:95px;left:25%}
+.light:nth-child(3) {top:115px;left:75%}
+.light:nth-child(4) {top:165px;left:15%}
+.light:nth-child(5) {top:190px;left:80%}
+.light:nth-child(6) {top:235px;left:45%}
+.light:nth-child(7) {top:275px;left:65%}
+.light:nth-child(8) {top:145px;left:48%}
 
 .ornament {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   font-size: 23px;
-  animation: swing 3s ease-in-out infinite;
+  animation: swing 3s infinite;
 }
 
-.ornament:nth-child(1) {top: 90px;left: 30px}
-.ornament:nth-child(2) {top: 145px;right: 20px}
-.ornament:nth-child(3) {top: 210px;left: 45px}
-.ornament:nth-child(4) {top: 250px;right: 40px}
+.ornament:nth-child(1) {top:90px;left:30px}
+.ornament:nth-child(2) {top:145px;right:20px}
+.ornament:nth-child(3) {top:210px;left:45px}
+.ornament:nth-child(4) {top:250px;right:40px}
 
 h1 {
-  font-size: clamp(35px, 7vw, 65px);
+  font-size: clamp(35px,7vw,65px);
   color: var(--gold);
-  letter-spacing: 2px;
   text-shadow: 0 0 25px #e9c87560;
   margin-bottom: 16px;
 }
@@ -173,7 +173,6 @@ h1 {
   line-height: 1.8;
   max-width: 480px;
   margin: auto;
-  color: #f8ebcf;
 }
 
 .gold-line {
@@ -184,28 +183,21 @@ h1 {
 }
 
 .from {
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 2px;
   color: var(--gold);
 }
 
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
-}
-
 button {
   border: 1px solid var(--gold);
-  padding: 13px 22px;
+  padding: 13px 23px;
   background: transparent;
   color: var(--gold);
   border-radius: 30px;
   cursor: pointer;
   font-family: inherit;
   transition: .3s;
+  font-size: 14px;
 }
 
 button:hover {
@@ -214,56 +206,322 @@ button:hover {
   box-shadow: 0 0 20px #e9c87570;
 }
 
-.message {
-  display: none;
-  margin: 25px auto 0;
-  max-width: 420px;
-  padding: 25px;
-  border: 1px solid #d7b76d80;
-  background: #0b281cdd;
-  border-radius: 12px;
-  line-height: 1.9;
-  animation: appear 1s ease;
+button:disabled {
+  opacity: .6;
+  cursor: default;
 }
 
-.message.show {
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* UCAPAN NATAL */
+
+.greeting {
+  display: none;
+  max-width: 520px;
+  margin: 30px auto 0;
+  padding: 25px 20px;
+  border: 1px solid #d7b76d80;
+  background: #0b281cdd;
+  border-radius: 14px;
+  line-height: 1.9;
+  animation: greetingIn 1.5s ease forwards;
+}
+
+.greeting.show {
   display: block;
 }
 
-footer {
-  position: relative;
-  z-index: 6;
-  padding: 20px;
+.greeting h2 {
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.greeting p {
+  font-size: 15px;
+}
+
+/* ORNAMEN BERTERBANGAN */
+
+.magic {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  animation: fly 3s ease-out forwards;
+  font-size: 28px;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0,0) scale(.3) rotate(0);
+    opacity: 0;
+  }
+  30% { opacity: 1; }
+  100% {
+    transform: translate(var(--x),var(--y)) scale(1.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* BAGIAN KADO */
+
+.gift-section {
+  padding: 65px 18px;
   text-align: center;
+  background:
+    radial-gradient(ellipse at top,#244a34,#071b14 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.gift-section h2 {
+  font-size: 32px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.gift-description {
+  color: #e9dec6;
+  line-height: 1.8;
+  max-width: 480px;
+  margin: auto;
+  font-size: 14px;
+}
+
+.gift-box {
+  width: 150px;
+  height: 130px;
+  margin: 45px auto 25px;
+  position: relative;
+  cursor: pointer;
+  animation: giftFloat 3s infinite ease-in-out;
+}
+
+.gift-body {
+  position: absolute;
+  width: 150px;
+  height: 105px;
+  bottom: 0;
+  background: linear-gradient(135deg,#b52130,#7b101e);
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 0 35px #e9c87540;
+}
+
+.gift-body:before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 100%;
+  background: linear-gradient(90deg,#e9c875,#fff0ae,#c99a3d);
+  left: 60px;
+}
+
+.gift-lid {
+  position: absolute;
+  width: 166px;
+  height: 27px;
+  top: 0;
+  left: -8px;
+  z-index: 2;
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+  background: linear-gradient(135deg,#d42b3b,#871522);
+  transition: transform .8s;
+}
+
+.gift-lid:before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 100%;
+  background: linear-gradient(90deg,#e9c875,#fff0ae,#c99a3d);
+  left: 62px;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -25px;
+  left: 55px;
+  color: var(--gold);
+  font-size: 45px;
+  z-index: 3;
+  transition: .8s;
+}
+
+.gift-box.opened .gift-lid {
+  transform: translateY(-90px) rotate(-15deg);
+}
+
+.gift-box.opened .gift-bow {
+  transform: translateY(-100px) rotate(25deg);
+  opacity: 0;
+}
+
+.gift-box.opened {
+  animation: none;
+}
+
+.gift-info {
+  display: none;
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 25px 20px;
+  background: #123526;
+  border: 1px solid #c7a95e;
+  border-radius: 15px;
+  animation: greetingIn 1s ease;
+}
+
+.gift-info.show {
+  display: block;
+}
+
+.gift-info h3 {
+  color: var(--gold);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.gift-info p {
+  line-height: 1.8;
+  font-size: 14px;
+  color: #f3e8d0;
+}
+
+/* PEMBAYARAN */
+
+.payment-section {
+  display: none;
+  max-width: 550px;
+  margin: 25px auto;
+  text-align: left;
+  animation: greetingIn 1s ease;
+}
+
+.payment-section.show {
+  display: block;
+}
+
+.payment-card {
+  padding: 20px;
+  border: 1px solid #b89c5b;
+  background: #0c291c;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.payment-card h3 {
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.payment-card p {
+  margin: 8px 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.account-number {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: white;
+  font-weight: bold;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  padding: 9px 16px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.qris-placeholder {
+  width: 190px;
+  height: 190px;
+  margin: 15px auto;
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
+  color: var(--gold);
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.confirm-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 15px;
+  background: #176b40;
+  border-color: #d7c17e;
+  color: white;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 30px;
+}
+
+.confirm-btn:hover {
+  background: #248954;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  background: #06160f;
   color: #d7c28c;
   font-size: 11px;
   letter-spacing: 3px;
-  background: #071b14;
 }
 
 @keyframes blink {
-  from { opacity: .3; transform: scale(.7); }
-  to { opacity: 1; transform: scale(1.3); }
+  from {opacity:.3;transform:scale(.7)}
+  to {opacity:1;transform:scale(1.3)}
 }
 
 @keyframes sparkle {
-  from { text-shadow: 0 0 5px gold; }
-  to { text-shadow: 0 0 35px gold, 0 0 60px white; }
+  from {text-shadow:0 0 5px gold}
+  to {text-shadow:0 0 35px gold,0 0 60px white}
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-10px)}
 }
 
 @keyframes swing {
-  0%,100% { transform: rotate(-8deg); }
-  50% { transform: rotate(8deg); }
+  0%,100% {transform:rotate(-8deg)}
+  50% {transform:rotate(8deg)}
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes giftFloat {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+@keyframes greetingIn {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 @media(max-width:480px) {
@@ -272,12 +530,126 @@ footer {
     margin-top: -10px;
     margin-bottom: 0;
   }
-  .content { padding: 25px 15px; }
+
+  .content {padding:25px 15px}
+  .gift-section h2 {font-size:27px}
 }
+  
+/* SINTERKLAS KELUAR DARI KADO */
+
+.santa {
+  position: absolute;
+  left: 50%;
+  bottom: 35px;
+  transform: translate(-50%, 100px) scale(.5);
+  opacity: 0;
+  font-size: 75px;
+  z-index: 1;
+  transition:
+    transform 1.3s cubic-bezier(.2,.8,.2,1),
+    opacity .8s;
+  white-space: nowrap;
+}
+
+.gift-box.opened .santa {
+  transform: translate(-50%, -65px) scale(1.2);
+  opacity: 1;
+  z-index: 5;
+  animation: santaWave 2s 1.3s infinite ease-in-out;
+}
+
+.gift-box.opened .gift-lid {
+  z-index: 1;
+}
+
+.gift-box.opened .gift-body {
+  z-index: 2;
+}
+
+@keyframes santaWave {
+  0%,100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 8deg;
+  }
+  75% {
+    rotate: -8deg;
+  }
+}
+
+/* BALON UCAPAN SANTA */
+
+.santa-greeting {
+  background: linear-gradient(145deg,#163d2b,#092318);
+  border: 1px solid #e9c875;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 20px auto;
+  line-height: 1.9;
+  box-shadow: 0 0 25px #e9c87525;
+  animation: greetingIn 1.2s ease;
+}
+
+.santa-greeting h3 {
+  color: #e9c875;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.santa-greeting .recipient {
+  color: #ffe49a;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.santa-greeting .santa-sign {
+  color: #e9c875;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* ANIMASI SINTERKLAS */
+
+.santa {
+  position: absolute;
+  left: 50%;
+  bottom: 35px;
+  transform: translate(-50%, 100px) scale(.5);
+  opacity: 0;
+  font-size: 75px;
+  z-index: 1;
+  transition:
+    transform 1.3s cubic-bezier(.2,.8,.2,1),
+    opacity .8s;
+  white-space: nowrap;
+}
+
+.gift-box.opened .santa {
+  transform: translate(-50%, -65px) scale(1.2);
+  opacity: 1;
+  z-index: 5;
+  animation: santaWave 2s 1.3s infinite ease-in-out;
+}
+
+@keyframes santaWave {
+  0%,100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 8deg;
+  }
+  75% {
+    rotate: -8deg;
+  }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- PEMBUKA NATAL -->
 
 <section class="scene">
 
@@ -298,14 +670,14 @@ footer {
 <div class="trunk"></div>
 
 <div class="lights">
-  <span class="light"></span>
-  <span class="light"></span>
-  <span class="light"></span>
-  <span class="light"></span>
-  <span class="light"></span>
-  <span class="light"></span>
-  <span class="light"></span>
-  <span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
+<span class="light"></span>
 </div>
 
 <div class="ornament">🔴</div>
@@ -318,8 +690,8 @@ footer {
 <h1>Merry Christmas</h1>
 
 <p class="subtitle">
-Semoga damai dan sukacita Natal memenuhi hati,
-menghangatkan keluarga, dan membawa harapan baru.
+Sebuah ucapan istimewa untuk orang-orang
+yang berarti dalam hidup kita.
 </p>
 
 <div class="gold-line"></div>
@@ -327,33 +699,199 @@ menghangatkan keluarga, dan membawa harapan baru.
 <p class="from">WITH LOVE & BLESSINGS</p>
 
 <div class="buttons">
-
-<button onclick="openMessage()">
-🎁 Buka Pesan Natal
+<button id="openGreeting" onclick="openGreeting()">
+🎄 BUKA UCAPAN
 </button>
-
-<button onclick="shareCard()">
-♡ Bagikan Ucapan
-</button>
-
 </div>
 
-<div class="message" id="message">
-<h2 style="color:#e9c875;margin-bottom:12px">
-Selamat Natal!
-</h2>
-Semoga kasih Tuhan senantiasa menyertai
-setiap langkah kita. Kiranya Natal membawa
-damai, kebahagiaan, kesehatan, dan berkat
-yang melimpah bagi keluarga tercinta.
+<div class="greeting" id="greeting">
 
-<br><br>
+<h2>✨ Selamat Natal ✨</h2>
+
+<p>
+Semoga damai Natal memenuhi hati,
+kasih menyertai keluarga, dan kebahagiaan
+hadir dalam setiap langkah kehidupan.
+</p>
+
+<div class="gold-line"></div>
+
+<p>
+Kiranya terang Natal membawa harapan baru,
+kesehatan, sukacita, dan berkat yang melimpah.
+</p>
+
+<br>
+
 <strong style="color:#e9c875">
-Salam hangat dari KITAKANIKAH
+Salam hangat dan penuh kasih.
 </strong>
+
 </div>
 
 </div>
+</section>
+
+<!-- KADO NATAL -->
+
+<section class="gift-section">
+
+<div class="section-label">A SPECIAL CHRISTMAS SURPRISE</div>
+
+<h2>🎁 Kado Natal Untukmu</h2>
+
+<p class="gift-description">
+Di hari yang penuh kasih ini, ada kejutan
+spesial yang ingin kami bagikan.
+Silakan buka hadiah Natal berikut.
+</p>
+
+
+<div class="gift-box" id="giftBox"
+onclick="openGift()">
+
+<div class="santa">🎅</div>
+
+<div class="gift-lid"></div>
+<div class="gift-bow">🎀</div>
+<div class="gift-body"></div>
+
+</div>
+
+
+<button id="openGiftButton" onclick="openGift()">
+🎁 BUKA HADIAH
+</button>
+
+
+<div class="gift-info" id="giftInfo">
+
+  <div class="santa-greeting">
+
+    <h3>🎅 HO HO HO!</h3>
+
+    <h3>MERRY CHRISTMAS!</h3>
+
+    <p class="recipient" id="recipientGreeting"></p>
+
+    <p id="familyGreeting"></p>
+
+    <p>
+      Semoga damai Natal selalu memenuhi rumah tangga,
+      membawa kesehatan, kebahagiaan, kasih,
+      dan berkat yang melimpah.
+    </p>
+
+    <p class="santa-sign">
+      Salam hangat dari Sinterklas! 🎄
+    </p>
+
+  </div>
+
+  <p>
+    Terima kasih telah menjadi bagian dari
+    kebahagiaan kami. Jika berkenan memberikan
+    hadiah Natal, silakan gunakan pilihan
+    pengiriman hadiah berikut.
+  </p>
+
+  <div class="gold-line"></div>
+
+  <button onclick="showPayments()">
+    LIHAT CARA MENGIRIM HADIAH
+  </button>
+
+</div>
+
+
+<!-- INFORMASI TRANSFER -->
+
+<div class="payment-section" id="paymentSection">
+
+<div class="payment-card">
+
+<h3>🏦 Transfer Bank</h3>
+
+<p>Nama Bank:</p>
+<p><strong>GANTI NAMA BANK</strong></p>
+
+<p>Nomor Rekening:</p>
+
+<div class="account-number" id="bankNumber">
+0000000000
+</div>
+
+<p>Atas Nama: GANTI NAMA PEMILIK</p>
+
+<button class="copy-btn"
+onclick="copyText('bankNumber')">
+📋 SALIN NOMOR REKENING
+</button>
+
+</div>
+
+<div class="payment-card">
+
+<h3>📱 Dompet Digital</h3>
+
+<p>Nama layanan: GANTI DANA / GOPAY / OVO</p>
+
+<p>Nomor tujuan:</p>
+
+<div class="account-number" id="walletNumber">
+08XXXXXXXXXX
+</div>
+
+<p>Atas Nama: GANTI NAMA PEMILIK</p>
+
+<button class="copy-btn"
+onclick="copyText('walletNumber')">
+📋 SALIN NOMOR DOMPET DIGITAL
+</button>
+
+</div>
+
+<div class="payment-card">
+
+<h3>💳 Pembayaran QRIS</h3>
+
+<p style="text-align:center">
+Scan QRIS untuk mengirimkan hadiah Natal.
+</p>
+
+<!-- GANTI DENGAN FILE QRIS ASLI -->
+
+<div class="qris-placeholder">
+Masukkan gambar QRIS asli di sini
+</div>
+
+<p style="text-align:center;font-size:12px">
+QRIS akan aktif setelah gambar asli dipasang.
+</p>
+
+</div>
+
+<div class="payment-card">
+
+<h3>💌 Konfirmasi Hadiah</h3>
+
+<p>
+Setelah melakukan transfer, silakan
+konfirmasi melalui WhatsApp.
+</p>
+
+<a class="confirm-btn"
+id="confirmWhatsApp"
+href="#"
+target="_blank"
+rel="noopener">
+KONFIRMASI MELALUI WHATSAPP
+</a>
+
+</div>
+
+</div>
+
 </section>
 
 <footer>
@@ -361,73 +899,211 @@ Salam hangat dari KITAKANIKAH
 </footer>
 
 <script>
+
+// ========================
 // ANIMASI SALJU
+// ========================
+
 const canvas = document.getElementById("snow");
 const ctx = canvas.getContext("2d");
 
 let flakes = [];
 
 function resize() {
-  canvas.width = canvas.clientWidth;
-  canvas.height = canvas.clientHeight;
 
-  flakes = Array.from({length:100}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 3 + 1,
-    speed: Math.random() * 1.5 + .5,
-    drift: Math.random() * .8 - .4
-  }));
+canvas.width = canvas.clientWidth;
+canvas.height = canvas.clientHeight;
+
+flakes = Array.from({length:100}, () => ({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+speed:Math.random()*1.5+.5,
+drift:Math.random()*.8-.4
+}));
+
 }
 
 function snow() {
-  ctx.clearRect(0,0,canvas.width,canvas.height);
 
-  flakes.forEach(f => {
-    ctx.beginPath();
-    ctx.fillStyle = "rgba(255,255,255,.8)";
-    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-    ctx.fill();
+ctx.clearRect(0,0,canvas.width,canvas.height);
 
-    f.y += f.speed;
-    f.x += f.drift;
+flakes.forEach(f => {
 
-    if(f.y > canvas.height) {
-      f.y = -5;
-      f.x = Math.random() * canvas.width;
-    }
+ctx.beginPath();
+ctx.fillStyle="rgba(255,255,255,.8)";
+ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+ctx.fill();
 
-    if(f.x > canvas.width) f.x = 0;
-    if(f.x < 0) f.x = canvas.width;
-  });
+f.y += f.speed;
+f.x += f.drift;
 
-  requestAnimationFrame(snow);
+if(f.y>canvas.height) {
+f.y=-5;
+f.x=Math.random()*canvas.width;
+}
+
+if(f.x>canvas.width) f.x=0;
+if(f.x<0) f.x=canvas.width;
+
+});
+
+requestAnimationFrame(snow);
+
 }
 
 window.addEventListener("resize",resize);
 resize();
 snow();
 
-// PESAN NATAL
-function openMessage() {
-  const message = document.getElementById("message");
-  message.classList.toggle("show");
+// ========================
+// UCAPAN OTOMATIS
+// ========================
+
+let greetingOpened = false;
+
+function openGreeting() {
+
+if(greetingOpened) return;
+
+greetingOpened = true;
+
+const greeting = document.getElementById("greeting");
+
+greeting.classList.add("show");
+
+document.getElementById("openGreeting").textContent =
+"✨ UCAPAN TELAH DIBUKA";
+
+launchOrnaments(55);
+
 }
 
-// BAGIKAN WHATSAPP
-function shareCard() {
-  const text =
-    "🎄 Selamat Natal dari KITAKANIKAH! " +
-    "Semoga damai dan sukacita Natal menyertai kita semua.";
+// ========================
+// ORNAMEN NATAL
+// ========================
 
-  const url = window.location.href;
+function launchOrnaments(total) {
 
-  window.open(
-    "https://wa.me/?text=" +
-    encodeURIComponent(text + "\n" + url),
-    "_blank"
-  );
+const symbols = [
+"✨","⭐","🎄","🔴","🟡","❄️","🎁","🌟"
+];
+
+for(let i=0;i<total;i++) {
+
+setTimeout(() => {
+
+const item = document.createElement("div");
+
+item.className="magic";
+
+item.textContent =
+symbols[Math.floor(Math.random()*symbols.length)];
+
+item.style.left =
+Math.random()*100+"vw";
+
+item.style.top =
+(45+Math.random()*40)+"vh";
+
+item.style.setProperty("--x",
+(Math.random()*400-200)+"px");
+
+item.style.setProperty("--y",
+(-150-Math.random()*450)+"px");
+
+document.body.appendChild(item);
+
+setTimeout(() => item.remove(),3100);
+
+},i*35);
+
 }
+
+}
+
+// ========================
+// KADO NATAL
+// ========================
+
+let giftOpened = false;
+
+function openGift() {
+
+if(giftOpened) return;
+
+giftOpened = true;
+
+document.getElementById("giftBox")
+.classList.add("opened");
+
+document.getElementById("giftInfo")
+.classList.add("show");
+
+document.getElementById("openGiftButton").textContent =
+"💝 HADIAH TELAH DIBUKA";
+
+launchOrnaments(30);
+
+}
+
+// ========================
+// INFORMASI PEMBAYARAN
+// ========================
+
+function showPayments() {
+
+const section =
+document.getElementById("paymentSection");
+
+section.classList.add("show");
+
+section.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+// ========================
+// SALIN NOMOR REKENING
+// ========================
+
+function copyText(elementId) {
+
+const text =
+document.getElementById(elementId).innerText.trim();
+
+if(navigator.clipboard && window.isSecureContext) {
+
+navigator.clipboard.writeText(text)
+.then(() => alert("Nomor berhasil disalin!"))
+.catch(() => alert("Silakan salin nomor secara manual: "+text));
+
+} else {
+
+alert("Salin nomor berikut: "+text);
+
+}
+
+}
+
+// ========================
+// KONFIRMASI WHATSAPP
+// ========================
+
+// GANTI NOMOR INI DENGAN NOMOR WHATSAPP PEMILIK
+// Gunakan format 62, tanpa tanda + atau angka 0 di depan.
+
+const whatsappNumber = "628XXXXXXXXXX";
+
+const message =
+"Halo, saya ingin mengonfirmasi pengiriman hadiah Natal KITAKANIKAH. Terima kasih.";
+
+document.getElementById("confirmWhatsApp").href =
+"https://wa.me/"+whatsappNumber+
+"?text="+encodeURIComponent(message);
+
 </script>
 
 </body>
