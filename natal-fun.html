@@ -143,8 +143,6 @@ openBtn.addEventListener("click",()=>{
 
 const moneySection=document.getElementById("moneyGifts");
 const paymentParams={
-const giftWa=(params.get("wa")||"").replace(/[^0-9]/g,"");
-if(/^62[0-9]{8,13}$/.test(giftWa)){const a=document.getElementById("giftConfirm");a.href="https://wa.me/"+giftWa+"?text="+encodeURIComponent("Halo, saya ingin mengonfirmasi pengiriman hadiah Natal. Terima kasih.");a.style.display="block";}
  bankName:params.get("bank")||"",
  bankNumber:params.get("rek")||"",
  bankOwner:params.get("pemilik")||"",
@@ -153,6 +151,8 @@ if(/^62[0-9]{8,13}$/.test(giftWa)){const a=document.getElementById("giftConfirm"
  walletOwner:params.get("walletOwner")||"",
  qris:params.get("qris")||""
 };
+const giftWa=(params.get("wa")||"").replace(/[^0-9]/g,"");
+if(/^62[0-9]{8,13}$/.test(giftWa)){const a=document.getElementById("giftConfirm");a.href="https://wa.me/"+giftWa+"?text="+encodeURIComponent("Halo, saya ingin mengonfirmasi pengiriman hadiah Natal. Terima kasih.");a.style.display="block";}
 function setPaymentText(id,value){document.getElementById(id).textContent=value||"Belum diatur";}
 setPaymentText("bankName",paymentParams.bankName);
 setPaymentText("bankNumber",paymentParams.bankNumber);
