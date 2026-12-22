@@ -1494,6 +1494,648 @@ footer {
 }
 
   
+/* ==========================================
+   ROYAL CHRISTMAS ATMOSPHERE
+   Luxury Forest Green & Champagne Gold
+========================================== */
+
+/* Latar belakang panggung */
+.scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%,
+      #28543b 0%,
+      #153b2a 35%,
+      transparent 72%),
+    radial-gradient(ellipse at 50% 100%,
+      #b28b3d22,
+      transparent 48%),
+    linear-gradient(145deg,
+      #06170f,
+      #123a2b 50%,
+      #04120c) !important;
+}
+
+/* Cahaya atmosfer */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 15% 20%, #e7c77720 0 2px, transparent 4px),
+    radial-gradient(circle at 82% 30%, #e7c77725 0 3px, transparent 6px),
+    radial-gradient(circle at 25% 72%, #fff0bd18 0 2px, transparent 5px),
+    radial-gradient(circle at 90% 78%, #e7c77720 0 3px, transparent 6px);
+  background-size: 180px 190px;
+  animation: royalAtmosphere 12s ease-in-out infinite alternate;
+}
+
+/* Cahaya di dasar pohon */
+.tree::after {
+  content: "";
+  position: absolute;
+  width: 310px;
+  height: 65px;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #e6c16a55,
+    #d5ad4320 40%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Efek bokeh */
+@keyframes royalAtmosphere {
+  from {
+    opacity: .45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Animasi suasana pohon */
+.tree {
+  animation: royalTreeGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes royalTreeGlow {
+  from {
+    filter:
+      drop-shadow(0 12px 18px #0008)
+      drop-shadow(0 0 22px #d9b66b35);
+  }
+  to {
+    filter:
+      drop-shadow(0 12px 18px #0008)
+      drop-shadow(0 0 38px #d9b66b75);
+  }
+}
+
+/* Bintang puncak lebih bercahaya */
+.tree .star {
+  animation:
+    royalStar 2s ease-in-out infinite alternate,
+    royalStarGlow 3s ease-in-out infinite;
+}
+
+@keyframes royalStarGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px #fff2c4,
+      0 0 20px #f6d477;
+  }
+  50% {
+    text-shadow:
+      0 0 15px #fff,
+      0 0 35px #f6d477,
+      0 0 55px #d9a943;
+  }
+}
+
+/* Salju lebih natural */
+#snow {
+  opacity: .8;
+  pointer-events: none;
+}
+
+/* Konten tetap di atas atmosfer */
+.scene > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .scene::before {
+    background-size: 140px 150px;
+  }
+}
+
+/* ==========================================
+   ROYAL CHRISTMAS - PREMIUM HERO
+========================================== */
+
+/* Tipografi judul */
+.scene h1 {
+  font-family: "Bodoni MT", "Didot", Georgia, serif !important;
+  font-size: clamp(42px, 9vw, 76px) !important;
+  font-weight: 500 !important;
+  letter-spacing: 3px !important;
+  line-height: 1.08 !important;
+  color: #f8edcf !important;
+  text-shadow:
+    0 3px 10px #0008,
+    0 0 22px #e4c77a55 !important;
+  animation: royalTitleIn 1.5s ease both;
+}
+
+/* Subjudul */
+.scene .subtitle {
+  font-family: Georgia, serif;
+  color: #f2e8d4 !important;
+  font-size: clamp(14px, 3vw, 18px);
+  line-height: 1.8;
+  letter-spacing: 1.2px;
+  animation: royalFadeIn 1.8s ease both;
+}
+
+/* Label brand */
+.scene .brand {
+  color: #e5c982 !important;
+  letter-spacing: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  animation: royalFadeIn 1s ease both;
+}
+
+/* Garis dekoratif */
+.scene .gold-line {
+  width: 145px !important;
+  height: 2px !important;
+  margin: 22px auto !important;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e9c878,
+    #fff1bd,
+    #e9c878,
+    transparent
+  ) !important;
+  box-shadow: 0 0 12px #d9b66b75;
+  position: relative;
+}
+
+.scene .gold-line::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #f6df9e;
+  background: #123a2b;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+/* Teks pengirim */
+.scene .from {
+  color: #e8cc8b !important;
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Tombol pembuka */
+.scene button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #f3dfad,
+    #c6a45d,
+    #f4e4b8
+  ) !important;
+  background-size: 200% auto !important;
+  border: 1px solid #f6e6b9 !important;
+  border-radius: 3px !important;
+  color: #163b2b !important;
+  letter-spacing: 2px !important;
+  box-shadow:
+    0 7px 25px #0005,
+    0 0 18px #d9b66b35 !important;
+  transition: all .4s ease;
+}
+
+.scene button:hover {
+  background-position: right center !important;
+  box-shadow:
+    0 10px 32px #0006,
+    0 0 25px #e7c77780 !important;
+  transform: translateY(-3px);
+}
+
+/* Animasi masuk */
+@keyframes royalTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    letter-spacing: 9px;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 3px;
+  }
+}
+
+@keyframes royalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .scene h1 {
+    letter-spacing: 1.5px !important;
+  }
+
+  .scene .brand {
+    letter-spacing: 4px;
+  }
+}
+
+/* Hormati pengaturan pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+  .scene h1,
+  .scene .subtitle,
+  .scene .brand,
+  .tree {
+    animation: none !important;
+  }
+}
+
+/* ==========================================
+   ROYAL CHRISTMAS - LUXURY GIFT BOX
+========================================== */
+
+.gift-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 25%, #315a3c 0%, transparent 65%),
+    linear-gradient(150deg, #071b13, #123a2b 55%, #06150e) !important;
+}
+
+.gift-section::before {
+  content: "✦";
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  color: #e9cb83;
+  opacity: .55;
+  font-size: 24px;
+  animation: giftSparkle 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.gift-section::after {
+  content: "✧";
+  position: absolute;
+  right: 12%;
+  bottom: 12%;
+  color: #e9cb83;
+  opacity: .55;
+  font-size: 30px;
+  animation: giftSparkle 2.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Judul bagian hadiah */
+.gift-section h2 {
+  color: #f6e8c5 !important;
+  font-family: "Bodoni MT", Georgia, serif;
+  letter-spacing: 1.5px;
+  text-shadow: 0 3px 15px #0006;
+}
+
+/* Kotak hadiah */
+.gift-body {
+  background:
+    linear-gradient(135deg, #286344 0%, #16452f 45%, #092b1c 100%) !important;
+  border: 2px solid #d9b66b !important;
+  border-radius: 4px !important;
+  box-shadow:
+    0 18px 35px #0007,
+    inset 0 0 20px #ffffff12,
+    0 0 20px #d9b66b30 !important;
+}
+
+/* Tutup kotak */
+.gift-lid {
+  background: linear-gradient(
+    135deg,
+    #34764e,
+    #1b5036 55%,
+    #0e3423
+  ) !important;
+  border: 2px solid #e3c47b !important;
+  box-shadow: 0 7px 15px #0005;
+}
+
+/* Pita emas */
+.gift-body::before,
+.gift-lid::before {
+  background: linear-gradient(
+    90deg,
+    #a8792d,
+    #f8e4a9,
+    #d5ad58,
+    #fff0bd,
+    #a8792d
+  ) !important;
+  box-shadow: 0 0 9px #e9ca7b70;
+}
+
+/* Bayangan dan kedalaman */
+.gift-body,
+.gift-lid {
+  filter: drop-shadow(0 5px 8px #0004);
+}
+
+/* Efek cahaya */
+.gift-body:hover {
+  box-shadow:
+    0 20px 40px #0008,
+    0 0 35px #e8c77855 !important;
+}
+
+/* Informasi hadiah */
+.gift-info,
+.santa-greeting {
+  background: linear-gradient(145deg, #fffaf0, #efe3ca) !important;
+  color: #244333 !important;
+  border: 1px solid #d9b66b !important;
+  border-radius: 5px !important;
+  box-shadow: 0 15px 40px #0005 !important;
+}
+
+.gift-info h3,
+.santa-greeting h3 {
+  color: #96702f !important;
+  font-family: Georgia, serif;
+}
+
+/* Animasi kilauan */
+@keyframes giftSparkle {
+  from {
+    transform: scale(.7) rotate(0deg);
+    opacity: .25;
+  }
+  to {
+    transform: scale(1.25) rotate(35deg);
+    opacity: .9;
+  }
+}
+
+/* Animasi saat hadiah dibuka */
+.gift-lid {
+  transform-origin: left bottom;
+  transition:
+    transform .9s cubic-bezier(.2,.8,.2,1),
+    opacity .6s ease;
+}
+
+/* Responsif */
+@media(max-width:600px) {
+  .gift-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* ==========================================
+   ROYAL CHRISTMAS - PREMIUM PAYMENT
+========================================== */
+
+.payment-section {
+  position: relative;
+  padding: 55px 20px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, #d9b66b12, transparent 65%),
+    linear-gradient(160deg, #071b13, #123a2b 55%, #06150e) !important;
+}
+
+/* Judul pembayaran */
+.payment-section h2 {
+  color: #f6e8c5 !important;
+  font-family: "Bodoni MT", Georgia, serif;
+  font-size: clamp(27px, 5vw, 39px);
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-shadow: 0 3px 15px #0005;
+}
+
+/* Subjudul */
+.payment-section p {
+  line-height: 1.7;
+}
+
+/* Kartu pembayaran */
+.payment-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #fffdf5 0%,
+    #f6edd9 55%,
+    #eee0c1 100%
+  ) !important;
+  border: 1px solid #d9b66b !important;
+  border-radius: 8px !important;
+  padding: 27px 24px !important;
+  box-shadow:
+    0 16px 38px #0004,
+    inset 0 0 0 4px #ffffff65,
+    0 0 20px #d9b66b18 !important;
+}
+
+/* Garis emas dekoratif */
+.payment-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b88d42,
+    #f5dfaa,
+    #b88d42,
+    transparent
+  );
+}
+
+/* Judul kartu */
+.payment-card h3 {
+  color: #8c692f !important;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  letter-spacing: .5px;
+}
+
+/* Informasi rekening */
+.payment-card .account-number,
+.payment-card strong {
+  color: #173e2d !important;
+  letter-spacing: 1px;
+}
+
+/* Nama pemilik rekening */
+.payment-card .account-name {
+  color: #6c624d !important;
+}
+
+/* Tombol salin */
+.payment-card .copy-btn {
+  background: linear-gradient(
+    135deg,
+    #1b5037,
+    #0d3423
+  ) !important;
+  color: #f5e5bd !important;
+  border: 1px solid #d9b66b !important;
+  border-radius: 4px !important;
+  padding: 11px 18px !important;
+  letter-spacing: 1px;
+  transition: all .3s ease;
+}
+
+.payment-card .copy-btn:hover {
+  background: linear-gradient(
+    135deg,
+    #286b47,
+    #16452f
+  ) !important;
+  box-shadow: 0 5px 16px #123a2b35;
+  transform: translateY(-2px);
+}
+
+/* Bingkai QRIS */
+.payment-card img {
+  border: 5px solid #fffdf5;
+  outline: 1px solid #d9b66b;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px #0002;
+}
+
+/* Placeholder QRIS */
+.qris-placeholder {
+  background: #fffdf5 !important;
+  border: 1px dashed #b99652 !important;
+  color: #927039 !important;
+  border-radius: 5px;
+}
+
+/* Tombol WhatsApp */
+.confirm-btn {
+  background: linear-gradient(
+    135deg,
+    #d9bd7b,
+    #b99048
+  ) !important;
+  color: #173b2b !important;
+  border: 1px solid #f3dfa9 !important;
+  border-radius: 4px !important;
+  padding: 15px 25px !important;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 22px #0003;
+}
+
+.confirm-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* Responsif HP */
+@media(max-width:600px) {
+  .payment-section {
+    padding: 40px 16px !important;
+  }
+
+  .payment-card {
+    padding: 22px 18px !important;
+  }
+
+  .payment-card h3 {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   ROYAL CHRISTMAS - PREMIUM FOOTER
+========================================== */
+
+footer {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 20px 30px !important;
+  text-align: center;
+  color: #f5efdf !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, #d5ad5b20, transparent 65%),
+    linear-gradient(160deg, #102f23, #06160f 85%) !important;
+  border-top: 1px solid #c9a45c66;
+}
+
+footer::before {
+  content: "✦  ❄  ✦";
+  display: block;
+  margin-bottom: 18px;
+  color: #d8b76b;
+  font-size: 20px;
+  letter-spacing: 12px;
+}
+
+footer h2,
+footer h3 {
+  color: #e2c783 !important;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+}
+
+footer p {
+  color: #e9e2d2 !important;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+footer a {
+  color: #e2c783 !important;
+  text-decoration: none;
+}
+
+footer .copyright {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #d8b76b40;
+  color: #b9b19f !important;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  footer {
+    padding: 42px 16px 24px !important;
+  }
+
+  footer p {
+    font-size: 12px;
+  }
+}
+
 </style>
 </head>
 
