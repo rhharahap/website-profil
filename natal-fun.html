@@ -32,6 +32,19 @@ button:hover,.share:hover{transform:translateY(-2px)}
 .confetti{position:fixed;z-index:5;top:-30px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.2}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+
+/* KOLEKSI KADO VIRTUAL */
+.virtual-gifts{display:none;margin:24px auto 10px;animation:pop .7s ease both}
+.virtual-gifts.show{display:block}
+.virtual-gifts h3{color:var(--green);margin:0 0 8px;font-family:Georgia,serif}
+.gift-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.gift-choice{margin:0;padding:13px 5px;background:#fffaf0;color:#31523b;border:1px solid #d6b66c;box-shadow:0 3px 0 #b99a53;border-radius:14px;font-size:13px;line-height:1.5}
+.gift-choice span{display:block;font-size:32px;margin-bottom:5px}
+.gift-choice.selected{background:#e5f0df;outline:3px solid #4d9565;transform:translateY(-3px)}
+.gift-result{display:none;padding:15px;border-radius:14px;background:#eaf3e6;border:1px dashed #4b8b63;line-height:1.7}
+.gift-result.show{display:block;animation:pop .5s ease both}
+@media(max-width:380px){.gift-options{grid-template-columns:1fr}.gift-choice span{display:inline-block;margin:0 8px 0 0}}
+
 </style>
 </head>
 <body>
@@ -51,6 +64,17 @@ button:hover,.share:hover{transform:translateY(-2px)}
 <p>Semoga rumah dipenuhi tawa, hati dipenuhi damai, dan hari-hari baru membawa kesehatan, kasih, serta berkat yang melimpah.</p>
 <strong>Have a holly jolly Christmas! ❤️</strong>
 </div>
+
+<div class="virtual-gifts" id="virtualGifts">
+  <h3>🎁 Pilih Kado Natalmu!</h3>
+  <p>Setiap hadiah membawa doa dan harapan baik.</p>
+  <div class="gift-options">
+    <button class="gift-choice" type="button" data-gift="Lonceng Natal"><span>🔔</span>Lonceng Natal</button>
+    <button class="gift-choice" type="button" data-gift="Boneka Beruang"><span>🧸</span>Boneka Beruang</button>
+    <button class="gift-choice" type="button" data-gift="Pohon Natal"><span>🎄</span>Pohon Natal</button>
+  </div>
+  <div class="gift-result" id="giftResult" aria-live="polite"></div>
+</div>
 <div><button class="share" id="share" type="button">💌 BAGIKAN KARTU</button></div>
 <div class="from">Dengan kasih, dari KITAKANIKAH</div>
 <a class="back" href="index.html#services">← Kembali ke katalog KITAKANIKAH</a>
@@ -65,6 +89,7 @@ openBtn.addEventListener("click",()=>{
  document.getElementById("message").classList.add("show");
  openBtn.textContent="✨ UCAPAN TELAH DIBUKA";
  openBtn.disabled=true;
+ document.getElementById("virtualGifts").classList.add("show");
  burst();
 });
 function burst(){
@@ -78,6 +103,25 @@ function burst(){
   document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
  }
 }
+
+document.querySelectorAll(".gift-choice").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".gift-choice").forEach(item=>item.classList.remove("selected"));
+  button.classList.add("selected");
+  const gift=button.dataset.gift;
+  const recipient=nama?nama:"keluarga dan sahabat tercinta";
+  const messages={
+   "Lonceng Natal":"Semoga setiap denting membawa kabar sukacita, damai, dan harapan baru.",
+   "Boneka Beruang":"Semoga kehangatan, pelukan kasih, dan kebahagiaan selalu menyertai hari-harimu.",
+   "Pohon Natal":"Semoga terang kasih Natal tumbuh dan bersinar di rumah serta keluarga."
+  };
+  const result=document.getElementById("giftResult");
+  result.innerHTML="<strong>🎉 Kamu menerima "+gift+"!</strong><br>Untuk "+recipient+".<br>"+messages[gift]+"<br><strong>Selamat Natal! ❤️</strong>";
+  result.classList.add("show");
+  burst();
+ });
+});
+
 document.getElementById("share").addEventListener("click",async()=>{
  const url=location.href;
  const data={title:"Merry Christmas - KITAKANIKAH",text:"Ada kartu ucapan Natal ceria untukmu! 🎄",url};
