@@ -51,6 +51,9 @@ footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
 .payment.reveal{animation:cornerReveal .8s ease both;box-shadow:0 0 24px #d49c4266}
 #giftChoice{min-height:28px}
 @media(max-width:480px){.village{gap:7px}.house{transform:scale(.82);transform-origin:bottom}.gifts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -60,7 +63,7 @@ footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
 <div class="tag">A MAGICAL CHRISTMAS GREETING</div>
 <h2>Keajaiban Natal untukmu</h2>
 <p class="intro">Di malam yang penuh cahaya, semoga kehangatan Natal membawa damai, sukacita, dan keajaiban kecil ke dalam hidup kita.</p>
-<button id="openBtn" onclick="openCard()">✨ Buka Kartu Natal ✨</button>
+<button id="openBtn" type="button" onclick="openCard()">✨ Buka Kartu Natal ✨</button>
 <div id="inside">
 <div class="tag">MERRY CHRISTMAS</div>
 <div class="greeting" id="recipient">Untuk keluarga tercinta</div>
@@ -68,7 +71,7 @@ footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#d9edf6}
 <p class="message" id="sender"></p>
 <h2>Hadiah Kecil dari Wonderland</h2>
 <div class="gifts"><button type="button" class="gift" onclick="chooseGift(this,0)"><b>🔔</b>Lonceng Harapan</button><button type="button" class="gift" onclick="chooseGift(this,1)"><b>🧸</b>Peluk Hangat</button><button type="button" class="gift" onclick="chooseGift(this,2)"><b>🎁</b>Kejutan Natal</button></div><p id="giftChoice" class="message">Pilih salah satu hadiah virtual di atas.</p>
-<div class="payment" id="payment"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div class="payment-tabs"><button type="button" data-pay="bank">🏦 Transfer Bank</button><button type="button" data-pay="wallet">📱 E-Wallet</button><button type="button" data-pay="qris">▦ QRIS</button></div><div id="payDetails" class="payment-detail" aria-live="polite">Pilih metode kado online di atas.</div><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
+<div class="payment" id="payment" aria-label="Christmas Gift Corner"><h3>🎁 Christmas Gift Corner</h3><p>Jika ingin berbagi hadiah Natal, kamu dapat mengirimkannya melalui informasi berikut:</p><div class="payment-tabs"><button type="button" data-pay="bank">🏦 Transfer Bank</button><button type="button" data-pay="wallet">📱 E-Wallet</button><button type="button" data-pay="qris">▦ QRIS</button></div><div id="payDetails" class="payment-detail" aria-live="polite">Pilih metode kado online di atas.</div><p style="font-size:11px;color:#718797;margin-top:12px">Hadiah dikirim langsung ke rekening atau akun penerima. KITAKANIKAH tidak menyimpan atau mengelola dana.</p></div>
 <div class="actions"><button onclick="shareCard()">Bagikan Kartu</button><button onclick="window.location.href='natal-katalog.html'">Pilih Kartu Lain</button></div>
 </div>
 </section></main>
