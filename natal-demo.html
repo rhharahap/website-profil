@@ -1401,6 +1401,99 @@ footer {
   }
 }
 
+/* ==========================================
+   ROYAL TREE - LUXURY ORNAMENT EDITION
+========================================== */
+
+/* Pita emas melingkar */
+.tree .layer.one::before,
+.tree .layer.two::before,
+.tree .layer.three::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 40%;
+  border-bottom: 3px solid #e9ca7b;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  filter:
+    drop-shadow(0 0 4px #fff0b0)
+    drop-shadow(0 0 9px #d9b66b);
+  opacity: .95;
+}
+
+.tree .layer.one::before {
+  bottom: 8%;
+}
+
+.tree .layer.two::before {
+  bottom: 12%;
+  transform: rotate(9deg);
+}
+
+.tree .layer.three::before {
+  bottom: 13%;
+  transform: rotate(-8deg);
+}
+
+/* Kilauan pada ujung dahan */
+.tree .layer {
+  overflow: visible;
+}
+
+.tree .layer::marker {
+  color: transparent;
+}
+
+/* Variasi bola emas */
+.tree .ornament:nth-of-type(7),
+.tree .ornament:nth-of-type(9) {
+  width: 21px;
+  height: 21px;
+}
+
+.tree .ornament:nth-of-type(8),
+.tree .ornament:nth-of-type(10) {
+  width: 14px;
+  height: 14px;
+}
+
+/* Kilauan bintang tambahan */
+.tree .star::after {
+  content: "✦";
+  position: absolute;
+  top: 38px;
+  left: 42px;
+  font-size: 17px;
+  color: #fff0b4;
+  animation: royalSparkle 1.7s infinite alternate;
+}
+
+@keyframes royalSparkle {
+  from {
+    opacity: .25;
+    transform: scale(.7) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3) rotate(35deg);
+  }
+}
+
+/* Cahaya pohon lebih lembut */
+.tree {
+  filter:
+    drop-shadow(0 12px 18px #0008)
+    drop-shadow(0 0 30px #d9b66b55) !important;
+}
+
+/* Salju lebih lembut */
+#snow {
+  opacity: .72;
+}
+
+  
 </style>
 </head>
 
