@@ -127,3 +127,241 @@
     </div>
 
     <div class="doors">
+      <div class="door-frame">
+        <div class="door door-l"><span class="knob"></span></div>
+        <div class="door door-r"><span class="knob"></span></div>
+      </div>
+    </div>
+
+    <div class="arch">
+      <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M85 470 Q35 280 120 120 Q200 20 300 20 Q400 20 480 120 Q565 280 515 470" stroke="#1e5631" stroke-width="58" stroke-linecap="round"/>
+        <path d="M95 465 Q50 285 130 132 Q205 38 300 38 Q395 38 470 132 Q550 285 505 465" stroke="#2d7a46" stroke-width="26" stroke-linecap="round" stroke-dasharray="18 14"/>
+        <g transform="translate(145,125)"><polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14" fill="#b91c1c"/><polygon points="0,-36 10,-10 36,0 10,10 0,36 -10,10 -36,0 -10,-10" fill="#ef4444" transform="rotate(22)"/><circle r="8" fill="#facc15"/></g>
+        <g transform="translate(455,125)"><polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14" fill="#fff7ed"/><polygon points="0,-34 10,-10 34,0 10,10 0,34 -10,10 -34,0 -10,-10" fill="#fde68a" transform="rotate(22)"/><circle r="7" fill="#d97706"/></g>
+        <g transform="translate(300,45)"><polygon points="0,-46 12,-12 46,0 12,12 0,46 -12,12 -46,0 -12,-12" fill="#991b1b"/><polygon points="0,-30 9,-9 30,0 9,9 0,30 -9,9 -30,0 -9,-9" fill="#fca5a5" transform="rotate(22)"/><circle r="7" fill="#fde047"/></g>
+        <g transform="translate(95,380)"><polygon points="0,-56 16,-16 56,0 16,16 0,56 -16,16 -56,0 -16,-16" fill="#fff7ed"/><polygon points="0,-36 11,-11 36,0 11,11 0,36 -11,11 -36,0 -11,-11" fill="#f87171" transform="rotate(22)"/><circle r="8" fill="#facc15"/></g>
+        <g transform="translate(505,380)"><polygon points="0,-56 16,-16 56,0 16,16 0,56 -16,16 -56,0 -16,-16" fill="#b91c1c"/><polygon points="0,-36 11,-11 36,0 11,11 0,36 -11,11 -36,0 -11,-11" fill="#fff1f2" transform="rotate(22)"/><circle r="8" fill="#fde047"/></g>
+      </svg>
+    </div>
+
+    <div class="env-layer">
+      <div class="env-title">
+        <small>Kartu Undangan Natal Digital</small>
+        <h2>Royal Christmas</h2>
+      </div>
+      <div class="envelope" id="envelope">
+        <div class="env-paper">
+          <small>Kepada Yth.</small>
+          <strong id="envTo">Keluarga &amp; Sahabat</strong>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal">✦</div>
+      </div>
+      <button type="button" class="btn-tap" id="openBtn">🎁 Ketuk untuk Buka Kartu</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="wrap">
+      <main class="card">
+        <div class="badge">✨ Royal Christmas Edition</div>
+        <h2>Selamat Hari Natal</h2>
+        <div class="photo-frame" id="photoFrame">🎄</div>
+        <div class="divider"></div>
+        <div class="lbl">Kepada Yth.</div>
+        <div class="rec" id="dTo">Keluarga &amp; Sahabat Tercinta</div>
+        <p class="msg" id="dMsg">Kiranya damai, kasih, dan sukacita Natal senantiasa memenuhi rumah Anda sepanjang tahun yang baru. Semoga setiap langkah diberkati dengan kesehatan, kebahagiaan, dan harapan baru.</p>
+        <div class="from">Dengan penuh kasih,<br><strong id="dFrom">Keluarga Besar KITAKANIKAH</strong></div>
+      </main>
+
+      <section class="gift-card">
+        <h3>🎁 Kado Natal Online</h3>
+        <p>Ingin berbagi tanda kasih atau kado Natal secara online? Ketuk tombol di bawah ini.</p>
+        <button type="button" class="btn-gold" id="btnToggleGift">Lihat Kado Natal Online</button>
+        <div class="gift-panel" id="giftPanel">
+          <div class="bank-box">
+            <div class="bank-name" id="dBank">BCA / E-WALLET (CONTOH)</div>
+            <div class="bank-no" id="dNorek">1234567890</div>
+            <div class="bank-an">a.n. <span id="dAn">Keluarga Besar KITAKANIKAH</span></div>
+            <button type="button" class="btn-copy-no" id="btnCopyNo">📋 Salin Nomor</button>
+          </div>
+          <a class="btn-link" id="dLink" href="#" target="_blank" style="display:none">🎀 Buka Tautan Kado / Voucher</a>
+        </div>
+      </section>
+
+      <button type="button" class="edit-trigger" id="editToggle">✏️ Edit Nama, Foto &amp; Kado Online</button>
+
+      <section class="editor" id="editorPanel">
+        <div class="editor-head">
+          <h3>Personalisasi Kartu</h3>
+          <button type="button" class="btn-close" id="closeEditor">✕</button>
+        </div>
+        <div class="field">
+          <label>Foto di Dalam Kartu (Opsional)</label>
+          <input class="file-hidden" type="file" id="iPhotoFile" accept="image/*" />
+          <label class="upload-btn" for="iPhotoFile">📷 Pilih Foto dari Galeri HP</label>
+          <div class="file-name" id="fileName">Belum ada foto dipilih</div>
+          <div class="hint">Preview langsung di HP Anda. Agar foto ikut muncul saat link dikirim lewat WhatsApp, tempel juga Link Foto di bawah.</div>
+        </div>
+        <div class="field"><label for="iPhotoUrl">Atau Tempel Link Foto (Opsional)</label><input id="iPhotoUrl" placeholder="https://contoh-link-foto.jpg" /></div>
+        <div class="field"><label for="iTo">Nama Penerima</label><input id="iTo" placeholder="Contoh: Keluarga Bpk. Andi" /></div>
+        <div class="field"><label for="iFrom">Nama Pengirim</label><input id="iFrom" placeholder="Contoh: Keluarga Besar Harahap" /></div>
+        <div class="field"><label for="iMsg">Ucapan Natal</label><textarea id="iMsg" placeholder="Tulis ucapan Natal pribadi..."></textarea></div>
+        <div class="field"><label for="iBank">Bank / E-Wallet</label><input id="iBank" placeholder="Contoh: BCA / DANA / GoPay" /></div>
+        <div class="field"><label for="iNorek">No. Rekening / HP</label><input id="iNorek" placeholder="Contoh: 081234567890" /></div>
+        <div class="field"><label for="iAn">Atas Nama</label><input id="iAn" placeholder="Nama pemilik rekening" /></div>
+        <div class="field"><label for="iLink">Link Kado Online (Opsional)</label><input id="iLink" placeholder="https://contoh-link-voucher.com" /></div>
+        <button type="button" class="btn-wa" id="btnWa">📲 Kirim Kartu + Kado via WhatsApp</button>
+        <button type="button" class="btn-copy-link" id="btnCopyLink">🔗 Salin Tautan Personal</button>
+        <div class="status" id="status"></div>
+      </section>
+
+      <span class="btn-replay" id="replayBtn">↺ Putar Ulang Animasi Amplop</span>
+      <footer>© KITAKANIKAH — Royal Christmas Digital Card</footer>
+    </div>
+  </div>
+
+  <script>
+    const petals=document.getElementById("petals"),icons=["❄","✦","•","❀"];
+    for(let i=0;i<22;i++){
+      const el=document.createElement("span");
+      el.className="petal";el.textContent=icons[i%icons.length];
+      el.style.left=Math.random()*100+"vw";
+      el.style.fontSize=(10+Math.random()*12)+"px";
+      el.style.color=i%2?"rgba(255,245,220,.75)":"rgba(247,217,126,.8)";
+      el.style.animationDuration=(7+Math.random()*8)+"s";
+      el.style.animationDelay=(Math.random()*5)+"s";
+      petals.appendChild(el);
+    }
+
+    let actx=null,musicTimer=null,musicOn=false,noteIdx=0;
+    const musicBtn=document.getElementById("musicBtn");
+    const melody=[[262,320],[349,320],[349,170],[392,170],[349,170],[330,170],[294,320],[294,320],[294,320],[392,320],[392,170],[440,170],[392,170],[349,170],[330,320],[262,320],[262,320],[440,320],[440,170],[466,170],[440,170],[392,170],[349,320],[294,320],[262,170],[262,170],[294,320],[392,320],[330,320],[349,640],[0,320]];
+    function playNextNote(){
+      if(!musicOn||!actx)return;
+      const [freq,dur]=melody[noteIdx++%melody.length];
+      if(freq>0){
+        const osc=actx.createOscillator(),gain=actx.createGain();
+        osc.type="sine";osc.frequency.value=freq;
+        gain.gain.setValueAtTime(.001,actx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.07,actx.currentTime+.04);
+        gain.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dur/1000);
+        osc.connect(gain);gain.connect(actx.destination);osc.start();osc.stop(actx.currentTime+dur/1000+.05);
+      }
+      musicTimer=setTimeout(playNextNote,dur+40);
+    }
+    function startMusic(){
+      if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C();}
+      if(actx&&actx.state==="suspended")actx.resume();
+      if(!musicOn){musicOn=true;musicBtn.textContent="🎵 Musik: Nyala";playNextNote();}
+    }
+    musicBtn.onclick=()=>{if(musicOn){musicOn=false;clearTimeout(musicTimer);musicBtn.textContent="🔇 Musik: Mati";}else startMusic();};
+
+    const intro=document.getElementById("intro");
+    let openTimer=null;
+    function playOpening(){
+      startMusic();
+      clearTimeout(openTimer);
+      intro.classList.remove("done");
+      document.body.classList.add("locked");
+      requestAnimationFrame(()=>intro.classList.add("play"));
+      openTimer=setTimeout(()=>{
+        intro.classList.add("done");
+        document.body.classList.remove("locked");
+        window.scrollTo({top:0,behavior:"instant"});
+      },3600);
+    }
+    document.getElementById("openBtn").onclick=playOpening;
+    document.getElementById("envelope").onclick=playOpening;
+    document.getElementById("replayBtn").onclick=()=>{
+      intro.classList.remove("play","done");
+      document.body.classList.add("locked");
+      setTimeout(playOpening,100);
+    };
+
+    const editorPanel=document.getElementById("editorPanel");
+    document.getElementById("editToggle").onclick=()=>{
+      editorPanel.classList.toggle("open");
+      if(editorPanel.classList.contains("open"))editorPanel.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+    document.getElementById("closeEditor").onclick=()=>editorPanel.classList.remove("open");
+
+    const giftPanel=document.getElementById("giftPanel"),btnToggleGift=document.getElementById("btnToggleGift");
+    btnToggleGift.onclick=()=>{
+      const o=giftPanel.style.display==="block";
+      giftPanel.style.display=o?"none":"block";
+      btnToggleGift.textContent=o?"Lihat Kado Natal Online":"Tutup Kado Natal Online";
+    };
+
+    const photoFrame=document.getElementById("photoFrame");
+    function setPhoto(src){
+      if(src){photoFrame.innerHTML=`<img src="${src}" alt="Foto Natal" />`;}
+      else{photoFrame.textContent="🎄";}
+    }
+    document.getElementById("iPhotoFile").addEventListener("change",(e)=>{
+      const f=e.target.files&&e.target.files[0];
+      if(!f)return;
+      document.getElementById("fileName").textContent="Foto dipilih: "+f.name;
+      const r=new FileReader();
+      r.onload=()=>setPhoto(r.result);
+      r.readAsDataURL(f);
+    });
+
+    const els={
+      to:document.getElementById("iTo"),from:document.getElementById("iFrom"),msg:document.getElementById("iMsg"),
+      bank:document.getElementById("iBank"),norek:document.getElementById("iNorek"),an:document.getElementById("iAn"),
+      link:document.getElementById("iLink"),photo:document.getElementById("iPhotoUrl")
+    };
+    const def={
+      to:"Keluarga & Sahabat Tercinta",
+      from:"Keluarga Besar KITAKANIKAH",
+      msg:"Kiranya damai, kasih, dan sukacita Natal senantiasa memenuhi rumah Anda sepanjang tahun yang baru. Semoga setiap langkah diberkati dengan kesehatan, kebahagiaan, dan harapan baru.",
+      bank:"BCA / E-WALLET (CONTOH)",norek:"1234567890",an:"Keluarga Besar KITAKANIKAH"
+    };
+    const sp=new URLSearchParams(location.search);
+    Object.keys(els).forEach(k=>{if(sp.get(k))els[k].value=sp.get(k);});
+
+    function render(){
+      const to=els.to.value.trim()||def.to;
+      document.getElementById("envTo").textContent=to;
+      document.getElementById("dTo").textContent=to;
+      document.getElementById("dFrom").textContent=els.from.value.trim()||def.from;
+      document.getElementById("dMsg").textContent=els.msg.value.trim()||def.msg;
+      document.getElementById("dBank").textContent=els.bank.value.trim()||def.bank;
+      document.getElementById("dNorek").textContent=els.norek.value.trim()||def.norek;
+      document.getElementById("dAn").textContent=els.an.value.trim()||def.an;
+      const pv=els.photo.value.trim();
+      if(pv&&(pv.startsWith("http://")||pv.startsWith("https://")))setPhoto(pv);
+      const lnk=document.getElementById("dLink"),v=els.link.value.trim();
+      if(v&&(v.startsWith("http://")||v.startsWith("https://"))){lnk.href=v;lnk.style.display="inline-block";}
+      else{lnk.style.display="none";}
+    }
+    Object.values(els).forEach(i=>i.addEventListener("input",render));
+    render();
+
+    function shareUrl(){
+      const u=new URL(location.href.split("?")[0]);
+      Object.keys(els).forEach(k=>{const v=els[k].value.trim();if(v)u.searchParams.set(k,v);});
+      return u.toString();
+    }
+    const st=document.getElementById("status");
+    const note=t=>{st.textContent=t;setTimeout(()=>st.textContent="",2800);};
+
+    document.getElementById("btnCopyNo").onclick=async()=>{
+      try{await navigator.clipboard.writeText(document.getElementById("dNorek").textContent);note("Nomor rekening/e-wallet berhasil disalin!");}
+      catch{note("Salin nomor secara manual dari kotak di atas.");}
+    };
+    document.getElementById("btnCopyLink").onclick=async()=>{
+      try{await navigator.clipboard.writeText(shareUrl());note("Tautan personal berhasil disalin!");}
+      catch{note("Gagal menyalin otomatis. Salin dari address bar browser.");}
+    };
+    document.getElementById("btnWa").onclick=()=>{
+      const to=els.to.value.trim()||def.to,from=els.from.value.trim()||def.from;
+      const txt=`👑 *Kartu Undangan Natal Digital* untuk *${to}*\n\n${document.getElementById("dMsg").textContent}\n\nDengan kasih,\n*${from}*\n\nKetuk tautan ini untuk membuka amplop & musik Natalnya:\n${shareUrl()}`;
+      window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+    };
+  </script>
+</body>
+</html>
