@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Fun — Kartu Ucapan Natal Digital | KITAKANIKAH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #dc2626 0%, #15803d 55%, #f59e0b 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Konfeti warna-warni */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      animation: dropConfetti linear forwards;
+    }
+
+    @keyframes dropConfetti {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(720deg); opacity: 0.9; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 52px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: #ffffff;
+      color: #1e293b;
+      border: 4px solid #facc15;
+      border-radius: 28px;
+      padding: 28px 22px 34px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Lampu pesta warna-warni */
+    .party-lights {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 18px;
+    }
+
+    .bulb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      animation: bounceLight 0.9s infinite alternate;
+    }
+
+    .bulb:nth-child(5n+1) { background: #ef4444; }
+    .bulb:nth-child(5n+2) { background: #22c55e; animation-delay: 0.2s; }
+    .bulb:nth-child(5n+3) { background: #facc15; animation-delay: 0.4s; }
+    .bulb:nth-child(5n+4) { background: #3b82f6; animation-delay: 0.6s; }
+    .bulb:nth-child(5n+5) { background: #ec4899; animation-delay: 0.8s; }
+
+    @keyframes bounceLight {
+      from { transform: scale(0.85); opacity: 0.6; }
+      to { transform: scale(1.25); opacity: 1; box-shadow: 0 0 12px currentColor; }
+    }
+
+    .mascot-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .mascot-row span {
+      display: inline-block;
+      animation: hop 1.4s ease-in-out infinite;
+    }
+
+    .mascot-row span:nth-child(2) { animation-delay: 0.25s; font-size: 3.5rem; }
+    .mascot-row span:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes hop {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 6vw, 2.75rem);
+      color: #dc2626;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .to-label {
+      font-size: 0.88rem;
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    .recipient {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 4px 0 14px;
+    }
+
+    .message {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #334155;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    .sender {
+      font-size: 0.95rem;
+      color: #b91c1c;
+      margin-bottom: 20px;
+    }
+
+    .btn-gift {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #ffffff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(239, 68, 68, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .btn-gift:active {
+      transform: scale(0.95);
+    }
+
+    .gift-note {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fef9c3;
+      border: 2px dashed #eab308;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #713f12;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .editor {
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .editor h2 {
+      font-size: 1.08rem;
+      color: #fef08a;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #25d366;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 2px solid #fef08a;
+      background: transparent;
+      color: #fef08a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #fef08a;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="natal-katalog.html" class="btn-nav">← Koleksi Natal</a>
+      <a href="index.html" class="btn-nav">Beranda</a>
+    </nav>
+
+    <main class="card">
+      <div class="party-lights" aria-hidden="true">
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+        <span class="bulb"></span>
+      </div>
+
+      <div class="mascot-row" aria-hidden="true">
+        <span>🎄</span>
+        <span>🎅</span>
+        <span>🎁</span>
+      </div>
+
+      <div class="eyebrow">Merry Christmas Fun</div>
+      <h1>Ho Ho Ho! Selamat Natal!</h1>
+
+      <div class="to-label">Khusus buat kamu,</div>
+      <div class="recipient" id="displayTo">Teman & Keluarga Paling Seru!</div>
+
+      <p class="message" id="displayMsg">
+        Saatnya tertawa, berbagi kue, dan merayakan Natal dengan penuh semangat!
+        Semoga tahun baru nanti dipenuhi kejutan menyenangkan, rezeki lancar, dan
+        momen seru bareng orang-orang tersayang!
+      </p>
+
+      <div class="sender">Salam ceria dari, <strong id="displayFrom">Keluarga Besar KITAKANIKAH</strong></div>
+
+      <button type="button" class="btn-gift" id="giftBtn">🎉 Klik Hadiah & Ledakkan Konfeti!</button>
+      <div class="gift-note" id="giftNote"></div>
+    </main>
+
+    <section class="editor">
+      <h2>Personalisasi & Bagikan Kartu Ini</h2>
+      <div class="field">
+        <label for="inputTo">Nama Penerima</label>
+        <input type="text" id="inputTo" placeholder="Contoh: Geng Alumni / Keluarga Bpk. Budi" />
+      </div>
+      <div class="field">
+        <label for="inputFrom">Nama Pengirim</label>
+        <input type="text" id="inputFrom" placeholder="Contoh: Keluarga Besar Harahap" />
+      </div>
+      <div class="field">
+        <label for="inputMsg">Ucapan Natal</label>
+        <textarea id="inputMsg" placeholder="Tulis ucapan Natal ceria Anda di sini..."></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-wa" id="btnWa">📲 Bagikan ke WhatsApp</button>
+        <button type="button" class="btn-copy" id="btnCopy">🔗 Salin Tautan Personal</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </section>
+
+    <footer>
+      KITAKANIKAH — Merry Christmas Fun Digital Card
+    </footer>
+  </div>
+
+  <script>
+    const confettiLayer = document.getElementById("confettiLayer");
+    const colors = ["#ef4444", "#22c55e", "#facc15", "#3b82f6", "#ec4899", "#f97316"];
+
+    function fireConfetti(amount = 45) {
+      for (let i = 0; i < amount; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width = 8 + Math.random() * 8 + "px";
+        c.style.height = 10 + Math.random() * 12 + "px";
+        c.style.animationDuration = 2.2 + Math.random() * 2.2 + "s";
+        c.style.animationDelay = Math.random() * 0.4 + "s";
+        confettiLayer.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }
+
+    // Hadiah kejutan acak + konfeti
+    const wishes = [
+      "🎅 Ho Ho Ho! Kamu resmi masuk daftar anak baik tahun ini — semoga rezekinya dobel!",
+      "🎁 Kejutan Natal: semoga semua rencana baikmu tahun depan lancar tanpa drama!",
+      "🎄 Semoga kebahagiaanmu setinggi pohon Natal dan senyummu seterang lampu hiasnya!",
+      "⭐ Selamat Natal & Tahun Baru! Jangan lupa makan enak dan istirahat cukup ya!"
+    ];
+    let wishIdx = 0;
+
+    const giftBtn = document.getElementById("giftBtn");
+    const giftNote = document.getElementById("giftNote");
+    giftBtn.addEventListener("click", () => {
+      fireConfetti(50);
+      giftNote.textContent = wishes[wishIdx % wishes.length];
+      giftNote.style.display = "block";
+      wishIdx++;
+    });
+
+    // Sambutan konfeti kecil saat kartu dibuka
+    setTimeout(() => fireConfetti(28), 400);
+
+    // Personalisasi real-time & baca parameter URL
+    const inputTo = document.getElementById("inputTo");
+    const inputFrom = document.getElementById("inputFrom");
+    const inputMsg = document.getElementById("inputMsg");
+    const displayTo = document.getElementById("displayTo");
+    const displayFrom = document.getElementById("displayFrom");
+    const displayMsg = document.getElementById("displayMsg");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const defaultTo = displayTo.textContent;
+    const defaultFrom = displayFrom.textContent;
+    const defaultMsg = displayMsg.textContent.trim();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("to")) {
+      displayTo.textContent = params.get("to");
+      inputTo.value = params.get("to");
+    }
+    if (params.get("from")) {
+      displayFrom.textContent = params.get("from");
+      inputFrom.value = params.get("from");
+    }
+    if (params.get("msg")) {
+      displayMsg.textContent = params.get("msg");
+      inputMsg.value = params.get("msg");
+    }
+
+    function updateCard() {
+      displayTo.textContent = inputTo.value.trim() || defaultTo;
+      displayFrom.textContent = inputFrom.value.trim() || defaultFrom;
+      displayMsg.textContent = inputMsg.value.trim() || defaultMsg;
+    }
+
+    inputTo.addEventListener("input", updateCard);
+    inputFrom.addEventListener("input", updateCard);
+    inputMsg.addEventListener("input", updateCard);
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href.split("?")[0]);
+      if (inputTo.value.trim()) url.searchParams.set("to", inputTo.value.trim());
+      if (inputFrom.value.trim()) url.searchParams.set("from", inputFrom.value.trim());
+      if (inputMsg.value.trim()) url.searchParams.set("msg", inputMsg.value.trim());
+      return url.toString();
+    }
+
+    document.getElementById("btnWa").addEventListener("click", () => {
+      const toName = inputTo.value.trim() || defaultTo;
+      const fromName = inputFrom.value.trim() || defaultFrom;
+      const shareUrl = buildShareUrl();
+      const text = `🎅 *Ho Ho Ho! Selamat Natal* untuk *${toName}*\n\n${displayMsg.textContent.trim()}\n\nSalam ceria,\n*${fromName}*\n\nBuka kartu ucapan & konfetinya di sini:\n${shareUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildShareUrl());
+        statusMsg.textContent = "Tautan personal berhasil disalin!";
+      } catch {
+        statusMsg.textContent = "Gagal menyalin otomatis. Salin tautan dari address bar browser.";
+      }
+      setTimeout(() => (statusMsg.textContent = ""), 3000);
+    });
+  </script>
+</body>
+</html>
