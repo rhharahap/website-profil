@@ -1,0 +1,19 @@
+
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "website-profil",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "natal-customers",
+      "database_id": "dd6f4cb9-3fde-4e74-91c7-2cd4793b05a1"
+    }
+  ]
+}
