@@ -80,14 +80,21 @@
     .gift-card p{font-size:.86rem;color:#f3e8c8;line-height:1.5;margin-bottom:14px}
     .btn-gold{background:linear-gradient(135deg,#f6d365,#d4af37);color:#2b060a;border:none;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.92rem;cursor:pointer}
     .gift-panel{display:none;margin-top:16px}
-    .bank-box{background:linear-gradient(135deg,#5a1019,#881826);border:1.5px solid rgba(243,210,122,.7);border-radius:16px;padding:16px;margin-bottom:10px}
+    .bank-box{background:linear-gradient(135deg,#5a1019,#881826);border:1.5px solid rgba(243,210,122,.7);border-radius:16px;padding:16px;margin-bottom:12px}
     .bank-name{font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:#fde68a;font-weight:700}
     .bank-no{font-size:1.35rem;font-weight:800;letter-spacing:1.5px;color:#fff;margin:6px 0}
     .bank-an{font-size:.86rem;color:#f3e8c8;margin-bottom:12px}
     .btn-copy-no{padding:8px 18px;border-radius:999px;border:1px solid #fde68a;background:rgba(255,255,255,.12);color:#fde68a;font-weight:700;font-size:.84rem;cursor:pointer}
+
+    .qris-box{background:linear-gradient(135deg,#4f0d15,#731421);border:1.5px solid rgba(243,210,122,.7);border-radius:16px;padding:18px 16px;margin-bottom:12px;text-align:center}
+    .qris-box .bank-name{margin-bottom:6px}
+    .qris-box p{font-size:.84rem;color:#f3e8c8;margin-bottom:12px}
+    .qris-frame{background:#ffffff;border:3px solid #d4af37;border-radius:14px;padding:12px;max-width:240px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;min-height:190px;color:#5a1118;font-size:.84rem;font-weight:600;text-align:center}
+    .qris-frame img{width:100%;height:auto;border-radius:8px;display:block}
+    .qris-placeholder{border:2px dashed #c99a3d;border-radius:10px;padding:28px 14px;width:100%;color:#7a2e25;line-height:1.5}
     .btn-link{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:12px;background:#f59e0b;color:#2b060a;font-weight:800;font-size:.9rem;text-decoration:none}
 
-    .edit-trigger{margin-top:6px;padding:12px 22px;border-radius:999px;border:1px dashed rgba(233,200,117,.75);background:rgba(43,6,12,.85);color:#ffe49a;font-size:.86rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .edit-trigger{margin-top:6px;padding:12px 22px;border-radius:999px;border:1px dashed rgba(233,200,117,.75);background:rgba(43,6,12,.85);color:#ffe49a;font-size:.86rem;font-weight:700;cursor:pointer;display:none;align-items:center;gap:8px}
 
     .editor{display:none;margin-top:16px;background:#2a060b;border:1.5px solid #d4af37;border-radius:22px;padding:20px 18px;text-align:left;box-shadow:0 18px 45px rgba(0,0,0,.5)}
     .editor.open{display:block}
@@ -187,15 +194,25 @@
             <div class="bank-an">a.n. <span id="dAn">Keluarga Besar KITAKANIKAH</span></div>
             <button type="button" class="btn-copy-no" id="btnCopyNo">📋 Salin Nomor</button>
           </div>
+
+          <div class="qris-box">
+            <div class="bank-name">PEMBAYARAN QRIS</div>
+            <p>Scan QRIS di bawah ini untuk mengirim kado Natal.</p>
+            <div class="qris-frame" id="qrisFrame">
+              <div class="qris-placeholder">📱 Tempat Gambar QRIS Asli<br><small>(Tambahkan lewat mode Edit ?admin=1)</small></div>
+            </div>
+            <a class="btn-copy-no" id="btnOpenQris" href="#" target="_blank" style="display:none;text-decoration:none">🔍 Perbesar Gambar QRIS</a>
+          </div>
+
           <a class="btn-link" id="dLink" href="#" target="_blank" style="display:none">🎀 Buka Tautan Kado / Voucher</a>
         </div>
       </section>
 
-      <button type="button" class="edit-trigger" id="editToggle" style="display:none">✏️ Edit Nama, Foto &amp; Kado Online</button>
+      <button type="button" class="edit-trigger" id="editToggle">✏️ Edit Nama, Foto, QRIS &amp; Kado</button>
 
       <section class="editor" id="editorPanel">
         <div class="editor-head">
-          <h3>Personalisasi Kartu</h3>
+          <h3>Personalisasi Kartu (Admin)</h3>
           <button type="button" class="btn-close" id="closeEditor">✕</button>
         </div>
         <div class="field">
@@ -203,9 +220,18 @@
           <input class="file-hidden" type="file" id="iPhotoFile" accept="image/*" />
           <label class="upload-btn" for="iPhotoFile">📷 Pilih Foto dari Galeri HP</label>
           <div class="file-name" id="fileName">Belum ada foto dipilih</div>
-          <div class="hint">Preview langsung di HP Anda. Agar foto ikut muncul saat link dikirim lewat WhatsApp, tempel juga Link Foto di bawah.</div>
         </div>
-        <div class="field"><label for="iPhotoUrl">Atau Tempel Link Foto (Opsional)</label><input id="iPhotoUrl" placeholder="https://contoh-link-foto.jpg" /></div>
+        <div class="field"><label for="iPhotoUrl">Atau Link Foto (agar ikut di WhatsApp)</label><input id="iPhotoUrl" placeholder="https://contoh-link-foto.jpg" /></div>
+
+        <div class="field">
+          <label>Gambar QRIS Kado Natal (Opsional)</label>
+          <input class="file-hidden" type="file" id="iQrisFile" accept="image/*" />
+          <label class="upload-btn" for="iQrisFile">📱 Pilih Gambar QRIS dari Galeri</label>
+          <div class="file-name" id="qrisFileName">Belum ada gambar QRIS dipilih</div>
+          <div class="hint">Preview langsung di HP Anda. Agar QRIS ikut muncul di link penerima WhatsApp, isi juga Link Gambar QRIS di bawah.</div>
+        </div>
+        <div class="field"><label for="iQrisUrl">Atau Link Gambar QRIS (agar ikut di WhatsApp)</label><input id="iQrisUrl" placeholder="https://contoh-link-qris.png" /></div>
+
         <div class="field"><label for="iTo">Nama Penerima</label><input id="iTo" placeholder="Contoh: Keluarga Bpk. Andi" /></div>
         <div class="field"><label for="iFrom">Nama Pengirim</label><input id="iFrom" placeholder="Contoh: Keluarga Besar Harahap" /></div>
         <div class="field"><label for="iMsg">Ucapan Natal</label><textarea id="iMsg" placeholder="Tulis ucapan Natal pribadi..."></textarea></div>
@@ -309,10 +335,27 @@
       r.readAsDataURL(f);
     });
 
+    const qrisFrame=document.getElementById("qrisFrame"),btnOpenQris=document.getElementById("btnOpenQris");
+    function setQris(src,allowLink=false){
+      if(src){
+        qrisFrame.innerHTML=`<img src="${src}" alt="QRIS Kado Natal" />`;
+        if(allowLink){btnOpenQris.href=src;btnOpenQris.style.display="inline-block";}
+        else{btnOpenQris.style.display="none";}
+      }
+    }
+    document.getElementById("iQrisFile").addEventListener("change",(e)=>{
+      const f=e.target.files&&e.target.files[0];
+      if(!f)return;
+      document.getElementById("qrisFileName").textContent="QRIS dipilih: "+f.name;
+      const r=new FileReader();
+      r.onload=()=>setQris(r.result,false);
+      r.readAsDataURL(f);
+    });
+
     const els={
       to:document.getElementById("iTo"),from:document.getElementById("iFrom"),msg:document.getElementById("iMsg"),
       bank:document.getElementById("iBank"),norek:document.getElementById("iNorek"),an:document.getElementById("iAn"),
-      link:document.getElementById("iLink"),photo:document.getElementById("iPhotoUrl")
+      link:document.getElementById("iLink"),photo:document.getElementById("iPhotoUrl"),qris:document.getElementById("iQrisUrl")
     };
     const def={
       to:"Keluarga & Sahabat Tercinta",
@@ -321,10 +364,10 @@
       bank:"BCA / E-WALLET (CONTOH)",norek:"1234567890",an:"Keluarga Besar KITAKANIKAH"
     };
     const sp=new URLSearchParams(location.search);
-if(sp.get("admin")==="1"){
-  document.getElementById("editToggle").style.display="inline-flex";
-}
-Object.keys(els).forEach(k=>{if(sp.get(k))els[k].value=sp.get(k);});
+    if(sp.get("admin")==="1"){
+      document.getElementById("editToggle").style.display="inline-flex";
+    }
+    Object.keys(els).forEach(k=>{if(sp.get(k))els[k].value=sp.get(k);});
 
     function render(){
       const to=els.to.value.trim()||def.to;
@@ -337,6 +380,8 @@ Object.keys(els).forEach(k=>{if(sp.get(k))els[k].value=sp.get(k);});
       document.getElementById("dAn").textContent=els.an.value.trim()||def.an;
       const pv=els.photo.value.trim();
       if(pv&&(pv.startsWith("http://")||pv.startsWith("https://")))setPhoto(pv);
+      const qv=els.qris.value.trim();
+      if(qv&&(qv.startsWith("http://")||qv.startsWith("https://")))setQris(qv,true);
       const lnk=document.getElementById("dLink"),v=els.link.value.trim();
       if(v&&(v.startsWith("http://")||v.startsWith("https://"))){lnk.href=v;lnk.style.display="inline-block";}
       else{lnk.style.display="none";}
