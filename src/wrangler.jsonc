@@ -8,12 +8,5 @@
     "directory": "./",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "natal-customers",
-      "database_id": "dd6f4cb9-3fde-4e74-91c7-2cd4793b05a1"
-    }
-  ]
+  }
 }
