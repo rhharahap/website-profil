@@ -277,35 +277,24 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
    <div class="env-address"><small>UNTUK YANG TERKASIH</small><strong id="kk-entry-recipient">Nama Penerima</strong></div>
    <div class="env-seal">🎁</div>
   </div>
-  <button type="button" class="entry-open">✉ Buka Amplop</button>
+  <button type="button" class="entry-open" onclick="(function(b){var e=document.getElementById('kk-envelope-entry');if(!e||e.dataset.opening==='1')return;e.dataset.opening='1';e.classList.add('opened');b.disabled=true;window.setTimeout(function(){e.classList.add('leaving');window.setTimeout(function(){if(e&&e.parentNode)e.parentNode.removeChild(e);document.documentElement.style.overflow='';},750);},850);})(this)">✉ Buka Amplop</button>
   <p class="entry-note">Buka amplop untuk melihat kartu ucapan Natal.</p>
  </div>
 </section>
 <script id="kk-envelope-entry-script">
-(()=>{
- const params=new URLSearchParams(window.location.search);
- const get=(keys)=>{for(const key of keys){const value=(params.get(key)||"").trim();if(value)return value;}return "";};
- const recipient=get(["untuk","nama","to"])||"Nama Penerima";
- const family=get(["keluarga","family"]);
- const target=document.getElementById("kk-entry-recipient");
- if(target){
-  target.textContent=recipient+(family?" & "+family:"");
+(function(){
+ function initEnvelope(){
+  var params=new URLSearchParams(window.location.search);
+  function get(keys){for(var i=0;i<keys.length;i++){var v=(params.get(keys[i])||"").trim();if(v)return v;}return "";}
+  var recipient=get(["untuk","nama","to"])||"Nama Penerima";
+  var family=get(["keluarga","family"]);
+  var target=document.getElementById("kk-entry-recipient");
+  if(target)target.textContent=recipient+(family?" & "+family:"");
+  var overlay=document.getElementById("kk-envelope-entry");
+  if(overlay)document.documentElement.style.overflow="hidden";
  }
- const overlay=document.getElementById("kk-envelope-entry");
- const button=overlay&&overlay.querySelector(".entry-open");
- if(!overlay||!button)return;
- let opening=false;
- button.addEventListener("click",()=>{
-  if(opening)return;
-  opening=true;
-  overlay.classList.add("opened");
-  button.disabled=true;
-  window.setTimeout(()=>{
-   overlay.classList.add("leaving");
-   window.setTimeout(()=>{overlay.remove();document.documentElement.style.overflow="";},700);
-  },900);
- });
- document.documentElement.style.overflow="hidden";
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initEnvelope,{once:true});
+ else initEnvelope();
 })();
 </script>
 
