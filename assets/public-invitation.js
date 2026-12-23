@@ -13,7 +13,7 @@
  const title=invitation.event_title||invitation.design_name||"Undangan Istimewa";
  const recipient=[invitation.recipient_name,invitation.family_name].filter(Boolean).join(" ")||"Nama Penerima";
  const content=invitation.invitation_text||"";
- const path=location.pathname.split("/").pop();
+ const rawPath=location.pathname.split("/").filter(Boolean).pop()||"";const path=rawPath.endsWith(".html")?rawPath:rawPath+".html";
  if(path==="aqiqah-demo.html"){
    ["coverBabyName","heroBabyName","introBabyName","closingBabyName"].forEach(id=>put(id,title));
    put("publicRecipient",recipient);
