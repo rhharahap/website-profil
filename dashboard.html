@@ -13,7 +13,7 @@
 <div><label>Nama penerima *</label><input id="recipient_name" required></div><div><label>Nama keluarga</label><input id="family_name"></div><div><label>Nama pengirim</label><input id="sender_name"></div></div>
 <label>Pesan / ucapan</label><textarea id="greeting"></textarea><h2>Informasi hadiah</h2><div class="grid">
 <div><label>Nama bank</label><input id="bank_name"></div><div><label>Nomor rekening</label><input id="bank_account_number" inputmode="numeric"></div><div><label>Nama pemilik rekening</label><input id="bank_owner"></div><div><label>Nama e-wallet</label><input id="ewallet_name" placeholder="DANA / GoPay / OVO"></div><div><label>Nomor e-wallet</label><input id="ewallet_number" inputmode="tel"></div><div><label>Nama pemilik e-wallet</label><input id="ewallet_owner"></div></div>
-<label>URL gambar QRIS (HTTPS)</label><input id="qris_image_url" type="url" placeholder="https://..."><label>WhatsApp konfirmasi (kode negara 62)</label><input id="whatsapp_number" inputmode="numeric" placeholder="62812..."><label>Catatan hadiah</label><textarea id="gift_note"></textarea>
+<label>Upload gambar QRIS</label><input id="qris_file" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted">Pilih gambar PNG, JPG, atau WebP dari galeri HP (maksimal 2,5 MB).</p><input id="qris_image_url" type="hidden"><img id="qris_preview" class="hidden" alt="Pratinjau QRIS" style="display:block;max-width:220px;max-height:220px;object-fit:contain;border:1px solid #ded5c2;border-radius:10px;margin-top:10px"><label>WhatsApp konfirmasi (kode negara 62)</label><input id="whatsapp_number" inputmode="numeric" placeholder="62812..."><label>Catatan hadiah</label><textarea id="gift_note"></textarea>
 <div class="actions"><button type="submit">SIMPAN DRAFT</button><button type="button" class="secondary" id="reset">KOSONGKAN FORM</button></div></form>
 <div id="appMsg" class="notice hidden"></div><h2>Data tersimpan</h2><div id="records"><p class="muted">Memuat...</p></div></section></main>
 <script type="module">
@@ -27,9 +27,24 @@ async function openApp(user){$("login").classList.add("hidden");$("dashboard").c
 $("in").onclick=async()=>{try{const r=await auth.signIn.email({email:$("email").value.trim(),password:$("password").value});if(r.error)throw Error(r.error.message);const s=await auth.getSession();await openApp(s.data?.user)}catch(e){msg("loginMsg",e.message,true)}};
 $("up").onclick=async()=>{try{const email=$("email").value.trim(),r=await auth.signUp.email({email,password:$("password").value,name:email.split("@")[0]});if(r.error)throw Error(r.error.message);msg("loginMsg","Pendaftaran berhasil. Ikuti verifikasi email bila diminta.");if(r.data?.user)await openApp(r.data.user)}catch(e){msg("loginMsg",e.message,true)}};
 $("out").onclick=async()=>{await auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")};
-function reset(){ $("form").reset();$("id").value="" }
+function showQris(value){
+  const preview=$("qris_preview");
+  if(value){preview.src=value;preview.classList.remove("hidden");}
+  else{preview.removeAttribute("src");preview.classList.add("hidden");}
+}
+$("qris_file").onchange=()=>{
+  const file=$("qris_file").files?.[0];
+  if(!file)return;
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){msg("appMsg","Format QRIS harus PNG, JPG, atau WebP.",true);$("qris_file").value="";return;}
+  if(file.size>2.5*1024*1024){msg("appMsg","Ukuran gambar QRIS maksimal 2,5 MB.",true);$("qris_file").value="";return;}
+  const reader=new FileReader();
+  reader.onload=()=>{ $("qris_image_url").value=String(reader.result);showQris(String(reader.result)); };
+  reader.onerror=()=>msg("appMsg","Gambar QRIS gagal dibaca.",true);
+  reader.readAsDataURL(file);
+};
+function reset(){ $("form").reset();$("id").value="";showQris(""); }
 $("reset").onclick=reset;
 $("form").onsubmit=async e=>{e.preventDefault();try{const data=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),id=$("id").value;await api(id?"/api/services/"+id:"/api/services",{method:id?"PUT":"POST",body:JSON.stringify(data)});msg("appMsg","Draft berhasil disimpan.");reset();await load()}catch(err){msg("appMsg",err.message,true)}};
-async function load(){const d=await api("/api/services");records=d.records||[];const root=$("records");root.replaceChildren();if(!records.length){root.textContent="Belum ada data layanan.";return}for(const r of records){const card=document.createElement("div");card.className="item";const title=document.createElement("strong");title.textContent=r.recipient_name+" · "+r.service_type;const status=document.createElement("p");status.className="muted";status.textContent="Status: "+r.status.toUpperCase()+" · "+new Date(r.updated_at).toLocaleString("id-ID");const edit=document.createElement("button");edit.className="secondary";edit.textContent="EDIT DATA";edit.onclick=()=>{fields.forEach(k=>$(k).value=r[k]||"");$("id").value=r.id;window.scrollTo({top:0,behavior:"smooth"})};card.append(title,status,edit);root.append(card)}}
+async function load(){const d=await api("/api/services");records=d.records||[];const root=$("records");root.replaceChildren();if(!records.length){root.textContent="Belum ada data layanan.";return}for(const r of records){const card=document.createElement("div");card.className="item";const title=document.createElement("strong");title.textContent=r.recipient_name+" · "+r.service_type;const status=document.createElement("p");status.className="muted";status.textContent="Status: "+r.status.toUpperCase()+" · "+new Date(r.updated_at).toLocaleString("id-ID");const edit=document.createElement("button");edit.className="secondary";edit.textContent="EDIT DATA";edit.onclick=()=>{fields.forEach(k=>$(k).value=r[k]||"");showQris(r.qris_image_url||"");$("qris_file").value="";$("id").value=r.id;window.scrollTo({top:0,behavior:"smooth"})};card.append(title,status,edit);root.append(card)}}
 (async()=>{try{const s=await auth.getSession();if(s.data?.user)await openApp(s.data.user)}catch(e){}})();
 </script></body></html>
