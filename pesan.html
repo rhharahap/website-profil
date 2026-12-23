@@ -28,7 +28,7 @@ label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,
 .design-preview.natal-wonderland{background:radial-gradient(circle,#dff5ff,#245b83 72%);color:white}
 .design-name{display:block;font-weight:bold;color:var(--ink);font-size:14px}
 .design-desc{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:5px}
-.preview-link{display:inline-block;margin-top:9px;font-size:12px;text-decoration:underline}
+.preview-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:9px 12px;border:1px solid var(--gold);border-radius:7px;background:#262117;color:var(--gold);font-size:12px;font-weight:bold;text-decoration:none;width:100%;min-height:38px}.preview-link:hover{background:#3a3020}
 .thumb{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px}
 .wedding{background:linear-gradient(145deg,#f8efdc,#c5a66c);color:#344638}.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}.christmas{background:linear-gradient(145deg,#173d2d,#9e2936);color:#f9e4aa}.custom{background:linear-gradient(145deg,#333,#80643b);color:#f6dfad}
 .note{font-size:13px;color:var(--muted)}.notice{padding:13px;background:#29251d;border-left:3px solid var(--gold);border-radius:7px;color:#e9dfcc;font-size:13px}
@@ -124,7 +124,7 @@ function renderDesigns(){
   const name=document.createElement("span");name.className="design-name";name.textContent=item.name;
   const desc=document.createElement("span");desc.className="design-desc";desc.textContent=item.description||"Desain KITAKANIKAH";
   label.append(input,name,desc);
-  if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=previewHref(item,category);link.target="_blank";link.rel="noopener";link.textContent="Lihat contoh desain ↗";link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
+  if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=previewHref(item,category);link.target="_blank";link.rel="noopener";link.textContent="Buka demo desain di halaman website ↗";link.setAttribute("aria-label","Buka pratinjau penuh desain "+item.name+" di tab baru");link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
   designList.append(label);
  });
 }
