@@ -85,6 +85,24 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 </div>
 <label for="venue">Lokasi atau alamat acara</label><input id="venue" maxlength="250" placeholder="Alamat atau tautan Google Maps">
 <label for="details">Isi dan keterangan yang ingin dimasukkan *</label><textarea id="details" required maxlength="5000" placeholder="Tuliskan nama lengkap, susunan acara, waktu, doa, pesan, alamat, kontak, dan keterangan lain yang perlu dicantumkan."></textarea>
+
+<div id="giftDetailsPanel" hidden style="margin-top:18px;padding:16px;border:1px solid #8a744d;border-radius:10px;background:#171611">
+<h3 style="margin:0 0 6px;color:var(--gold)">Informasi Hadiah (opsional)</h3>
+<p class="note">Isi informasi rekening, dompet digital, QRIS, atau WhatsApp milik Anda sebagai pemilik kartu. Data ini akan ditampilkan kepada penerima undangan. Anda boleh mengisi satu atau beberapa metode sekaligus.</p>
+<div class="grid">
+<div><label for="giftBankName">Nama bank</label><input id="giftBankName" maxlength="80" placeholder="Contoh: BCA / BRI"></div>
+<div><label for="giftBankNumber">Nomor rekening</label><input id="giftBankNumber" maxlength="80" inputmode="numeric" placeholder="Nomor rekening"></div>
+</div>
+<label for="giftBankOwner">Nama pemilik rekening</label><input id="giftBankOwner" maxlength="120" placeholder="Nama sesuai rekening">
+<div class="grid">
+<div><label for="giftWalletName">Layanan dompet digital</label><input id="giftWalletName" maxlength="80" placeholder="DANA / GoPay / OVO"></div>
+<div><label for="giftWalletNumber">Nomor dompet digital</label><input id="giftWalletNumber" maxlength="80" inputmode="tel" placeholder="Nomor akun"></div>
+</div>
+<label for="giftWalletOwner">Nama pemilik dompet digital</label><input id="giftWalletOwner" maxlength="120" placeholder="Nama pemilik akun">
+<label for="giftQrisFile">Gambar QRIS (PNG, JPG, atau WebP; maksimal 2,5 MB)</label><input id="giftQrisFile" type="file" accept="image/png,image/jpeg,image/webp">
+<p id="giftQrisStatus" class="note">Unggah gambar QRIS jika ingin menampilkan pembayaran melalui QRIS.</p>
+<label for="giftWhatsApp">WhatsApp konfirmasi hadiah (opsional)</label><input id="giftWhatsApp" maxlength="24" inputmode="tel" placeholder="628xxxxxxxxxx">
+</div>
 <label for="notes">Catatan tambahan</label><textarea id="notes" maxlength="2000" placeholder="Warna pilihan, gaya bahasa, permintaan khusus, dan sebagainya."></textarea>
 <div class="notice">Pesanan akan disimpan terlebih dahulu. Jika ada foto, logo, atau dokumen pendukung, lampirkan melalui WhatsApp setelah pengiriman. Tim KITAKANIKAH akan mengirimkan pratinjau untuk persetujuan Anda.</div>
 <label for="website" style="position:absolute;left:-10000px" aria-hidden="true">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-10000px" aria-hidden="true">
@@ -142,6 +160,13 @@ async function loadCatalog(){
 }
 loadCatalog();
 
+const giftPanel=document.getElementById("giftDetailsPanel"),giftQrisFile=document.getElementById("giftQrisFile");
+function syncGiftPanel(){giftPanel.hidden=!/natal/i.test(categorySelect.value);}
+categorySelect.addEventListener("change",syncGiftPanel);
+let giftQrisData="";
+giftQrisFile.addEventListener("change",()=>{const file=giftQrisFile.files&&giftQrisFile.files[0];giftQrisData="";document.getElementById("giftQrisStatus").textContent="";if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type)){giftQrisFile.value="";document.getElementById("giftQrisStatus").textContent="Format QRIS harus PNG, JPG, atau WebP.";return;}if(file.size>2500000){giftQrisFile.value="";document.getElementById("giftQrisStatus").textContent="Ukuran QRIS maksimal 2,5 MB.";return;}const reader=new FileReader();reader.onload=()=>{giftQrisData=String(reader.result||"");document.getElementById("giftQrisStatus").textContent="QRIS siap disertakan dalam pesanan.";};reader.onerror=()=>{giftQrisFile.value="";document.getElementById("giftQrisStatus").textContent="Gambar QRIS gagal dibaca. Silakan pilih ulang.";};reader.readAsDataURL(file);});
+function giftValue(id){return document.getElementById(id).value.trim();}
+function collectGiftDetails(){const bank=[giftValue("giftBankName"),giftValue("giftBankNumber"),giftValue("giftBankOwner")],wallet=[giftValue("giftWalletName"),giftValue("giftWalletNumber"),giftValue("giftWalletOwner")];if(bank.some(Boolean)&&!bank.every(Boolean))throw Error("Untuk transfer bank, lengkapi nama bank, nomor rekening, dan nama pemilik rekening.");if(wallet.some(Boolean)&&!wallet.every(Boolean))throw Error("Untuk dompet digital, lengkapi layanan, nomor akun, dan nama pemilik akun.");const whatsapp=giftValue("giftWhatsApp");if(whatsapp&&!/^[0-9+() .-]{8,24}$/.test(whatsapp))throw Error("Nomor WhatsApp konfirmasi hadiah tidak valid.");return {gift_bank_name:bank[0],gift_bank_account_number:bank[1],gift_bank_owner:bank[2],gift_ewallet_name:wallet[0],gift_ewallet_number:wallet[1],gift_ewallet_owner:wallet[2],gift_qris_image_url:giftQrisData,gift_whatsapp_number:whatsapp};}
 const musicChoice=document.getElementById("musicChoice"),musicCatalog=document.getElementById("musicCatalog"),catalogMusicBox=document.getElementById("catalogMusicBox"),customMusicBox=document.getElementById("customMusicBox"),musicRightsWrap=document.getElementById("musicRightsWrap"),musicPreview=document.getElementById("musicPreview"),musicAudioPreview=document.getElementById("musicAudioPreview");
 function renderMusic(){musicCatalog.replaceChildren(new Option("Pilih musik",""));(catalog.music||[]).forEach(m=>musicCatalog.add(new Option(m.title,m.id)));syncMusicFields();}
 function syncMusicFields(){const v=musicChoice.value;catalogMusicBox.hidden=v!=="catalog";customMusicBox.hidden=v!=="custom";musicRightsWrap.hidden=v==="none";musicRightsWrap.style.display=v==="none"?"none":"flex";musicPreview.hidden=true;musicAudioPreview.hidden=true;}
@@ -156,7 +181,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
  if(!design){alert("Silakan pilih desain terlebih dahulu.");return;}
  const button=$("submitOrder"),message=$("formMsg");
  button.disabled=true;button.textContent="MENYIMPAN PESANAN…";message.hidden=false;message.textContent="Sedang menyimpan pesanan Anda.";
- const order={product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),event_time:val("time"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
+ let giftDetails;try{giftDetails=/natal/i.test(val("category"))?collectGiftDetails():{gift_bank_name:"",gift_bank_account_number:"",gift_bank_owner:"",gift_ewallet_name:"",gift_ewallet_number:"",gift_ewallet_owner:"",gift_qris_image_url:"",gift_whatsapp_number:""};}catch(e){message.hidden=false;message.textContent=e.message;button.disabled=false;button.textContent="KIRIM PESANAN";return;}\n const order={...giftDetails,product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),event_time:val("time"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
  try{
   const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(order)});
   const data=await response.json().catch(()=>({}));
