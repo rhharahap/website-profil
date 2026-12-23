@@ -2527,12 +2527,13 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
 #kk-envelope-entry .entry-open{border:1px solid #f0d88d;border-radius:30px;padding:14px 30px;background:#e9c875;color:#342719;font:bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #0005}
 #kk-envelope-entry .entry-open:focus-visible{outline:3px solid white;outline-offset:4px}
 #kk-envelope-entry .entry-note{font:11px/1.5 Arial,sans-serif;opacity:.8;margin:0}
-#kk-envelope-entry.opened .env-top{transform:rotateX(180deg)}
-#kk-envelope-entry.opened .env-letter{transform:translateY(-115px)}
-#kk-envelope-entry.leaving{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease;pointer-events:none}
-@media(max-width:480px){#kk-envelope-entry .entry-envelope{height:190px}#kk-envelope-entry.opened .env-letter{transform:translateY(-95px)}}
+#kk-envelope-toggle:checked ~ #kk-envelope-entry .env-top{transform:rotateX(180deg)}
+#kk-envelope-toggle:checked ~ #kk-envelope-entry .env-letter{transform:translateY(-115px)}
+#kk-envelope-toggle:checked ~ #kk-envelope-entry{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease .35s,visibility 0s linear 1s}
+@media(max-width:480px){#kk-envelope-entry .entry-envelope{height:190px}#kk-envelope-toggle:checked ~ #kk-envelope-entry .env-letter{transform:translateY(-95px)}}
 @media(prefers-reduced-motion:reduce){#kk-envelope-entry,#kk-envelope-entry *{transition-duration:.01ms!important}}
 </style>
+<input type="checkbox" id="kk-envelope-toggle" aria-label="Buka amplop" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 <section id="kk-envelope-entry" role="dialog" aria-modal="true" aria-label="Amplop kartu ucapan Natal">
  <div class="entry-wrap">
   <div class="entry-brand">KITAKANIKAH PRESENTS</div>
@@ -2545,7 +2546,7 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
    <div class="env-address"><small>UNTUK YANG TERKASIH</small><strong id="kk-entry-recipient">Nama Penerima</strong></div>
    <div class="env-seal">✦</div>
   </div>
-  <button type="button" class="entry-open" data-kk-open-envelope="true" onclick="var e=document.getElementById('kk-envelope-entry');if(e){e.classList.add('opened');this.disabled=true;setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);document.documentElement.style.overflow='';document.body.style.overflow='';},900);}">✉ Buka Amplop</button>
+  <label for="kk-envelope-toggle" class="entry-open">✉ Buka Amplop</label>
   <p class="entry-note">Buka amplop untuk melihat kartu ucapan Natal.</p>
  </div>
 </section>
@@ -2558,24 +2559,7 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
   var family=get(["keluarga","family"]);
   var target=document.getElementById("kk-entry-recipient");
   if(target)target.textContent=recipient+(family?" & "+family:"");
-  var overlay=document.getElementById("kk-envelope-entry");
-  if(overlay){
-   document.documentElement.style.overflow="hidden";
-   var openButton=overlay.querySelector("[data-kk-open-envelope]");
-   if(openButton){
-    openButton.addEventListener("click",function(){
-     if(overlay.dataset.opening==="1")return;
-     overlay.dataset.opening="1";
-     openButton.disabled=true;
-     overlay.classList.add("opened");
-     window.setTimeout(function(){
-      if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
-      document.documentElement.style.overflow="";
-      document.body.style.overflow="";
-     },1100);
-    },{once:true});
-   }
-  }
+  
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initEnvelope,{once:true});
  else initEnvelope();
