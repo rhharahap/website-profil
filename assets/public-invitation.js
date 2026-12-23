@@ -68,3 +68,23 @@
    box.append(label,audio);document.body.append(box);
  }
 })();
+
+/* Christmas envelope opener: delegated external handler, independent of inline HTML handlers. */
+document.addEventListener("click", function (event) {
+  const button = event.target && event.target.closest ? event.target.closest("[data-kk-open-envelope]") : null;
+  if (!button) return;
+  const overlay = document.getElementById("kk-envelope-entry");
+  if (!overlay || overlay.dataset.opening === "1") return;
+  event.preventDefault();
+  overlay.dataset.opening = "1";
+  button.disabled = true;
+  overlay.classList.add("opened");
+  window.setTimeout(function () {
+    overlay.classList.add("leaving");
+    window.setTimeout(function () {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }, 700);
+  }, 800);
+}, false);
