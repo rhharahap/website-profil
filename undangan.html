@@ -22,7 +22,7 @@ footer{text-align:center;color:#777;font:11px Arial,sans-serif;margin:18px}
 <body><main><article class="card">
 <div class="brand">KITAKANIKAH</div><h1 id="title">Undangan Istimewa</h1>
 <div class="small">KEPADA YANG TERHORMAT</div><div class="recipient" id="recipient">Memuat nama penerima…</div>
-<div class="meta" id="meta"></div><div class="copy" id="copy"></div>
+<div class="meta" id="meta"></div><div id="musicBox" hidden style="margin:18px 0"><p id="musicLabel" class="meta"></p><audio id="invitationMusic" controls preload="none" style="width:100%"></audio></div><div class="copy" id="copy"></div>
 <div class="editor" id="editor" hidden>
 <label for="recipientInput">Personalisasi nama penerima</label>
 <input id="recipientInput" maxlength="160" placeholder="Nama penerima">
@@ -41,7 +41,7 @@ catch(e){fail(e.message);return;}
 $("title").textContent=invitation.event_title||invitation.product_type||"Undangan Istimewa";
 $("recipient").textContent=invitation.recipient_name||"Nama Penerima";
 $("copy").textContent=invitation.invitation_text||"";
-$("meta").textContent=[invitation.event_date,invitation.venue].filter(Boolean).join(" · ");
+$("meta").textContent=[invitation.event_date,invitation.venue].filter(Boolean).join(" · ");if(typeof invitation.music_url==="string"&&/^https:\\/\\//i.test(invitation.music_url)){const player=$("invitationMusic");player.src=invitation.music_url;player.load();$("musicLabel").textContent="Musik undangan: "+(invitation.music_title||"Backsound");$("musicBox").hidden=false;}
 $("editor").hidden=false;$("recipientInput").value=invitation.recipient_name||"";
 $("save").onclick=async()=>{
  const name=$("recipientInput").value.trim();$("message").classList.remove("error");
