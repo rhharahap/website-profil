@@ -277,7 +277,7 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
    <div class="env-address"><small>UNTUK YANG TERKASIH</small><strong id="kk-entry-recipient">Nama Penerima</strong></div>
    <div class="env-seal">🎁</div>
   </div>
-  <button type="button" class="entry-open" onclick="(function(b){var e=document.getElementById('kk-envelope-entry');if(!e||e.dataset.opening==='1')return;e.dataset.opening='1';e.classList.add('opened');b.disabled=true;window.setTimeout(function(){e.classList.add('leaving');window.setTimeout(function(){if(e&&e.parentNode)e.parentNode.removeChild(e);document.documentElement.style.overflow='';},750);},850);})(this)">✉ Buka Amplop</button>
+  <button type="button" class="entry-open" data-kk-open-envelope="true">✉ Buka Amplop</button>
   <p class="entry-note">Buka amplop untuk melihat kartu ucapan Natal.</p>
  </div>
 </section>
