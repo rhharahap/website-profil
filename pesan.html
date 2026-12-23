@@ -108,6 +108,7 @@ function renderCategories(){
  catalog.categories.forEach(c=>categorySelect.add(new Option(c.name,c.name)));
  if(catalog.categories.some(c=>c.name===selected))categorySelect.value=selected;
 }
+function previewHref(item,category){const url=new URL(item.preview_url,location.href);if(url.pathname.endsWith("/service-design.html")){const n=(category?.name||"").toLowerCase();url.searchParams.set("theme",n.includes("pernikahan")?"wedding":n.includes("ulang tahun")?"birthday":n.includes("idul fitri")?"fitri":n.includes("idul adha")?"adha":n.includes("tahun baru")?"newyear":"other");}return url.href;}
 function renderDesigns(){
  const category=catalog.categories.find(c=>c.name===categorySelect.value);
  const items=category?catalog.designs.filter(d=>d.category_id===category.id):[];
@@ -117,13 +118,13 @@ function renderDesigns(){
  items.forEach(item=>{
   const label=document.createElement("label");label.className="design";
   if(item.thumbnail_url){const img=document.createElement("img");img.src=item.thumbnail_url;img.alt=item.name;img.loading="lazy";img.style.cssText="width:100%;height:145px;object-fit:cover;border-radius:7px;margin-bottom:10px";label.append(img);}
-  else if(item.preview_url){const wrap=document.createElement("div");wrap.className="preview-frame-wrap";const frame=document.createElement("iframe");frame.className="preview-frame";frame.src=new URL(item.preview_url,location.href).href;frame.title="Pratinjau "+item.name;frame.loading="lazy";frame.setAttribute("sandbox","allow-scripts");wrap.append(frame);label.append(wrap);}
+  else if(item.preview_url){const wrap=document.createElement("div");wrap.className="preview-frame-wrap";const frame=document.createElement("iframe");frame.className="preview-frame";frame.src=previewHref(item,category);frame.title="Pratinjau "+item.name;frame.loading="lazy";frame.setAttribute("sandbox","allow-scripts");wrap.append(frame);label.append(wrap);}
   else{const preview=document.createElement("div");preview.className="design-preview";preview.textContent=item.name;label.append(preview);}
   const input=document.createElement("input");input.type="radio";input.name="design";input.value=item.name;input.required=true;
   const name=document.createElement("span");name.className="design-name";name.textContent=item.name;
   const desc=document.createElement("span");desc.className="design-desc";desc.textContent=item.description||"Desain KITAKANIKAH";
   label.append(input,name,desc);
-  if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=new URL(item.preview_url,location.href).href;link.target="_blank";link.rel="noopener";link.textContent="Lihat contoh desain ↗";link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
+  if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=previewHref(item,category);link.target="_blank";link.rel="noopener";link.textContent="Lihat contoh desain ↗";link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
   designList.append(label);
  });
 }
