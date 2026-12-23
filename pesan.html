@@ -81,6 +81,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <div><label for="phone">Nomor WhatsApp *</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>
 <div><label for="title">Nama / judul acara</label><input id="title" maxlength="140" placeholder="Contoh: Pernikahan Andi & Sari"></div>
 <div><label for="date">Tanggal acara</label><input id="date" type="date"></div>
+<div><label for="time">Jam acara</label><input id="time" type="time" aria-describedby="timeHint"><span id="timeHint" class="note">Opsional. Gunakan waktu setempat acara.</span></div>
 </div>
 <label for="venue">Lokasi atau alamat acara</label><input id="venue" maxlength="250" placeholder="Alamat atau tautan Google Maps">
 <label for="details">Isi dan keterangan yang ingin dimasukkan *</label><textarea id="details" required maxlength="5000" placeholder="Tuliskan nama lengkap, susunan acara, waktu, doa, pesan, alamat, kontak, dan keterangan lain yang perlu dicantumkan."></textarea>
@@ -148,7 +149,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
  if(!design){alert("Silakan pilih desain terlebih dahulu.");return;}
  const button=$("submitOrder"),message=$("formMsg");
  button.disabled=true;button.textContent="MENYIMPAN PESANAN…";message.hidden=false;message.textContent="Sedang menyimpan pesanan Anda.";
- const order={product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
+ const order={product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),event_time:val("time"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
  try{
   const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(order)});
   const data=await response.json().catch(()=>({}));
