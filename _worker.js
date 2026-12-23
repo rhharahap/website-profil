@@ -1,154 +1,18 @@
-import { neon } from "@neondatabase/serverless";
-import { createRemoteJWKSet, jwtVerify } from "jose";
-
-const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store",
-      "x-content-type-options": "nosniff"
-    }
-  });
-
-const fields = [
-  "service_type", "recipient_name", "family_name", "sender_name", "greeting",
-  "bank_name", "bank_account_number", "bank_owner", "ewallet_name",
-  "ewallet_number", "ewallet_owner", "qris_image_url", "whatsapp_number", "gift_note"
-];
-
-function cleanRecord(body) {
-  const result = {};
-  for (const field of fields) {
-    const value = typeof body?.[field] === "string" ? body[field].trim() : "";
-    const maxLength = field === "qris_image_url" ? 3_500_000 : 5000;
-    if (value.length > maxLength) throw new Error("Data terlalu panjang.");
-    result[field] = value || null;
-  }
-  if (!result.service_type || !result.recipient_name) {
-    throw new Error("Jenis layanan dan nama penerima wajib diisi.");
-  }
-  if (result.qris_image_url) {
-    const isUploadedImage = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(result.qris_image_url);
-    let isHttpsUrl = false;
-    try { isHttpsUrl = new URL(result.qris_image_url).protocol === "https:"; } catch {}
-    if (!isUploadedImage && !isHttpsUrl) {
-      throw new Error("QRIS harus berupa gambar PNG, JPG, WebP, atau URL HTTPS.");
-    }
-  }
-  if (result.whatsapp_number && !/^[0-9]{8,16}$/.test(result.whatsapp_number)) {
-    throw new Error("Nomor WhatsApp harus berupa 8–16 digit.");
-  }
-  return result;
-}
-
-let jwks;
-async function authenticate(request, env) {
-  const header = request.headers.get("authorization") || "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!token || !env.NEON_AUTH_JWKS_URL || !env.NEON_AUTH_BASE_URL) return null;
-  try {
-    jwks ||= createRemoteJWKSet(new URL(env.NEON_AUTH_JWKS_URL));
-    const { payload } = await jwtVerify(token, jwks, { issuer: env.NEON_AUTH_BASE_URL });
-    return typeof payload.sub === "string" ? payload.sub : null;
-  } catch {
-    return null;
-  }
-}
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-
-    if (path === "/api/health") {
-      if (request.method !== "GET") return json({ ok: false, error: "Method not allowed" }, 405);
-      if (!env.DATABASE_URL) return json({ ok: false, database: "not_configured" }, 503);
-      try {
-        const sql = neon(env.DATABASE_URL);
-        const rows = await sql`select current_database() as database`;
-        return json({ ok: true, database: rows[0]?.database ?? "connected", service: "kitakannikah-api" });
-      } catch {
-        return json({ ok: false, database: "connection_failed", message: "Periksa secret DATABASE_URL pada Cloudflare." }, 503);
-      }
-    }
-
-    if (path.startsWith("/api/")) {
-      if (!env.DATABASE_URL) return json({ error: "Database belum dikonfigurasi." }, 503);
-      const sql = neon(env.DATABASE_URL);
-
-      if (path.startsWith("/api/public/") && request.method === "GET") {
-        const slug = path.slice("/api/public/".length);
-        if (!/^[a-z0-9-]{8,80}$/.test(slug)) return json({ error: "Tautan tidak valid." }, 400);
-        const rows = await sql`
-          select service_type, slug, recipient_name, family_name, sender_name, greeting,
-                 bank_name, bank_account_number, bank_owner, ewallet_name, ewallet_number,
-                 ewallet_owner, qris_image_url, whatsapp_number, gift_note
-          from public.service_records where slug = ${slug} and status = 'active' limit 1
-        `;
-        return rows.length ? json({ record: rows[0] }) : json({ error: "Layanan tidak ditemukan atau belum diterbitkan." }, 404);
-      }
-
-      if (path === "/api/services" || path.startsWith("/api/services/")) {
-        const ownerId = await authenticate(request, env);
-        if (!ownerId) return json({ error: "Sesi tidak valid. Silakan masuk kembali." }, 401);
-
-        if (path === "/api/services" && request.method === "GET") {
-          const rows = await sql`
-            select id, service_type, slug, recipient_name, family_name, sender_name, greeting,
-                   bank_name, bank_account_number, bank_owner, ewallet_name, ewallet_number,
-                   ewallet_owner, qris_image_url, whatsapp_number, gift_note, status, created_at, updated_at
-            from public.service_records where owner_id = ${ownerId} order by updated_at desc
-          `;
-          return json({ records: rows });
-        }
-
-        if (path === "/api/services" && request.method === "POST") {
-          let body;
-          try { body = cleanRecord(await request.json()); }
-          catch (error) { return json({ error: error.message || "Data tidak valid." }, 400); }
-          const slug = crypto.randomUUID().replaceAll("-", "");
-          const rows = await sql`
-            insert into public.service_records
-              (owner_id, slug, status, service_type, recipient_name, family_name, sender_name, greeting,
-               bank_name, bank_account_number, bank_owner, ewallet_name, ewallet_number, ewallet_owner,
-               qris_image_url, whatsapp_number, gift_note)
-            values
-              (${ownerId}, ${slug}, 'draft', ${body.service_type}, ${body.recipient_name}, ${body.family_name},
-               ${body.sender_name}, ${body.greeting}, ${body.bank_name}, ${body.bank_account_number},
-               ${body.bank_owner}, ${body.ewallet_name}, ${body.ewallet_number}, ${body.ewallet_owner},
-               ${body.qris_image_url}, ${body.whatsapp_number}, ${body.gift_note})
-            returning id, slug, status
-          `;
-          return json({ record: rows[0] }, 201);
-        }
-
-        const match = path.match(/^\/api\/services\/([0-9a-f-]{36})$/i);
-        if (match && request.method === "PUT") {
-          const id = match[1];
-          let body;
-          let requestedStatus = "draft";
-          try { const input = await request.json(); requestedStatus = input.status === "active" ? "active" : "draft"; body = cleanRecord(input); }
-          catch (error) { return json({ error: error.message || "Data tidak valid." }, 400); }
-          const status = requestedStatus;
-          const rows = await sql`
-            update public.service_records set
-              service_type=${body.service_type}, recipient_name=${body.recipient_name},
-              family_name=${body.family_name}, sender_name=${body.sender_name}, greeting=${body.greeting},
-              bank_name=${body.bank_name}, bank_account_number=${body.bank_account_number},
-              bank_owner=${body.bank_owner}, ewallet_name=${body.ewallet_name},
-              ewallet_number=${body.ewallet_number}, ewallet_owner=${body.ewallet_owner},
-              qris_image_url=${body.qris_image_url}, whatsapp_number=${body.whatsapp_number},
-              gift_note=${body.gift_note}, status=${status}, updated_at=now()
-            where id=${id} and owner_id=${ownerId} returning id, slug, status
-          `;
-          return rows.length ? json({ record: rows[0] }) : json({ error: "Data tidak ditemukan." }, 404);
-        }
-        return json({ error: "Endpoint tidak ditemukan." }, 404);
-      }
-      return json({ error: "Endpoint tidak ditemukan." }, 404);
-    }
-
-    return env.ASSETS.fetch(request);
-  }
-};
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
+const fields=["service_type","recipient_name","family_name","sender_name","greeting","bank_name","bank_account_number","bank_owner","ewallet_name","ewallet_number","ewallet_owner","qris_image_url","whatsapp_number","gift_note"];
+function cleanRecord(b){const o={};for(const f of fields){const v=typeof b?.[f]==="string"?b[f].trim():"";if(v.length>(f==="qris_image_url"?3500000:5000))throw Error("Data terlalu panjang.");o[f]=v||null;}if(!o.service_type||!o.recipient_name)throw Error("Jenis layanan dan nama penerima wajib diisi.");if(o.qris_image_url){const img=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(o.qris_image_url);let https=false;try{https=new URL(o.qris_image_url).protocol==="https:";}catch{}if(!img&&!https)throw Error("QRIS harus berupa gambar PNG, JPG, WebP, atau URL HTTPS.");}if(o.whatsapp_number&&!/^[0-9]{8,16}$/.test(o.whatsapp_number))throw Error("Nomor WhatsApp harus berupa 8–16 digit.");return o;}
+const cfg=e=>({url:(e.SUPABASE_URL||"").replace(/\/$/,""),key:e.SUPABASE_PUBLISHABLE_KEY||""});
+async function sb(e,p,t,opts={}){const c=cfg(e);if(!c.url||!c.key)throw Error("Supabase belum dikonfigurasi di Cloudflare.");const h={apikey:c.key,authorization:"Bearer "+(t||c.key),...(opts.headers||{})};if(opts.body)h["content-type"]="application/json";const r=await fetch(c.url+p,{...opts,headers:h}),txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null;}catch{}if(!r.ok)throw Error(data?.message||data?.msg||data?.hint||"Permintaan Supabase gagal ("+r.status+").");return data;}
+async function userFor(req,e){const t=(req.headers.get("authorization")||"").replace(/^Bearer\s+/i,"");if(!t)return null;try{const u=await sb(e,"/auth/v1/user",t);return u?.id?u:null;}catch{return null;}}
+export default{async fetch(req,env){const u=new URL(req.url),p=u.pathname,c=cfg(env);
+if(p==="/api/config"&&req.method==="GET")return c.url&&c.key?json({url:c.url,key:c.key}):json({error:"Supabase belum dikonfigurasi di Cloudflare."},503);
+if(p==="/api/health"&&req.method==="GET"){if(!c.url||!c.key)return json({ok:false,database:"not_configured"},503);try{await sb(env,"/rest/v1/service_records?select=id&limit=1");return json({ok:true,database:"connected",service:"kitakannikah-api"});}catch(e){return json({ok:false,database:"connection_failed",message:e.message},503);}}
+if(p.startsWith("/api/")){if(!c.url||!c.key)return json({error:"Supabase belum dikonfigurasi di Cloudflare."},503);
+if(p.startsWith("/api/public/")&&req.method==="GET")return json({error:"Tautan publik memerlukan kebijakan akses publik terpisah; belum diaktifkan pada tahap migrasi ini."},503);
+if(p==="/api/services"||p.startsWith("/api/services/")){const user=await userFor(req,env);if(!user)return json({error:"Sesi tidak valid. Silakan masuk kembali."},401);const token=(req.headers.get("authorization")||"").replace(/^Bearer\s+/i,"");const select="id,service_type,slug,recipient_name,family_name,sender_name,greeting,bank_name,bank_account_number,bank_owner,ewallet_name,ewallet_number,ewallet_owner,qris_image_url,whatsapp_number,gift_note,status,created_at,updated_at";
+try{if(p==="/api/services"&&req.method==="GET"){const rows=await sb(env,"/rest/v1/service_records?select="+select+"&owner_id=eq."+encodeURIComponent(user.id)+"&order=updated_at.desc",token);return json({records:rows||[]});}
+if(p==="/api/services"&&req.method==="POST"){let b;try{b=cleanRecord(await req.json());}catch(e){return json({error:e.message},400);}const rows=await sb(env,"/rest/v1/service_records?select=id,slug,status",token,{method:"POST",headers:{prefer:"return=representation"},body:JSON.stringify({...b,owner_id:user.id,slug:crypto.randomUUID().replaceAll("-",""),status:"draft"})});return json({record:rows?.[0]},201);}
+const m=p.match(/^\/api\/services\/([0-9a-f-]{36})$/i);if(m&&req.method==="PUT"){let b,status="draft";try{const input=await req.json();status=input.status==="active"?"active":"draft";b=cleanRecord(input);}catch(e){return json({error:e.message},400);}const rows=await sb(env,"/rest/v1/service_records?id=eq."+m[1]+"&owner_id=eq."+encodeURIComponent(user.id)+"&select=id,slug,status",token,{method:"PATCH",headers:{prefer:"return=representation"},body:JSON.stringify({...b,status,updated_at:new Date().toISOString()})});return rows?.length?json({record:rows[0]}):json({error:"Data tidak ditemukan."},404);}
+}catch(e){return json({error:e.message||"Gagal mengakses Supabase."},500);}return json({error:"Endpoint tidak ditemukan."},404);}
+return json({error:"Endpoint tidak ditemukan."},404);}
+return env.ASSETS.fetch(req);}};
