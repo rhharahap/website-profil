@@ -44,11 +44,11 @@ try{
  let safeTarget=null;try{const parsed=new URL(target,location.origin);const file=parsed.pathname.split("/").pop();if(parsed.origin===location.origin&&safeTemplates.has(file)&&!parsed.pathname.includes("..")&&parsed.pathname.split("/").length===2)safeTarget=parsed.pathname.slice(1)+parsed.search;}catch{}
  if(safeTarget){location.replace(safeTarget+(safeTarget.includes("?")?"&":"?")+"token="+encodeURIComponent(token));return;}
  $("title").textContent=i.event_title||i.product_type||"Undangan Istimewa";
- $("recipient").textContent=i.recipient_name||"Nama Penerima";
+ $("recipient").textContent=[i.recipient_name,i.family_name].filter(Boolean).join(" ")||"Nama Penerima";
  $("copy").textContent=i.invitation_text||"";
  $("meta").textContent=[i.event_date,i.venue].filter(Boolean).join(" · ");
  if(typeof i.music_url==="string"&&/^https:\/\//i.test(i.music_url)){const player=$("invitationMusic");player.src=i.music_url;player.load();$("musicLabel").textContent="Musik undangan: "+(i.music_title||"Backsound");$("musicBox").hidden=false;}
- $("editor").hidden=false;$("recipientInput").value=i.recipient_name||"";
+ $("editor").hidden=true;
  $("save").onclick=async()=>{const name=$("recipientInput").value.trim();$("message").classList.remove("error");if(!name){$("message").textContent="Nama penerima wajib diisi."; $("message").classList.add("error");return;}$("save").disabled=true;$("message").textContent="Menyimpan…";try{const r=await fetch("/api/public/invitations/"+encodeURIComponent(token)+"/recipient",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({recipient_name:name})});const result=await r.json();if(!r.ok)throw Error(result.error||"Nama belum dapat disimpan.");$("recipient").textContent=name;$("message").textContent="Nama penerima berhasil diperbarui.";}catch(e){$("message").textContent=e.message;$("message").classList.add("error");}finally{$("save").disabled=false;}};
 }catch(e){fail(e.message);}
 })();
