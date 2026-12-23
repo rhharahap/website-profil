@@ -16,8 +16,17 @@
  const path=location.pathname.split("/").pop();
  if(path==="aqiqah-demo.html"){
    ["coverBabyName","heroBabyName","introBabyName","closingBabyName"].forEach(id=>put(id,title));
+   put("publicRecipient",recipient);
    put("eventDateText",dateText(invitation.event_date));
    put("eventAddressText",invitation.venue||"");
+   if(typeof dataUndangan!=="undefined"){
+     if(invitation.event_date)dataUndangan.tanggal=invitation.event_date;
+     if(invitation.venue)dataUndangan.alamat=invitation.venue;
+     if(invitation.venue)dataUndangan.mapsUrl="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(invitation.venue);
+     if(typeof updateCountdown==="function")updateCountdown();
+   }
+   const maps=$("mapsButton");
+   if(maps&&invitation.venue)maps.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(invitation.venue);
    const intro=$("introBabyName");if(intro&&content){const p=document.createElement("p");p.textContent=content;p.className="quote";intro.insertAdjacentElement("afterend",p);}
  }else if(path==="natal-demo.html"){
    put("recipientGreeting",recipient);put("familyGreeting",content);
@@ -31,6 +40,7 @@
  const existingJingle=document.querySelector(".kk-jingle-toggle");if(existingJingle)existingJingle.hidden=true;
  const musicUrl=typeof invitation.music_url==="string"&&/^https:\/\//i.test(invitation.music_url)?invitation.music_url:null;
  if(musicUrl){
+   const templateMusic=$("musicButton");if(templateMusic)templateMusic.hidden=true;
    const box=document.createElement("aside");box.setAttribute("aria-label","Musik undangan KITAKANIKAH");
    box.style.cssText="position:fixed;z-index:10000;left:12px;right:12px;bottom:12px;max-width:440px;margin:auto;padding:10px 12px;border:1px solid #c9ad70;border-radius:14px;background:rgba(20,31,25,.96);color:#fff8e8;box-shadow:0 8px 28px #0005;font:13px Arial,sans-serif";
    const label=document.createElement("div");label.textContent="♫ "+(invitation.music_title||"Musik undangan");label.style.cssText="margin-bottom:6px;font-weight:600";
