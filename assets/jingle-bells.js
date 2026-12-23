@@ -1,7 +1,7 @@
 /* KITAKANIKAH — public-domain Jingle Bells instrumental.
    Starts only after an explicit tap/click (browser autoplay policy). */
 (() => {
-  if (new URLSearchParams(location.search).get("catalog_preview") === "1") return;
+  if (document.getElementById("kk-envelope-script")) return;
   if (window.__kitakanikahJingleReady) return;
   window.__kitakanikahJingleReady = true;
   const notes = [
