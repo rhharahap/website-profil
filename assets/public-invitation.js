@@ -11,7 +11,7 @@
  let invitation;
  try{const response=await fetch("/api/public/invitations/"+encodeURIComponent(token),{headers:{accept:"application/json"}});const body=await response.json();if(!response.ok||!body.invitation)throw Error(body.error||"Undangan belum diterbitkan.");invitation=body.invitation;}catch(e){const note=document.createElement("p");note.textContent=e.message||"Data undangan belum dapat dimuat.";note.style.cssText="position:fixed;z-index:10001;top:10px;left:10px;right:10px;padding:12px;background:#fff3cd;color:#473b16;border-radius:10px;text-align:center";document.body.append(note);return;}
  const title=invitation.event_title||invitation.design_name||"Undangan Istimewa";
- const recipient=invitation.recipient_name||"Nama Penerima";
+ const recipient=[invitation.recipient_name,invitation.family_name].filter(Boolean).join(" ")||"Nama Penerima";
  const content=invitation.invitation_text||"";
  const path=location.pathname.split("/").pop();
  if(path==="aqiqah-demo.html"){
@@ -67,12 +67,4 @@
    const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=musicUrl;audio.style.cssText="display:block;width:100%;height:34px";
    box.append(label,audio);document.body.append(box);
  }
- const editor=document.createElement("details");editor.style.cssText="position:fixed;z-index:10000;left:12px;bottom:"+(musicUrl?"82px":"12px")+";max-width:min(300px,calc(100vw - 24px));padding:9px 12px;border-radius:12px;background:#fffdf5;color:#29251e;box-shadow:0 5px 22px #0004;font:13px Arial,sans-serif";
- const summary=document.createElement("summary");summary.textContent="Ubah nama penerima";summary.style.cursor="pointer";
- const form=document.createElement("form");form.style.cssText="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
- const input=document.createElement("input");input.maxLength=160;input.required=true;input.value=recipient;input.setAttribute("aria-label","Nama penerima");input.style.cssText="min-width:0;flex:1;padding:8px;border:1px solid #aaa;border-radius:7px";
- const save=document.createElement("button");save.type="submit";save.textContent="Simpan";save.style.cssText="padding:8px 10px;border:0;border-radius:7px;background:#284331;color:white";
- const status=document.createElement("span");status.setAttribute("aria-live","polite");status.style.cssText="flex-basis:100%;";
- form.append(input,save,status);editor.append(summary,form);document.body.append(editor);
- form.addEventListener("submit",async event=>{event.preventDefault();const name=input.value.trim();if(!name)return;save.disabled=true;status.textContent="Menyimpan…";try{const r=await fetch("/api/public/invitations/"+encodeURIComponent(token)+"/recipient",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({recipient_name:name})});const result=await r.json();if(!r.ok)throw Error(result.error||"Nama belum dapat disimpan.");["recipient","recipientGreeting","publicRecipient"].forEach(id=>put(id,name));status.textContent="Nama penerima diperbarui.";}catch(e){status.textContent=e.message;}finally{save.disabled=false;}});
 })();
