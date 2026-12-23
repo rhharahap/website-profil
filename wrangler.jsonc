@@ -6,6 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "preview_urls": true,
   "previews": {},
+  "vars": {
+    "SUPABASE_URL": "https://imslsxyuypkynprbjurn.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_wwvx_Ty-oV24P2xugsyDAA_B2i9fjNy"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
