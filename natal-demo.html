@@ -2445,10 +2445,11 @@ function openGift() {
 
 // Metode pengiriman hadiah
 function showPayments() {
-  const bank=getParam("bank"), account=getParam("rek"), bankOwner=getParam("pemilik");
-  const wallet=getParam("wallet"), walletNumber=getParam("nomor"), walletOwner=getParam("walletOwner");
-  const qris=getParam("qris");
-  const wa=getParam("wa").replace(/[^0-9]/g,"");
+  const saved=window.kkInvitationGift||{};
+  const bank=saved.bank_name||getParam("bank"), account=saved.bank_account_number||getParam("rek"), bankOwner=saved.bank_owner||getParam("pemilik");
+  const wallet=saved.ewallet_name||getParam("wallet"), walletNumber=saved.ewallet_number||getParam("nomor"), walletOwner=saved.ewallet_owner||getParam("walletOwner");
+  const qris=saved.qris_image_url||getParam("qris");
+  const wa=String(saved.whatsapp_number||getParam("wa")).replace(/[^0-9]/g,"");
   const hasBank=!!(bank&&account&&bankOwner);
   const hasWallet=!!(wallet&&walletNumber&&walletOwner);
   const hasQris=!!qris;
