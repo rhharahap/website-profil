@@ -111,7 +111,7 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
    <div class="env-address"><small>UNTUK YANG TERKASIH</small><strong id="kk-entry-recipient">Nama Penerima</strong></div>
    <div class="env-seal">✧</div>
   </div>
-  <label for="kk-envelope-toggle" class="entry-open">✉ Buka Amplop</label>
+  <label for="kk-envelope-toggle" class="entry-open" onclick="var t=document.getElementById('kk-envelope-toggle');var e=document.getElementById('kk-envelope-entry');if(t)t.checked=true;window.setTimeout(function(){if(e&&e.parentNode)e.parentNode.removeChild(e);},1200)">✉ Buka Amplop</label>
   <p class="entry-note">Buka amplop untuk melihat kartu ucapan Natal.</p>
  </div>
 </section>
