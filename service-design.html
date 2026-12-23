@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4eee5"><title>Undangan Digital | KITAKANIKAH</title>
+<style>
+:root{--paper:#fbf7ef;--ink:#29352d;--accent:#a47b45;--soft:#e8ddc9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#e9e3d9;color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;padding:24px 14px}
+.card{width:min(100%,520px);min-height:720px;position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--soft);box-shadow:0 18px 60px #30271922;padding:42px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card:before,.card:after{content:"";position:absolute;inset:13px;border:1px solid var(--accent);pointer-events:none;opacity:.55}.card:after{inset:19px;border-color:var(--soft)}
+.kicker{font:10px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.ornament{font-size:38px;color:var(--accent);margin:0 0 18px}.title{font-size:clamp(32px,8vw,48px);line-height:1.08;font-weight:normal;margin:0 0 16px;overflow-wrap:anywhere}
+.subtitle{font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+.message{font-size:16px;line-height:1.8;white-space:pre-line;max-width:390px;margin:0 auto 26px}
+.details{width:100%;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);padding:18px 8px;margin:8px 0 20px;font:13px/1.9 Arial,sans-serif}
+.details strong{display:block;color:var(--accent);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.recipient{font-size:15px;font-style:italic;margin-top:10px;color:var(--accent)}
+.footer{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-top:20px}
+#musicButton{position:fixed;right:14px;top:14px;border:1px solid var(--accent);border-radius:30px;background:var(--paper);color:var(--ink);padding:10px 14px;z-index:2}
+body.wedding{--paper:#fffaf3;--ink:#394538;--accent:#a58b60;--soft:#e7dcc8}body.wedding .card{border-radius:240px 240px 12px 12px;padding-top:80px}body.wedding .ornament{font-size:46px}
+body.birthday{--paper:#fff7ef;--ink:#563d4c;--accent:#bb7187;--soft:#f0d6dd}body.birthday .card{border-radius:28px;background:radial-gradient(circle at 50% 0,#ffe4e9,var(--paper) 55%)}body.birthday .ornament{font-size:54px}
+body.fitri{--paper:#f7f5e8;--ink:#285347;--accent:#b28b42;--soft:#d8dfc8}body.fitri .card{border-radius:48% 48% 12px 12px/18% 18% 12px 12px}body.fitri .ornament{font-size:48px}
+body.adha{--paper:#f6f0e7;--ink:#51452f;--accent:#9b7844;--soft:#e4d7c1}body.adha .card{border-radius:10px;background:linear-gradient(135deg,#f6f0e7,#eee4d2)}
+body.newyear{--paper:#101d34;--ink:#fff1cf;--accent:#e4bd6b;--soft:#4b5870}body.newyear .card{border-radius:8px;background:radial-gradient(circle at 50% 15%,#34466a,#101d34 62%)}body.newyear .card:before,body.newyear .card:after{border-color:#e4bd6b}
+body.other{--paper:#f8f5ef;--ink:#343434;--accent:#8d795d;--soft:#ded6c9}body.other .card{border-radius:4px}
+@media(max-width:420px){.card{min-height:680px;padding:36px 23px}.card:before{inset:9px}.card:after{inset:15px}}
+</style></head>
+<body class="other">
+<button id="musicButton" type="button" hidden>♫ Putar musik</button>
+<main class="card" aria-label="Pratinjau undangan KITAKANIKAH">
+<div class="kicker" id="kkCategory">Undangan Digital</div><div class="ornament" id="kkOrnament">✧</div>
+<h1 class="title" id="kkTitle">Momen Istimewa</h1><div class="subtitle" id="kkSubtitle">Dengan penuh kebahagiaan</div>
+<p class="message" id="kkMessage">Dengan hormat, kami mengundang Anda untuk hadir dan berbagi kebahagiaan bersama kami.</p>
+<section class="details"><strong>Waktu & Tempat</strong><span id="kkDate">Tanggal acara</span><br><span id="kkTime">Waktu menyusul</span><br><span id="kkVenue">Lokasi acara</span></section>
+<div class="recipient" id="kkRecipient">Kepada Yth. Nama Penerima</div>
+<div class="footer">Dengan kasih · KITAKANIKAH</div>
+</main>
+<script src="assets/jingle-bells.js" defer></script><script src="assets/public-invitation.js" defer></script>
+</body></html>
