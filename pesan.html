@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Pemesanan Undangan | KITAKANIKAH</title>
+<style>
+:root{--gold:#d6b875;--bg:#101010;--panel:#1d1d1d;--muted:#b5b0a5;--ink:#f5f0e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Arial,sans-serif}
+header{padding:18px 6%;border-bottom:1px solid #39332a;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{color:var(--gold);font-weight:bold;letter-spacing:2px}a{color:var(--gold);text-decoration:none}
+main{max-width:850px;margin:auto;padding:34px 16px 70px}.eyebrow{text-align:center;color:var(--gold);letter-spacing:3px;font-size:11px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{text-align:center;font-size:clamp(32px,6vw,48px);margin:8px 0} .lead{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 28px}
+.panel{background:var(--panel);border:1px solid #55482f;border-radius:14px;padding:22px;margin:18px 0}
+.step{color:var(--gold);font-size:11px;letter-spacing:2px}h2{font-size:24px;margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,textarea{width:100%;border:1px solid #665b48;background:#111;color:#fff;border-radius:8px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.design{border:1px solid #5c503b;border-radius:10px;padding:14px;background:#151515;cursor:pointer;display:block}
+.design input{width:auto;margin-right:6px;accent-color:var(--gold)}
+.thumb{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px}
+.wedding{background:linear-gradient(145deg,#f8efdc,#c5a66c);color:#344638}.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}.christmas{background:linear-gradient(145deg,#173d2d,#9e2936);color:#f9e4aa}.custom{background:linear-gradient(145deg,#333,#80643b);color:#f6dfad}
+.note{font-size:13px;color:var(--muted)}.notice{padding:13px;background:#29251d;border-left:3px solid var(--gold);border-radius:7px;color:#e9dfcc;font-size:13px}
+button{width:100%;border:0;border-radius:8px;background:var(--gold);color:#17130c;padding:15px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:16px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #39332a;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:17px}.designs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">KITAKANIKAH</a><a href="index.html">Kembali ke beranda</a></header>
+<main>
+<div class="eyebrow">FORMULIR PEMESANAN</div>
+<h1>Wujudkan Undangan Istimewa</h1>
+<p class="lead">Pilih jenis undangan, tentukan desain, lalu kirimkan materi yang ingin dimasukkan. Tim KITAKANIKAH akan menyiapkan pratinjau untuk Anda setujui.</p>
+<form id="orderForm">
+<section class="panel">
+<div class="step">LANGKAH 01</div><h2>Pilih jenis produk</h2>
+<label for="category">Jenis undangan atau kartu ucapan</label>
+<select id="category" required>
+<option value="">Pilih jenis produk</option>
+<option>Undangan Pernikahan</option><option>Undangan Aqiqah</option><option>Undangan Ulang Tahun</option><option>Kartu Ucapan Idul Fitri</option><option>Kartu Ucapan Idul Adha</option><option>Kartu Ucapan Natal</option><option>Kartu Ucapan Tahun Baru</option><option>Kartu Ucapan Lainnya</option>
+</select>
+</section>
+<section class="panel">
+<div class="step">LANGKAH 02</div><h2>Pilih desain</h2>
+<p class="note">Pilih konsep yang tersedia atau minta tim kami merekomendasikan desain yang sesuai.</p>
+<div class="designs">
+<label class="design"><div class="thumb wedding">The Wedding<br>Classic</div><input type="radio" name="design" value="Elegant Classic" required> Elegant Classic</label>
+<label class="design"><div class="thumb aqiqah">Sweet Moment</div><input type="radio" name="design" value="Modern Minimalist"> Modern Minimalist</label>
+<label class="design"><div class="thumb christmas">Festive Greeting</div><input type="radio" name="design" value="Festive Greeting"> Festive Greeting</label>
+<label class="design"><div class="thumb custom">Custom Design</div><input type="radio" name="design" value="Mohon rekomendasi desain"> Mohon rekomendasi</label>
+</div>
+</section>
+<section class="panel">
+<div class="step">LANGKAH 03</div><h2>Informasi pemesan dan materi</h2>
+<div class="grid">
+<div><label for="customer">Nama pemesan *</label><input id="customer" required maxlength="100" placeholder="Nama Anda"></div>
+<div><label for="phone">Nomor WhatsApp *</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>
+<div><label for="title">Nama / judul acara</label><input id="title" maxlength="140" placeholder="Contoh: Pernikahan Andi & Sari"></div>
+<div><label for="date">Tanggal acara</label><input id="date" type="date"></div>
+</div>
+<label for="venue">Lokasi atau alamat acara</label><input id="venue" maxlength="250" placeholder="Alamat atau tautan Google Maps">
+<label for="details">Isi dan keterangan yang ingin dimasukkan *</label><textarea id="details" required maxlength="5000" placeholder="Tuliskan nama lengkap, susunan acara, waktu, doa, pesan, alamat, kontak, dan keterangan lain yang perlu dicantumkan."></textarea>
+<label for="notes">Catatan tambahan</label><textarea id="notes" maxlength="2000" placeholder="Warna pilihan, gaya bahasa, permintaan khusus, dan sebagainya."></textarea>
+<div class="notice">Jika ada foto, logo, atau dokumen pendukung, kirimkan sebagai lampiran melalui WhatsApp setelah formulir terbuka. Jangan kirim data rahasia.</div>
+</section>
+<section class="panel">
+<div class="step">LANGKAH 04</div><h2>Kirim untuk diproses</h2>
+<p class="note">Rangkuman pesanan akan dikirim ke WhatsApp KITAKANIKAH. Setelah materi diperiksa, kami mengirimkan pratinjau untuk persetujuan sebelum tautan undangan diterbitkan.</p>
+<button type="submit">KIRIM PESANAN MELALUI WHATSAPP</button>
+</section>
+</form>
+</main>
+<footer>© 2026 KITAKANIKAH · Undangan Digital untuk Momen Istimewa</footer>
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const val=id=>document.getElementById(id).value.trim();
+ const design=document.querySelector('input[name="design"]:checked');
+ if(!design){alert("Silakan pilih desain terlebih dahulu.");return;}
+ const lines=[
+ "Halo KITAKANIKAH, saya ingin memesan.",
+ "","JENIS PRODUK: "+val("category"),
+ "DESAIN: "+design.value,
+ "NAMA PEMESAN: "+val("customer"),
+ "WHATSAPP: "+val("phone"),
+ "JUDUL / NAMA ACARA: "+(val("title")||"-"),
+ "TANGGAL: "+(val("date")||"-"),
+ "LOKASI: "+(val("venue")||"-"),
+ "","ISI DAN KETERANGAN: ",val("details"),
+ "","CATATAN TAMBAHAN: ",val("notes")||"-",
+ "","Mohon kirimkan pratinjau untuk saya periksa dan setujui sebelum tautan dibagikan."
+ ];
+ window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(lines.join("\n"));
+});
+</script>
+</body>
+</html>
