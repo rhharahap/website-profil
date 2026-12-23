@@ -17,16 +17,19 @@
 <div class="actions"><button type="submit">SIMPAN DRAFT</button><button type="button" class="secondary" id="reset">KOSONGKAN FORM</button></div></form>
 <div id="appMsg" class="notice hidden"></div><h2>Data tersimpan</h2><div id="records"><p class="muted">Memuat...</p></div></section></main>
 <script type="module">
-import { createAuthClient } from "https://esm.sh/@neon/auth";
-const auth=createAuthClient("https://ep-wild-sky-bix7lrby.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth");
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const configResponse=await fetch("/api/config");
+if(!configResponse.ok) throw new Error("Konfigurasi Supabase belum tersedia di Cloudflare.");
+const supabaseConfig=await configResponse.json();
+const auth=createClient(supabaseConfig.url,supabaseConfig.key);
 const $=id=>document.getElementById(id), fields=["service_type","recipient_name","family_name","sender_name","greeting","bank_name","bank_account_number","bank_owner","ewallet_name","ewallet_number","ewallet_owner","qris_image_url","whatsapp_number","gift_note"];let records=[];
 function msg(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error");if(error)el.classList.add("error")}
-async function bearer(){const r=await auth.token();if(r.error||!r.data?.token)throw Error(r.error?.message||"Sesi tidak tersedia.");return r.data.token}
+async function bearer(){const r=await auth.auth.getSession();if(r.error||!r.data?.session?.access_token)throw Error(r.error?.message||"Sesi tidak tersedia.");return r.data.session.access_token}
 async function api(path,options={}){const t=await bearer(),r=await fetch(path,{...options,headers:{"content-type":"application/json","authorization":"Bearer "+t,...options.headers}}),d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal.");return d}
 async function openApp(user){$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("account").textContent=user?.email||"Akun pemilik";await load()}
-$("in").onclick=async()=>{try{const r=await auth.signIn.email({email:$("email").value.trim(),password:$("password").value});if(r.error)throw Error(r.error.message);const s=await auth.getSession();await openApp(s.data?.user)}catch(e){msg("loginMsg",e.message,true)}};
-$("up").onclick=async()=>{try{const email=$("email").value.trim(),r=await auth.signUp.email({email,password:$("password").value,name:email.split("@")[0]});if(r.error)throw Error(r.error.message);msg("loginMsg","Pendaftaran berhasil. Ikuti verifikasi email bila diminta.");if(r.data?.user)await openApp(r.data.user)}catch(e){msg("loginMsg",e.message,true)}};
-$("out").onclick=async()=>{await auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")};
+$("in").onclick=async()=>{try{const r=await auth.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error)throw Error(r.error.message);const s=await auth.auth.getSession();await openApp(s.data?.session?.user)}catch(e){msg("loginMsg",e.message,true)}};
+$("up").onclick=async()=>{try{const email=$("email").value.trim(),r=await auth.auth.signUp({email,password:$("password").value,options:{data:{name:email.split("@")[0]}}});if(r.error)throw Error(r.error.message);msg("loginMsg","Pendaftaran berhasil. Ikuti verifikasi email bila diminta.");if(r.data?.user)await openApp(r.data.user)}catch(e){msg("loginMsg",e.message,true)}};
+$("out").onclick=async()=>{await auth.auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")};
 function showQris(value){
   const preview=$("qris_preview");
   if(value){preview.src=value;preview.classList.remove("hidden");}
@@ -46,5 +49,5 @@ function reset(){ $("form").reset();$("id").value="";showQris(""); }
 $("reset").onclick=reset;
 $("form").onsubmit=async e=>{e.preventDefault();try{const data=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),id=$("id").value;await api(id?"/api/services/"+id:"/api/services",{method:id?"PUT":"POST",body:JSON.stringify(data)});msg("appMsg","Draft berhasil disimpan.");reset();await load()}catch(err){msg("appMsg",err.message,true)}};
 async function load(){const d=await api("/api/services");records=d.records||[];const root=$("records");root.replaceChildren();if(!records.length){root.textContent="Belum ada data layanan.";return}for(const r of records){const card=document.createElement("div");card.className="item";const title=document.createElement("strong");title.textContent=r.recipient_name+" · "+r.service_type;const status=document.createElement("p");status.className="muted";status.textContent="Status: "+r.status.toUpperCase()+" · "+new Date(r.updated_at).toLocaleString("id-ID");const edit=document.createElement("button");edit.className="secondary";edit.textContent="EDIT DATA";edit.onclick=()=>{fields.forEach(k=>$(k).value=r[k]||"");showQris(r.qris_image_url||"");$("qris_file").value="";$("id").value=r.id;window.scrollTo({top:0,behavior:"smooth"})};card.append(title,status,edit);root.append(card)}}
-(async()=>{try{const s=await auth.getSession();if(s.data?.user)await openApp(s.data.user)}catch(e){}})();
+(async()=>{try{const s=await auth.auth.getSession();if(s.data?.session?.user)await openApp(s.data.session.user)}catch(e){}})();
 </script></body></html>
