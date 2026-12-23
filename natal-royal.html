@@ -55,7 +55,7 @@ document.querySelectorAll(".gift-choice").forEach(btn=>btn.addEventListener("cli
 document.getElementById("share").addEventListener("click",async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:"Christmas Royal Elegance - KITAKANIKAH",text:"Ada kartu ucapan Natal elegan untukmu. ✨",url});else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);alert("Link kartu berhasil disalin.");}else prompt("Salin link kartu ini:",url);}catch(e){if(e.name!=="AbortError")alert("Silakan salin alamat halaman dari browser.");}});
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];function resize(){const r=canvas.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:55},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:1+Math.random()*2,v:.45+Math.random(),d:Math.random()-.5}));}
 function snow(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle="rgba(255,255,255,.8)";for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.d;if(f.y>h){f.y=-5;f.x=Math.random()*w;}if(f.x>w)f.x=0;if(f.x<0)f.x=w;}requestAnimationFrame(snow);}window.addEventListener("resize",resize);resize();snow();
-</script>  <script src="assets/jingle-bells.js" defer></script>
+</script>  
   <script src="assets/public-invitation.js" defer></script>
 
 <script>
@@ -81,6 +81,20 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
  const renderWonderland=()=>{const d=get(),box=document.getElementById("payDetails");if(!box)return;const render=type=>{box.replaceChildren();const h=document.createElement("h4");h.textContent=type==="bank"?"Hadiah melalui Transfer Bank":type==="wallet"?"Hadiah melalui E-Wallet":"Hadiah melalui QRIS";box.append(h);if(type==="qris"){if(d.qris_image_url){const img=document.createElement("img");img.src=d.qris_image_url;img.alt="QRIS pemilik undangan";img.style.cssText="display:block;max-width:210px;width:100%;margin:12px auto;border:7px solid #fff;border-radius:8px";img.onerror=()=>img.replaceWith(document.createTextNode("Gambar QRIS tidak dapat dimuat."));box.append(img);}else box.append(document.createTextNode("QRIS belum diatur oleh pemilik undangan."));return;}const vals=type==="bank"?[["Bank",d.bank_name],["No. rekening",d.bank_account_number],["Atas nama",d.bank_owner]]:[["Layanan",d.ewallet_name],["Nomor",d.ewallet_number],["Atas nama",d.ewallet_owner]];for(const [label,value] of vals){const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(clean(value)||"Belum diatur"));box.append(p);}const v=type==="bank"?clean(d.bank_account_number):clean(d.ewallet_number);if(v){const btn=document.createElement("button");btn.type="button";btn.textContent=type==="bank"?"Salin nomor rekening":"Salin nomor e-wallet";btn.addEventListener("click",async()=>{try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(v);else throw Error();alert("Nomor berhasil disalin.");}catch{prompt("Salin nomor:",v);}});box.append(btn);}};document.querySelectorAll("[data-pay]").forEach(old=>{const fresh=old.cloneNode(true);old.replaceWith(fresh);fresh.addEventListener("click",()=>{document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("active",x.dataset.pay===fresh.dataset.pay));render(fresh.dataset.pay);});});const link=waLink(),wa=document.getElementById("giftConfirm");if(wa){if(link){wa.href=link;wa.style.display="block";}else{wa.removeAttribute("href");wa.style.display="none";}}render("bank");};
  const apply=()=>{if(!window.kkInvitationGift)return;const f=location.pathname.split("/").pop()||"";if(f==="natal-demo"||f==="natal-demo.html")return;if(f==="natal-wonderland"||f==="natal-wonderland.html")renderWonderland();else renderSimple();};
  window.addEventListener("kk:invitation-ready",apply);if(window.kkInvitationGift)apply();
+})();
+</script>
+
+<style>
+#kkMusicToggle{position:fixed;right:16px;bottom:18px;z-index:10000;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:11px 15px;background:rgba(18,45,35,.92);color:#fff;font:600 13px Arial,sans-serif;box-shadow:0 4px 18px #0004;display:none;cursor:pointer}
+#kkMusicToggle:focus-visible{outline:3px solid #f4d27a;outline-offset:3px}
+</style>
+<audio id="kkBackgroundMusic" preload="none" loop><source src="https://raw.githubusercontent.com/rhharahap/website-profil/feature/supabase-auth-migration/assets/jinglesbells2.mp3" type="audio/mpeg"></audio>
+<button id="kkMusicToggle" type="button" aria-label="Jeda musik" aria-pressed="true">⏸ Jeda musik</button>
+<script>
+(()=>{const audio=document.getElementById('kkBackgroundMusic'),toggle=document.getElementById('kkMusicToggle');if(!audio||!toggle)return;let started=false;
+async function startMusic(){toggle.style.display='block';if(started&&!audio.paused)return;try{await audio.play();started=true;toggle.textContent='⏸ Jeda musik';toggle.setAttribute('aria-label','Jeda musik');toggle.setAttribute('aria-pressed','true');}catch(e){toggle.textContent='▶ Putar musik';toggle.setAttribute('aria-label','Putar musik');toggle.setAttribute('aria-pressed','false');}}
+document.addEventListener('click',event=>{const t=event.target;if(t&&(t.id==='open'||t.id==='openBtn'))startMusic();},true);
+toggle.addEventListener('click',async()=>{if(audio.paused)await startMusic();else{audio.pause();toggle.textContent='▶ Putar musik';toggle.setAttribute('aria-label','Putar musik');toggle.setAttribute('aria-pressed','false');}});
 })();
 </script>
 </body></html>
