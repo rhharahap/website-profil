@@ -45,6 +45,15 @@ const auth={
  }
 };
 session=getSavedSession();
+// Supabase email-confirmation links may return a session in the URL fragment.
+try{
+ const hash=new URLSearchParams(window.location.hash.replace(/^#/,""));
+ const access=hash.get("access_token"),refresh=hash.get("refresh_token");
+ if(access){
+  const u=await fetch(cfg.url.replace(/\\/$/,"")+"/auth/v1/user",{headers:{"apikey":cfg.key,"Authorization":"Bearer "+access}});
+  if(u.ok){const user=await u.json();saveSession({access_token:access,refresh_token:refresh||"",token_type:hash.get("token_type")||"bearer",expires_in:Number(hash.get("expires_in")||3600),user});history.replaceState(null,"",window.location.pathname+window.location.search);}
+ }
+}catch{}
 const fields=["service_type","recipient_name","family_name","sender_name","greeting","bank_name","bank_account_number","bank_owner","ewallet_name","ewallet_number","ewallet_owner","qris_image_url","whatsapp_number","gift_note"];
 async function bearer(){if(!session?.access_token)throw Error("Sesi tidak tersedia. Silakan masuk kembali.");return session.access_token}
 async function api(path,options={}){const t=await bearer(),r=await fetch(path,{...options,headers:{"content-type":"application/json","authorization":"Bearer "+t,...options.headers}}),d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal.");return d}
