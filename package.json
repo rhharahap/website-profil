@@ -3,10 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "deploy": "wrangler deploy" },
-  "dependencies": {
-    "@neondatabase/serverless": "^1.0.2",
-    "jose": "^6.1.0"
+  "scripts": {
+    "deploy": "wrangler deploy"
   },
-  "devDependencies": { "wrangler": "^4.135.0" }
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^4.135.0"
+  }
 }
