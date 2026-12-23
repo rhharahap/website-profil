@@ -63,36 +63,35 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <label for="venue">Lokasi atau alamat acara</label><input id="venue" maxlength="250" placeholder="Alamat atau tautan Google Maps">
 <label for="details">Isi dan keterangan yang ingin dimasukkan *</label><textarea id="details" required maxlength="5000" placeholder="Tuliskan nama lengkap, susunan acara, waktu, doa, pesan, alamat, kontak, dan keterangan lain yang perlu dicantumkan."></textarea>
 <label for="notes">Catatan tambahan</label><textarea id="notes" maxlength="2000" placeholder="Warna pilihan, gaya bahasa, permintaan khusus, dan sebagainya."></textarea>
-<div class="notice">Jika ada foto, logo, atau dokumen pendukung, kirimkan sebagai lampiran melalui WhatsApp setelah formulir terbuka. Jangan kirim data rahasia.</div>
+<div class="notice">Pesanan akan disimpan terlebih dahulu. Jika ada foto, logo, atau dokumen pendukung, lampirkan melalui WhatsApp setelah pengiriman. Tim KITAKANIKAH akan mengirimkan pratinjau untuk persetujuan Anda.</div>\n<label for="website" style="position:absolute;left:-10000px" aria-hidden="true">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-10000px" aria-hidden="true">
 </section>
 <section class="panel">
 <div class="step">LANGKAH 04</div><h2>Kirim untuk diproses</h2>
-<p class="note">Rangkuman pesanan akan dikirim ke WhatsApp KITAKANIKAH. Setelah materi diperiksa, kami mengirimkan pratinjau untuk persetujuan sebelum tautan undangan diterbitkan.</p>
-<button type="submit">KIRIM PESANAN MELALUI WHATSAPP</button>
+<p class="note">Pesanan disimpan dengan status menunggu pemeriksaan. Tautan undangan hanya diterbitkan setelah isi disetujui dan diterbitkan oleh KITAKANIKAH.</p>\n<div id="formMsg" class="notice" role="status" hidden></div>
+<button id="submitOrder" type="submit">KIRIM PESANAN</button>
 </section>
 </form>
 </main>
 <footer>© 2026 KITAKANIKAH · Undangan Digital untuk Momen Istimewa</footer>
 <script>
-document.getElementById("orderForm").addEventListener("submit",function(event){
+document.getElementById("orderForm").addEventListener("submit",async function(event){
  event.preventDefault();
- const val=id=>document.getElementById(id).value.trim();
+ const $=id=>document.getElementById(id);
+ const val=id=>$(id).value.trim();
  const design=document.querySelector('input[name="design"]:checked');
  if(!design){alert("Silakan pilih desain terlebih dahulu.");return;}
- const lines=[
- "Halo KITAKANIKAH, saya ingin memesan.",
- "","JENIS PRODUK: "+val("category"),
- "DESAIN: "+design.value,
- "NAMA PEMESAN: "+val("customer"),
- "WHATSAPP: "+val("phone"),
- "JUDUL / NAMA ACARA: "+(val("title")||"-"),
- "TANGGAL: "+(val("date")||"-"),
- "LOKASI: "+(val("venue")||"-"),
- "","ISI DAN KETERANGAN: ",val("details"),
- "","CATATAN TAMBAHAN: ",val("notes")||"-",
- "","Mohon kirimkan pratinjau untuk saya periksa dan setujui sebelum tautan dibagikan."
- ];
- window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(lines.join("\n"));
+ const button=$("submitOrder"),message=$("formMsg");
+ button.disabled=true;button.textContent="MENYIMPAN PESANAN…";message.hidden=false;message.textContent="Sedang menyimpan pesanan Anda.";
+ const order={product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website")};
+ try{
+  const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(order)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(data.error||"Pesanan belum dapat disimpan. Silakan coba lagi nanti.");
+  const record=data.order||{},ref=record.id||"tercatat";
+  message.textContent="Pesanan berhasil disimpan. Nomor pesanan: "+ref+". Anda akan diarahkan ke WhatsApp KITAKANIKAH.";
+  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Desain: "+order.design_name,"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
+  setTimeout(()=>{window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(text);},700);
+ }catch(error){message.textContent=error.message;message.style.borderLeftColor="#b24a3c";button.disabled=false;button.textContent="KIRIM PESANAN";}
 });
 </script>
 </body>
