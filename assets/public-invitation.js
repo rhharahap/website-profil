@@ -36,6 +36,7 @@
    const design=String(invitation.design_name||"").toLowerCase();
    const theme=category.includes("pernikahan")?"wedding":category.includes("ulang tahun")?"birthday":category.includes("idul fitri")?"fitri":category.includes("idul adha")?"adha":category.includes("tahun baru")?"newyear":"other";
    document.body.className=theme;
+   try{const designUrl=new URL(invitation.design_preview_url,location.href);for(const [key,css] of [["accent","--accent"],["paper","--paper"],["ink","--ink"]]){const value=designUrl.searchParams.get(key);if(/^#[0-9a-f]{6}$/i.test(value||""))document.body.style.setProperty(css,value);}const ornament=designUrl.searchParams.get("ornament");if(ornament&&ornament.length<=12)put("kkOrnament",ornament);}catch{}
    put("kkCategory",invitation.product_type||"Undangan Digital");
    put("kkTitle",title);
    put("kkSubtitle",design||"Dengan penuh kebahagiaan");
