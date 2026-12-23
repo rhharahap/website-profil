@@ -2533,33 +2533,47 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
 @media(max-width:480px){#kk-envelope-entry .entry-envelope{height:190px}#kk-envelope-entry.opened .env-letter{transform:translateY(-95px)}}
 @media(prefers-reduced-motion:reduce){#kk-envelope-entry,#kk-envelope-entry *{transition-duration:.01ms!important}}
 </style>
+<section id="kk-envelope-entry" role="dialog" aria-modal="true" aria-label="Amplop kartu ucapan Natal">
+ <div class="entry-wrap">
+  <div class="entry-brand">KITAKANIKAH PRESENTS</div>
+  <h1>Merry Christmas</h1>
+  <p class="entry-sub">Salam Natal hangat untuk orang terkasih</p>
+  <div class="entry-envelope" aria-label="Amplop Natal">
+   <div class="env-back"></div>
+   <div class="env-letter"><small>SEPucuk SALAM NATAL</small><strong>✦</strong></div>
+   <div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-top"></div>
+   <div class="env-address"><small>UNTUK YANG TERKASIH</small><strong id="kk-entry-recipient">Nama Penerima</strong></div>
+   <div class="env-seal">✦</div>
+  </div>
+  <button type="button" class="entry-open">✉ Buka Amplop</button>
+  <p class="entry-note">Buka amplop untuk melihat kartu ucapan Natal.</p>
+ </div>
+</section>
 <script id="kk-envelope-entry-script">
-(()=> {
+(()=>{
  const params=new URLSearchParams(window.location.search);
  const get=(keys)=>{for(const key of keys){const value=(params.get(key)||"").trim();if(value)return value;}return "";};
  const recipient=get(["untuk","nama","to"])||"Nama Penerima";
  const family=get(["keluarga","family"]);
- const esc=(value)=>String(value).replace(/[&<>"']/g,(ch)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- const overlay=document.createElement("section");
- overlay.id="kk-envelope-entry";
- overlay.setAttribute("role","dialog");
- overlay.setAttribute("aria-label","Amplop kartu ucapan Natal");
- overlay.innerHTML='<div class="entry-wrap"><div class="entry-brand">KITAKANIKAH PRESENTS</div><h1>Merry Christmas</h1><p class="entry-sub">Salam Natal hangat untuk orang terkasih</p><div class="entry-envelope" aria-label="Amplop Natal"><div class="env-back"></div><div class="env-letter"><small>SEPucuk SALAM NATAL</small><strong>✦</strong></div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-top"></div><div class="env-address"><small>UNTUK YANG TERKASIH</small><strong>'+esc(recipient)+(family?'<br>&amp; '+esc(family):'')+'</strong></div><div class="env-seal">✦</div></div><button type="button" class="entry-open">✉ Buka Amplop</button><p class="entry-note">Buka amplop untuk melihat kartu ucapan Natal.</p></div>';
- document.body.appendChild(overlay);
- document.documentElement.style.overflow="hidden";
- const button=overlay.querySelector(".entry-open");
- let isOpening=false;
+ const target=document.getElementById("kk-entry-recipient");
+ if(target){
+  target.textContent=recipient+(family?" & "+family:"");
+ }
+ const overlay=document.getElementById("kk-envelope-entry");
+ const button=overlay&&overlay.querySelector(".entry-open");
+ if(!overlay||!button)return;
+ let opening=false;
  button.addEventListener("click",()=>{
-  if(isOpening)return;
-  isOpening=true;
+  if(opening)return;
+  opening=true;
   overlay.classList.add("opened");
   button.disabled=true;
   window.setTimeout(()=>{
    overlay.classList.add("leaving");
-   document.documentElement.style.overflow="";
-   window.setTimeout(()=>overlay.remove(),700);
-  },850);
+   window.setTimeout(()=>{overlay.remove();document.documentElement.style.overflow="";},700);
+  },900);
  });
+ document.documentElement.style.overflow="hidden";
 })();
 </script>
 
