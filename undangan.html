@@ -41,9 +41,8 @@ try{
  const i=d.invitation;
  const safeTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html","service-design.html"]);
  const target=typeof i.design_preview_url==="string"?i.design_preview_url.trim():"";
- if(safeTemplates.has(target)&&!target.includes("/")&&!target.includes("\\")&&!target.includes("..")){
-   location.replace(target+"?token="+encodeURIComponent(token));return;
- }
+ let safeTarget=null;try{const parsed=new URL(target,location.origin);const file=parsed.pathname.split("/").pop();if(parsed.origin===location.origin&&safeTemplates.has(file)&&!parsed.pathname.includes("..")&&parsed.pathname.split("/").length===2)safeTarget=parsed.pathname.slice(1)+parsed.search;}catch{}
+ if(safeTarget){location.replace(safeTarget+(safeTarget.includes("?")?"&":"?")+"token="+encodeURIComponent(token));return;}
  $("title").textContent=i.event_title||i.product_type||"Undangan Istimewa";
  $("recipient").textContent=i.recipient_name||"Nama Penerima";
  $("copy").textContent=i.invitation_text||"";
