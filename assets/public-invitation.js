@@ -48,9 +48,12 @@
    const ornament=theme==="wedding"?"❦":theme==="birthday"?"✿":theme==="fitri"?"☾":theme==="adha"?"✧":theme==="newyear"?"✦":"❋";
    put("kkOrnament",ornament);
    const musicButton=$("musicButton");if(musicButton)musicButton.hidden=true;
- }else if(path==="natal-demo.html"){
-   put("recipientGreeting",recipient);put("familyGreeting",content);
+ }else if(path==="natal-demo.html"||path==="natal-fun.html"||path==="natal-royal.html"||path==="natal-wonderland.html"){
    window.kkInvitationGift={bank_name:invitation.bank_name||"",bank_account_number:invitation.bank_account_number||"",bank_owner:invitation.bank_owner||"",ewallet_name:invitation.ewallet_name||"",ewallet_number:invitation.ewallet_number||"",ewallet_owner:invitation.ewallet_owner||"",qris_image_url:invitation.qris_image_url||"",whatsapp_number:invitation.whatsapp_number||""};
+   window.dispatchEvent(new CustomEvent("kk:invitation-ready",{detail:window.kkInvitationGift}));
+ }
+ if(path==="natal-demo.html"){
+   put("recipientGreeting",recipient);put("familyGreeting",content);
  }else if(path==="natal-fun.html"||path==="natal-royal.html"){
    put("recipient",recipient);
    const box=$("message");
