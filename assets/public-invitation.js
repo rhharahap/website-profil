@@ -10,13 +10,14 @@
  const dateText=value=>{if(!value)return "";const d=new Date(value+"T00:00:00");return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);};
  let invitation;
  try{const response=await fetch("/api/public/invitations/"+encodeURIComponent(token),{headers:{accept:"application/json"}});const body=await response.json();if(!response.ok||!body.invitation)throw Error(body.error||"Undangan belum diterbitkan.");invitation=body.invitation;}catch(e){const note=document.createElement("p");note.textContent=e.message||"Data undangan belum dapat dimuat.";note.style.cssText="position:fixed;z-index:10001;top:10px;left:10px;right:10px;padding:12px;background:#fff3cd;color:#473b16;border-radius:10px;text-align:center";document.body.append(note);return;}
+ const addSenderAfter=id=>{const value=String(invitation.sender_name||"").trim(),target=$(id);if(!value||!target||document.querySelector(".kk-public-sender"))return;const line=document.createElement("p");line.className="kk-public-sender";line.textContent="Salam hangat, "+value;line.style.cssText="text-align:center;margin:18px auto 8px;font-weight:600";target.insertAdjacentElement("afterend",line);};
  const title=invitation.event_title||invitation.design_name||"Undangan Istimewa";
  const recipient=[invitation.recipient_name,invitation.family_name].filter(Boolean).join(" ")||"Nama Penerima";
  const content=invitation.invitation_text||"";
  const rawPath=location.pathname.split("/").filter(Boolean).pop()||"";const path=rawPath.endsWith(".html")?rawPath:rawPath+".html";
  if(path==="aqiqah-demo.html"){
    ["coverBabyName","heroBabyName","introBabyName","closingBabyName"].forEach(id=>put(id,title));
-   put("publicRecipient",recipient);
+   put("publicRecipient",recipient);addSenderAfter("introBabyName");
    put("eventDateText",dateText(invitation.event_date));
    put("eventTimeText",invitation.event_time?(invitation.event_time.slice(0,5).replace(":",".")+" WIB – Selesai"):"Waktu menyusul");
    put("eventAddressText",invitation.venue||"");
@@ -44,7 +45,7 @@
    put("kkDate",dateText(invitation.event_date)||"Tanggal acara");
    put("kkTime",invitation.event_time?(invitation.event_time.slice(0,5).replace(":","." )+" WIB"):"Waktu menyusul");
    put("kkVenue",invitation.venue||"Lokasi acara");
-   put("kkRecipient","Kepada Yth. "+recipient);
+   put("kkRecipient","Kepada Yth. "+recipient);addSenderAfter("kkMessage");
    const ornament=theme==="wedding"?"❦":theme==="birthday"?"✿":theme==="fitri"?"☾":theme==="adha"?"✧":theme==="newyear"?"✦":"❋";
    put("kkOrnament",ornament);
    const musicButton=$("musicButton");if(musicButton)musicButton.hidden=true;
@@ -53,13 +54,13 @@
    window.dispatchEvent(new CustomEvent("kk:invitation-ready",{detail:window.kkInvitationGift}));
  }
  if(path==="natal-demo.html"){
-   put("recipientGreeting",recipient);put("familyGreeting",content);
+   put("recipientGreeting",recipient);put("familyGreeting",content);addSenderAfter("familyGreeting");
  }else if(path==="natal-fun.html"||path==="natal-royal.html"){
-   put("recipient",recipient);
+   put("recipient",recipient);addSenderAfter("message");
    const box=$("message");
    if(box&&content){const paragraphs=box.querySelectorAll("p");if(paragraphs.length>1)paragraphs[1].textContent=content;else if(paragraphs.length)paragraphs[0].textContent=content;}
  }else if(path==="natal-wonderland.html"){
-   put("recipient",recipient);put("message",content||$("message")?.textContent||"");
+   put("recipient",recipient);put("message",content||$("message")?.textContent||"");addSenderAfter("message");
  }
  const musicUrl=typeof invitation.music_url==="string"&&/^https:\/\//i.test(invitation.music_url)?invitation.music_url:null;
  if(musicUrl){const existingJingle=document.querySelector(".kk-jingle-toggle");if(existingJingle)existingJingle.hidden=true;}
