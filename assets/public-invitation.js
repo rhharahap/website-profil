@@ -2,7 +2,11 @@
    Only public, approved invitation data is rendered. Text is assigned with textContent.
    Audio playback always requires an explicit user gesture. */
 (async()=>{
- const token=new URLSearchParams(location.search).get("token");
+ const params=new URLSearchParams(location.search);
+ const recipientName=(params.get("nama")||"").trim().slice(0,80);
+ const pageName=location.pathname.split("/").filter(Boolean).pop()||"";
+ if(recipientName&&["natal-fun","natal-royal","natal-wonderland"].includes(pageName.replace(/\.html$/,""))){const recipient=document.getElementById("recipient");if(recipient)recipient.textContent=pageName.startsWith("natal-wonderland")?"Untuk "+recipientName:recipientName;}
+ const token=params.get("token");
  if(!token||!/^[0-9a-f-]{36}$/i.test(token))return;
  const allowedTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html","service-design.html"]);
  const $=id=>document.getElementById(id);
