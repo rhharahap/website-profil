@@ -137,13 +137,42 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
 #kkMusicToggle{position:fixed;right:16px;bottom:18px;z-index:10000;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:11px 15px;background:rgba(18,45,35,.92);color:#fff;font:600 13px Arial,sans-serif;box-shadow:0 4px 18px #0004;display:none;cursor:pointer}
 #kkMusicToggle:focus-visible{outline:3px solid #f4d27a;outline-offset:3px}
 </style>
-<audio id="kkBackgroundMusic" preload="none" loop><source src="https://raw.githubusercontent.com/rhharahap/website-profil/feature/supabase-auth-migration/assets/jinglesbells2.mp3" type="audio/mpeg"></audio>
-<button id="kkMusicToggle" type="button" aria-label="Jeda musik" aria-pressed="true">⏸ Jeda musik</button>
+<style>
+#kkMusicToggle{position:fixed;right:16px;bottom:18px;z-index:10000;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:12px 16px;background:#183b2c;color:#fff;font:600 14px Arial,sans-serif;box-shadow:0 4px 18px #0005;display:none;cursor:pointer}
+</style>
+<audio id="kkBackgroundMusic" preload="auto" loop playsinline>
+ <source src="https://raw.githubusercontent.com/rhharahap/website-profil/feature/supabase-auth-migration/assets/jinglesbells2.mp3" type="audio/mpeg">
+</audio>
+<button id="kkMusicToggle" type="button">▶ Putar musik</button>
 <script>
-(()=>{const audio=document.getElementById('kkBackgroundMusic'),toggle=document.getElementById('kkMusicToggle');if(!audio||!toggle)return;let started=false;
-async function startMusic(){toggle.style.display='block';if(started&&!audio.paused)return;try{await audio.play();started=true;toggle.textContent='⏸ Jeda musik';toggle.setAttribute('aria-label','Jeda musik');toggle.setAttribute('aria-pressed','true');}catch(e){toggle.textContent='▶ Putar musik';toggle.setAttribute('aria-label','Putar musik');toggle.setAttribute('aria-pressed','false');}}
-document.addEventListener('click',event=>{const t=event.target;if(t&&(t.id==='open'||t.id==='openBtn'))startMusic();},true);
-toggle.addEventListener('click',async()=>{if(audio.paused)await startMusic();else{audio.pause();toggle.textContent='▶ Putar musik';toggle.setAttribute('aria-label','Putar musik');toggle.setAttribute('aria-pressed','false');}});
+(()=> {
+ const audio=document.getElementById('kkBackgroundMusic');
+ const toggle=document.getElementById('kkMusicToggle');
+ const opener=document.getElementById('open')||document.getElementById('openBtn');
+ if(!audio||!toggle||!opener)return;
+ let started=false;
+ function showPaused(){toggle.style.display='block';toggle.textContent='▶ Putar musik';}
+ function showPlaying(){toggle.style.display='block';toggle.textContent='⏸ Jeda musik';}
+ async function startMusic(){
+   toggle.style.display='block';
+   try {
+     const promise=audio.play();
+     if(promise) await promise;
+     started=true;showPlaying();
+   } catch(error) {
+     showPaused();
+     toggle.title='Musik belum dapat diputar. Tekan tombol ini untuk mencoba lagi.';
+     console.warn('KITAKANIKAH music playback failed:',error);
+   }
+ }
+ opener.addEventListener('click',startMusic,{capture:true});
+ toggle.addEventListener('click',async()=>{
+   if(audio.paused) await startMusic();
+   else {audio.pause();showPaused();}
+ });
+ audio.addEventListener('playing',showPlaying);
+ audio.addEventListener('pause',()=>{if(started)showPaused();});
+ audio.addEventListener('error',()=>{showPaused();toggle.title='File MP3 gagal dimuat. Periksa koneksi internet.';});
 })();
 </script>
 </body></html>
