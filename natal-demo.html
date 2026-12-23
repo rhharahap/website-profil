@@ -2325,6 +2325,7 @@ onclick="openGift()">
 <h3>💳 Pembayaran QRIS</h3>
 <p style="text-align:center">Pindai kode QRIS berikut untuk mengirimkan hadiah Natal.</p>
 <img id="qrisImage" alt="QRIS penerima hadiah Natal" style="display:block;width:min(100%,260px);height:auto;margin:18px auto;border-radius:12px;background:#fff;padding:8px">
+<div id="qrisPlaceholder" class="qris-placeholder" hidden>QRIS akan ditampilkan setelah pengirim mengunggah kode QR yang benar.</div>
 </div>
 
 <div class="payment-card" id="paymentUnavailable" hidden>
@@ -2450,24 +2451,28 @@ function showPayments() {
   const wallet=saved.ewallet_name||getParam("wallet"), walletNumber=saved.ewallet_number||getParam("nomor"), walletOwner=saved.ewallet_owner||getParam("walletOwner");
   const qris=saved.qris_image_url||getParam("qris");
   const wa=String(saved.whatsapp_number||getParam("wa")).replace(/[^0-9]/g,"");
-  const hasBank=!!(bank&&account&&bankOwner);
-  const hasWallet=!!(wallet&&walletNumber&&walletOwner);
-  const hasQris=!!qris;
+  const previewMode=!getParam("token");
+  const hasBank=!!(bank&&account&&bankOwner)||previewMode;
+  const hasWallet=!!(wallet&&walletNumber&&walletOwner)||previewMode;
+  const hasQris=!!qris||previewMode;
   document.getElementById("bankCard").hidden=!hasBank;
   document.getElementById("walletCard").hidden=!hasWallet;
   document.getElementById("qrisCard").hidden=!hasQris;
   document.getElementById("paymentUnavailable").hidden=hasBank||hasWallet||hasQris;
   document.getElementById("whatsappCard").hidden=!/^62[0-9]{8,13}$/.test(wa);
-  if(hasBank){setText("bankName",bank);setText("bankNumber",account);setText("bankOwner",bankOwner);}
-  if(hasWallet){setText("walletName",wallet);setText("walletNumber",walletNumber);setText("walletOwner",walletOwner);}
-  if(hasQris){
-    const img=document.getElementById("qrisImage");
+  if(hasBank){setText("bankName",bank||"Belum diatur oleh pengirim");setText("bankNumber",account||"Diisi setelah rekening ditambahkan");setText("bankOwner",bankOwner||"Belum diatur");}
+  if(hasWallet){setText("walletName",wallet||"Belum diatur oleh pengirim");setText("walletNumber",walletNumber||"Diisi setelah e-wallet ditambahkan");setText("walletOwner",walletOwner||"Belum diatur");}
+  const img=document.getElementById("qrisImage"), placeholder=document.getElementById("qrisPlaceholder");
+  if(qris){
+    img.hidden=false;placeholder.hidden=true;
     img.onerror=()=>{
       document.getElementById("qrisCard").hidden=true;
       document.getElementById("paymentUnavailable").hidden=false;
       document.getElementById("paymentUnavailable").querySelector("p").textContent="Gambar QRIS tidak dapat dimuat. Silakan hubungi pengirim kartu.";
     };
     img.src=qris;
+  }else{
+    img.hidden=true;placeholder.hidden=!previewMode;
   }
   if(/^62[0-9]{8,13}$/.test(wa)){
     const message="Halo, saya ingin mengonfirmasi pengiriman hadiah Natal untuk "+recipientName+". Terima kasih.";
