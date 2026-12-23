@@ -80,38 +80,38 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <script>
 const categorySelect=document.getElementById("category");
 const designList=document.getElementById("designList");
-const designCatalog={
- "Undangan Aqiqah":[
-  {name:"Undangan Tasyakuran Aqiqah",value:"Undangan Tasyakuran Aqiqah",desc:"Desain aqiqah bernuansa hijau alami dan emas.",url:"aqiqah-demo.html",className:"aqiqah",art:"✿ Aqiqah ✿"}
- ],
- "Kartu Ucapan Natal":[
-  {name:"Ucapan Natal Istimewa",value:"Ucapan Natal Istimewa",desc:"Nuansa hangat dan elegan dengan hadiah digital.",url:"natal-demo.html",className:"natal-one",art:"🎁 🎄"},
-  {name:"Merry Christmas Fun",value:"Merry Christmas Fun",desc:"Desain ceria dengan Sinterklas, rusa, dan salju.",url:"natal-fun.html",className:"natal-fun",art:"🎅 🦌 ☃️"},
-  {name:"Christmas Royal Elegance",value:"Christmas Royal Elegance",desc:"Nuansa ivory dan emas dengan sentuhan mewah.",url:"natal-royal.html",className:"natal-royal",art:"✨ 🎄"},
-  {name:"Christmas Wonderland",value:"Christmas Wonderland",desc:"Negeri dongeng dengan desa bersalju dan cahaya hangat.",url:"natal-wonderland.html",className:"natal-wonderland",art:"🏘️ ❄️"}
- ]
-};
+let catalog={categories:[],designs:[]};
+function renderCategories(){
+ const selected=categorySelect.value;
+ categorySelect.replaceChildren(new Option("Pilih jenis produk",""));
+ catalog.categories.forEach(c=>categorySelect.add(new Option(c.name,c.name)));
+ if(catalog.categories.some(c=>c.name===selected))categorySelect.value=selected;
+}
 function renderDesigns(){
- const category=categorySelect.value,items=designCatalog[category]||[];
+ const category=catalog.categories.find(c=>c.name===categorySelect.value);
+ const items=category?catalog.designs.filter(d=>d.category_id===category.id):[];
  designList.replaceChildren();
- const intro=document.createElement("p");intro.className="note";intro.style.gridColumn="1/-1";
- intro.textContent=items.length?"Desain khusus untuk "+category+". Pilih salah satu dan buka contoh untuk melihat tampilannya.":"Belum ada katalog desain khusus untuk kategori ini. Anda dapat meminta tim KITAKANIKAH merekomendasikan desain.";
- designList.append(intro);
- const choices=items.length?items:[{name:"Mohon rekomendasi desain",value:"Mohon rekomendasi desain",desc:"Tim KITAKANIKAH akan membantu memilih atau menyiapkan desain yang sesuai.",className:"",art:"✦ Desain khusus ✦"}];
- choices.forEach((item,index)=>{
+ if(!category){const p=document.createElement("p");p.className="note";p.textContent="Pilih kategori terlebih dahulu untuk melihat katalog desain.";designList.append(p);return;}
+ if(!items.length){const p=document.createElement("p");p.className="notice";p.style.gridColumn="1/-1";p.textContent="Belum ada desain aktif untuk kategori ini. Silakan hubungi KITAKANIKAH untuk meminta penambahan desain.";designList.append(p);return;}
+ items.forEach(item=>{
   const label=document.createElement("label");label.className="design";
-  const preview=document.createElement("div");preview.className="design-preview "+(item.className||"");preview.textContent=item.art;
-  const input=document.createElement("input");input.type="radio";input.name="design";input.value=item.value;input.required=true;
-  if(index===0)input.checked=true;
+  if(item.thumbnail_url){const img=document.createElement("img");img.src=item.thumbnail_url;img.alt=item.name;img.loading="lazy";img.style.cssText="width:100%;height:115px;object-fit:cover;border-radius:7px;margin-bottom:10px";label.append(img);}
+  else{const preview=document.createElement("div");preview.className="design-preview";preview.textContent=item.name;label.append(preview);}
+  const input=document.createElement("input");input.type="radio";input.name="design";input.value=item.name;input.required=true;
   const name=document.createElement("span");name.className="design-name";name.textContent=item.name;
-  const desc=document.createElement("span");desc.className="design-desc";desc.textContent=item.desc;
-  label.append(preview,input,name,desc);
-  if(item.url){const link=document.createElement("a");link.className="preview-link";link.href=item.url;link.target="_blank";link.rel="noopener";link.textContent="Lihat contoh desain ↗";link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
+  const desc=document.createElement("span");desc.className="design-desc";desc.textContent=item.description||"Desain KITAKANIKAH";
+  label.append(input,name,desc);
+  if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=new URL(item.preview_url,location.href).href;link.target="_blank";link.rel="noopener";link.textContent="Lihat contoh desain ↗";link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
   designList.append(label);
  });
 }
 categorySelect.addEventListener("change",renderDesigns);
-renderDesigns();
+async function loadCatalog(){
+ designList.textContent="Memuat katalog desain…";
+ try{const response=await fetch("/api/catalog");const data=await response.json();if(!response.ok)throw Error(data.error||"Katalog gagal dimuat.");catalog=data;renderCategories();renderDesigns();}
+ catch(e){designList.textContent="Katalog belum dapat dimuat. Muat ulang halaman atau hubungi KITAKANIKAH.";}
+}
+loadCatalog();
 
 document.getElementById("orderForm").addEventListener("submit",async function(event){
  event.preventDefault();
