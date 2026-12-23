@@ -58,6 +58,23 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <div id="designList" class="designs" aria-live="polite"><p class="note">Pilih kategori terlebih dahulu untuk melihat desain yang tersedia.</p></div>
 </section>
 <section class="panel">
+<div class="step">LANGKAH 02A</div><h2>Pilih backsound (opsional)</h2>
+<label for="musicChoice">Pilihan musik</label>
+<select id="musicChoice"><option value="none">Tanpa backsound</option><option value="catalog">Pilih dari katalog KITAKANIKAH</option><option value="custom">Saya punya lagu / tautan sendiri</option></select>
+<div id="catalogMusicBox" hidden>
+<label for="musicCatalog">Pilih musik katalog</label><select id="musicCatalog"><option value="">Pilih musik</option></select>
+<p id="musicPreviewHint" class="note">Pilih lagu untuk melihat pratinjau.</p>
+<button type="button" id="musicPreview" hidden>Dengarkan contoh</button>
+<audio id="musicAudioPreview" controls preload="none" hidden></audio>
+</div>
+<div id="customMusicBox" hidden>
+<label for="customMusicUrl">Tautan lagu (HTTPS)</label><input id="customMusicUrl" type="url" maxlength="500" placeholder="https://…">
+<p class="note">Tautan YouTube/Spotify tidak otomatis dapat dipakai sebagai backsound. Tim kami akan memeriksa tautan dan meminta file audio yang dapat digunakan secara sah bila diperlukan.</p>
+</div>
+<label id="musicRightsWrap" hidden style="display:flex;gap:10px;align-items:flex-start"><input id="musicRights" type="checkbox" style="width:auto;margin-top:4px"> Saya memiliki izin/hak penggunaan lagu ini atau lagu tersebut bebas digunakan, dan mengizinkan KITAKANIKAH memasangnya pada undangan saya.</label>
+<p class="note">Musik tidak diputar otomatis. Penerima harus menekan tombol putar pada undangan.</p>
+</section>
+<section class="panel">
 <div class="step">LANGKAH 03</div><h2>Informasi pemesan dan materi</h2>
 <div class="grid">
 <div><label for="customer">Nama pemesan *</label><input id="customer" required maxlength="100" placeholder="Nama Anda"></div>
@@ -83,7 +100,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <script>
 const categorySelect=document.getElementById("category");
 const designList=document.getElementById("designList");
-let catalog={categories:[],designs:[]};
+let catalog={categories:[],designs:[],music:[]};
 function renderCategories(){
  const selected=categorySelect.value;
  categorySelect.replaceChildren(new Option("Pilih jenis produk",""));
@@ -112,11 +129,17 @@ function renderDesigns(){
 categorySelect.addEventListener("change",renderDesigns);
 async function loadCatalog(){
  designList.textContent="Memuat katalog desain…";
- try{const response=await fetch("/api/catalog");const data=await response.json();if(!response.ok)throw Error(data.error||"Katalog gagal dimuat.");catalog=data;renderCategories();renderDesigns();}
+ try{const response=await fetch("/api/catalog");const data=await response.json();if(!response.ok)throw Error(data.error||"Katalog gagal dimuat.");catalog=data;renderCategories();renderDesigns();renderMusic();}
  catch(e){designList.textContent="Katalog belum dapat dimuat. Muat ulang halaman atau hubungi KITAKANIKAH.";}
 }
 loadCatalog();
 
+const musicChoice=document.getElementById("musicChoice"),musicCatalog=document.getElementById("musicCatalog"),catalogMusicBox=document.getElementById("catalogMusicBox"),customMusicBox=document.getElementById("customMusicBox"),musicRightsWrap=document.getElementById("musicRightsWrap"),musicPreview=document.getElementById("musicPreview"),musicAudioPreview=document.getElementById("musicAudioPreview");
+function renderMusic(){musicCatalog.replaceChildren(new Option("Pilih musik",""));(catalog.music||[]).forEach(m=>musicCatalog.add(new Option(m.title,m.id)));syncMusicFields();}
+function syncMusicFields(){const v=musicChoice.value;catalogMusicBox.hidden=v!=="catalog";customMusicBox.hidden=v!=="custom";musicRightsWrap.hidden=v==="none";musicRightsWrap.style.display=v==="none"?"none":"flex";musicPreview.hidden=true;musicAudioPreview.hidden=true;}
+musicChoice.addEventListener("change",syncMusicFields);
+musicCatalog.addEventListener("change",()=>{const m=(catalog.music||[]).find(x=>x.id===musicCatalog.value);musicPreview.hidden=!m||m.preview_kind!=="synth";musicAudioPreview.hidden=!m||m.preview_kind!=="audio";if(m?.preview_kind==="audio"&&m.preview_audio_url){musicAudioPreview.src=m.preview_audio_url;musicAudioPreview.load();}else{musicAudioPreview.removeAttribute("src");}document.getElementById("musicPreviewHint").textContent=m?.description||"Pratinjau musik."});
+musicPreview.addEventListener("click",()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error();const ctx=new C(),notes=[659.25,659.25,659.25,659.25,659.25,659.25,659.25,783.99,523.25,587.33,659.25];let t=ctx.currentTime+.05;notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.24);t+=i<6?.25:.3;});setTimeout(()=>ctx.close(),5000);}catch{document.getElementById("musicPreviewHint").textContent="Pratinjau audio tidak didukung browser ini.";}});
 document.getElementById("orderForm").addEventListener("submit",async function(event){
  event.preventDefault();
  const $=id=>document.getElementById(id);
@@ -125,14 +148,14 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
  if(!design){alert("Silakan pilih desain terlebih dahulu.");return;}
  const button=$("submitOrder"),message=$("formMsg");
  button.disabled=true;button.textContent="MENYIMPAN PESANAN…";message.hidden=false;message.textContent="Sedang menyimpan pesanan Anda.";
- const order={product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website")};
+ const order={product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
  try{
   const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(order)});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(data.error||"Pesanan belum dapat disimpan. Silakan coba lagi nanti.");
   const record=data.order||{},ref=record.id||"tercatat";
   message.textContent="Pesanan berhasil disimpan. Nomor pesanan: "+ref+". Anda akan diarahkan ke WhatsApp KITAKANIKAH.";
-  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Desain: "+order.design_name,"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
+  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Desain: "+order.design_name,"Pilihan backsound: "+(order.music_choice_type==="none"?"Tanpa backsound":order.music_choice_type==="catalog"?(catalog.music.find(m=>m.id===order.music_catalog_id)?.title||"Katalog"):"Lagu sendiri") ,"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
   setTimeout(()=>{window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(text);},700);
  }catch(error){message.textContent=error.message;message.style.borderLeftColor="#b24a3c";button.disabled=false;button.textContent="KIRIM PESANAN";}
 });
