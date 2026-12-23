@@ -13,7 +13,7 @@ if(p==="/api/health"&&req.method==="GET"){if(!c.url||!c.key)return json({ok:fals
 if(p.startsWith("/api/")){if(!c.url||!c.key)return json({error:"Supabase belum dikonfigurasi di Cloudflare."},503);
 
 if(p==="/api/orders"&&req.method==="POST"){let order;try{order=cleanOrder(await req.json());}catch(e){return json({error:e.message},400);}try{const result=await sb(env,"/rest/v1/rpc/submit_invitation_order",null,{method:"POST",body:JSON.stringify({p_order:order})});return json({order:result},201);}catch(e){return json({error:e.message||"Pesanan belum dapat disimpan."},503);}}
-const pubMatch=p.match(/^\\/api\\/public\\/invitations\\/([0-9a-f-]{36})(?:\\/recipient)?$/i);
+const pubMatch=p.match(new RegExp("^/api/public/invitations/([0-9a-f-]{36})(/recipient)?$","i"));
 if(pubMatch&&req.method==="GET"&&!p.endsWith("/recipient")){try{const result=await sb(env,"/rest/v1/rpc/get_public_invitation",null,{method:"POST",body:JSON.stringify({p_token:pubMatch[1]})});return result?json({invitation:result}):json({error:"Undangan tidak ditemukan atau belum disetujui."},404);}catch(e){return json({error:"Undangan tidak ditemukan atau belum disetujui."},404);}}
 if(pubMatch&&p.endsWith("/recipient")&&req.method==="PATCH"){let name;try{name=orderText((await req.json())?.recipient_name,160);if(!name)throw Error("Nama penerima wajib diisi.");}catch(e){return json({error:e.message},400);}try{const result=await sb(env,"/rest/v1/rpc/set_public_recipient_name",null,{method:"POST",body:JSON.stringify({p_token:pubMatch[1],p_recipient_name:name})});return result?json({ok:true,recipient_name:name}):json({error:"Undangan tidak ditemukan atau belum disetujui."},404);}catch(e){return json({error:"Nama penerima tidak dapat diperbarui."},404);}}
 
