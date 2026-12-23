@@ -129,6 +129,7 @@ function renderCategories(){
 }
 function previewHref(item,category){const url=new URL(item.preview_url,location.href);const n=(category?.name||"").toLowerCase();if(n.includes("natal")){url.searchParams.set("catalog_preview","1");url.searchParams.set("design",item.name);}if(url.pathname.endsWith("/service-design.html")){if(!url.searchParams.has("theme"))url.searchParams.set("theme",n.includes("pernikahan")?"wedding":n.includes("ulang tahun")?"birthday":n.includes("idul fitri")?"fitri":n.includes("idul adha")?"adha":n.includes("tahun baru")?"newyear":"other");}return url.href;}
 function renderDesigns(){
+ if(typeof syncGiftPanel==="function")syncGiftPanel();
  const category=catalog.categories.find(c=>c.name===categorySelect.value);
  const items=category?catalog.designs.filter(d=>d.category_id===category.id):[];
  designList.replaceChildren();
