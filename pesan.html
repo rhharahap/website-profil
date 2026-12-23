@@ -162,8 +162,9 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(data.error||"Pesanan belum dapat disimpan. Silakan coba lagi nanti.");
   const record=data.order||{},ref=record.id||"tercatat";
-  message.textContent="Pesanan berhasil disimpan. Nomor pesanan: "+ref+". Anda akan diarahkan ke WhatsApp KITAKANIKAH.";
-  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Desain: "+order.design_name,"Pilihan backsound: "+(order.music_choice_type==="none"?"Tanpa backsound":order.music_choice_type==="catalog"?(catalog.music.find(m=>m.id===order.music_catalog_id)?.title||"Katalog"):"Lagu sendiri") ,"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
+  const manageLink=record.recipient_management_token?location.origin+"/kelola-penerima.html?token="+encodeURIComponent(record.recipient_management_token):"";
+  message.textContent="Pesanan berhasil disimpan. Nomor pesanan: "+ref+". Link pengelolaan penerima akan aktif setelah pesanan disetujui. Anda akan diarahkan ke WhatsApp KITAKANIKAH.";
+  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Desain: "+order.design_name,"Pilihan backsound: "+(order.music_choice_type==="none"?"Tanpa backsound":order.music_choice_type==="catalog"?(catalog.music.find(m=>m.id===order.music_catalog_id)?.title||"Katalog"):"Lagu sendiri"),...(manageLink?["Link pengelolaan penerima (simpan, aktif setelah pesanan disetujui): "+manageLink]:[]),"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
   setTimeout(()=>{window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(text);},700);
  }catch(error){message.textContent=error.message;message.style.borderLeftColor="#b24a3c";button.disabled=false;button.textContent="KIRIM PESANAN";}
 });
