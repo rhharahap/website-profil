@@ -46,7 +46,22 @@ const updatePreview=()=>{preview.textContent="Pratinjau isi kartu\nKepada: "+fie
 Object.values(fields).forEach(f=>f.addEventListener("input",updatePreview));updatePreview();panel.append(preview);
 const save=document.createElement("button");save.textContent="Simpan perubahan isi kartu";
 save.onclick=async()=>{save.disabled=true;try{await api("/api/owner/orders/content",{method:"PATCH",body:JSON.stringify({order_id:o.id,recipient_name:fields.recipient_name.value,sender_name:fields.sender_name.value,event_title:fields.event_title.value,invitation_text:fields.invitation_text.value,event_date:fields.event_date.value,event_time:fields.event_time.value,venue:fields.venue.value})});msg("Isi kartu berhasil diperbarui.","success");await loadOrders();}catch(e){msg(e.message,"error");}finally{save.disabled=false;}};
-panel.append(save);card.append(title,meta,panel);root.append(card);
+panel.append(save);
+const giftPanel=document.createElement("details");giftPanel.style.marginTop="14px";giftPanel.style.borderTop="1px solid #eee6dd";giftPanel.style.paddingTop="12px";
+const giftSummary=document.createElement("summary");giftSummary.textContent="Edit informasi hadiah / rekening";giftPanel.append(giftSummary);
+const giftFields={};
+const addGiftField=(key,label,value,multi=false)=>{const wrap=document.createElement("label");wrap.textContent=label;const field=document.createElement(multi?"textarea":"input");field.value=value||"";wrap.append(field);giftPanel.append(wrap);giftFields[key]=field;};
+addGiftField("bank_name","Nama bank",o.gift_bank_name);
+addGiftField("bank_account_number","Nomor rekening",o.gift_bank_account_number);
+addGiftField("bank_owner","Nama pemilik rekening",o.gift_bank_owner);
+addGiftField("ewallet_name","Nama e-wallet",o.gift_ewallet_name);
+addGiftField("ewallet_number","Nomor e-wallet",o.gift_ewallet_number);
+addGiftField("ewallet_owner","Nama pemilik e-wallet",o.gift_ewallet_owner);
+addGiftField("qris_image_url","URL gambar QRIS",o.gift_qris_image_url,true);
+addGiftField("whatsapp_number","Nomor WhatsApp konfirmasi (format 62)",o.gift_whatsapp_number);
+const saveGift=document.createElement("button");saveGift.textContent="Simpan informasi hadiah";
+saveGift.onclick=async()=>{saveGift.disabled=true;try{await api("/api/owner/orders/gift",{method:"PATCH",body:JSON.stringify({order_id:o.id,bank_name:giftFields.bank_name.value,bank_account_number:giftFields.bank_account_number.value,bank_owner:giftFields.bank_owner.value,ewallet_name:giftFields.ewallet_name.value,ewallet_number:giftFields.ewallet_number.value,ewallet_owner:giftFields.ewallet_owner.value,qris_image_url:giftFields.qris_image_url.value,whatsapp_number:giftFields.whatsapp_number.value})});msg("Informasi hadiah berhasil diperbarui.","success");await loadOrders();}catch(e){msg(e.message,"error");}finally{saveGift.disabled=false;}};
+giftPanel.append(saveGift);card.append(title,meta,panel,giftPanel);root.append(card);
 }}
 init();
 </script></body></html>
