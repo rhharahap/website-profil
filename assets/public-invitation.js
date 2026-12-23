@@ -57,8 +57,8 @@
  }else if(path==="natal-wonderland.html"){
    put("recipient",recipient);put("message",content||$("message")?.textContent||"");
  }
- const existingJingle=document.querySelector(".kk-jingle-toggle");if(existingJingle)existingJingle.hidden=true;
  const musicUrl=typeof invitation.music_url==="string"&&/^https:\/\//i.test(invitation.music_url)?invitation.music_url:null;
+ if(musicUrl){const existingJingle=document.querySelector(".kk-jingle-toggle");if(existingJingle)existingJingle.hidden=true;}
  if(musicUrl){
    const templateMusic=$("musicButton");if(templateMusic)templateMusic.hidden=true;
    const box=document.createElement("aside");box.setAttribute("aria-label","Musik undangan KITAKANIKAH");
