@@ -39,7 +39,7 @@ function getSavedSession(){try{return JSON.parse(localStorage.getItem("kitakanik
 const auth={
  auth:{
   signInWithPassword:async({email,password})=>{try{const d=await authRequest("token?grant_type=password",{email,password});saveSession(d);return {data:d,error:null}}catch(error){return {data:null,error}}},
-  signUp:async({email,password,options})=>{try{const d=await authRequest("signup",{email,password,data:options?.data||{}});if(d.access_token)saveSession(d);return {data:{user:d.user||d,session:d.access_token?d:null},error:null}}catch(error){return {data:null,error}}},
+  signUp:async({email,password,options})=>{try{const d=await authRequest("signup?redirect_to="+encodeURIComponent(window.location.origin+"/dashboard.html"),{email,password,data:options?.data||{}});if(d.access_token)saveSession(d);return {data:{user:d.user||d,session:d.access_token?d:null},error:null}}catch(error){return {data:null,error}}},
   getSession:async()=>({data:{session:session?{...session,user:session.user}:null},error:null}),
   signOut:async()=>{try{if(session?.access_token)await fetch(cfg.url.replace(/\/$/,"")+"/auth/v1/logout",{method:"POST",headers:{"apikey":cfg.key,"Authorization":"Bearer "+session.access_token}})}catch{}saveSession(null);return {error:null}}
  }
