@@ -21,15 +21,20 @@ function cleanRecord(body) {
   const result = {};
   for (const field of fields) {
     const value = typeof body?.[field] === "string" ? body[field].trim() : "";
-    if (value.length > 5000) throw new Error("Data terlalu panjang.");
+    const maxLength = field === "qris_image_url" ? 3_500_000 : 5000;
+    if (value.length > maxLength) throw new Error("Data terlalu panjang.");
     result[field] = value || null;
   }
   if (!result.service_type || !result.recipient_name) {
     throw new Error("Jenis layanan dan nama penerima wajib diisi.");
   }
   if (result.qris_image_url) {
-    const parsed = new URL(result.qris_image_url);
-    if (parsed.protocol !== "https:") throw new Error("Tautan QRIS harus menggunakan HTTPS.");
+    const isUploadedImage = /^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(result.qris_image_url);
+    let isHttpsUrl = false;
+    try { isHttpsUrl = new URL(result.qris_image_url).protocol === "https:"; } catch {}
+    if (!isUploadedImage && !isHttpsUrl) {
+      throw new Error("QRIS harus berupa gambar PNG, JPG, WebP, atau URL HTTPS.");
+    }
   }
   if (result.whatsapp_number && !/^[0-9]{8,16}$/.test(result.whatsapp_number)) {
     throw new Error("Nomor WhatsApp harus berupa 8–16 digit.");
