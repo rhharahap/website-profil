@@ -18,9 +18,12 @@
    ["coverBabyName","heroBabyName","introBabyName","closingBabyName"].forEach(id=>put(id,title));
    put("publicRecipient",recipient);
    put("eventDateText",dateText(invitation.event_date));
+   put("eventTimeText",invitation.event_time?(invitation.event_time.slice(0,5).replace(":",".")+" WIB – Selesai"):"Waktu menyusul");
    put("eventAddressText",invitation.venue||"");
    if(typeof dataUndangan!=="undefined"){
      if(invitation.event_date)dataUndangan.tanggal=invitation.event_date;
+     if(invitation.event_time)dataUndangan.jam=invitation.event_time;
+     if(invitation.event_time)dataUndangan.waktuTampil=invitation.event_time.slice(0,5).replace(":",".")+" WIB – Selesai";
      if(invitation.venue)dataUndangan.alamat=invitation.venue;
      if(invitation.venue)dataUndangan.mapsUrl="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(invitation.venue);
      if(typeof updateCountdown==="function")updateCountdown();
