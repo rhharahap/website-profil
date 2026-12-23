@@ -4,7 +4,7 @@
 (async()=>{
  const token=new URLSearchParams(location.search).get("token");
  if(!token||!/^[0-9a-f-]{36}$/i.test(token))return;
- const allowedTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html"]);
+ const allowedTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html","service-design.html"]);
  const $=id=>document.getElementById(id);
  const put=(id,value)=>{const el=$(id);if(el&&value!=null)el.textContent=String(value);};
  const dateText=value=>{if(!value)return "";const d=new Date(value+"T00:00:00");return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);};
@@ -31,6 +31,22 @@
    const maps=$("mapsButton");
    if(maps&&invitation.venue)maps.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(invitation.venue);
    const intro=$("introBabyName");if(intro&&content){const p=document.createElement("p");p.textContent=content;p.className="quote";intro.insertAdjacentElement("afterend",p);}
+ }else if(path==="service-design.html"){
+   const category=String(invitation.product_type||"").toLowerCase();
+   const design=String(invitation.design_name||"").toLowerCase();
+   const theme=category.includes("pernikahan")?"wedding":category.includes("ulang tahun")?"birthday":category.includes("idul fitri")?"fitri":category.includes("idul adha")?"adha":category.includes("tahun baru")?"newyear":"other";
+   document.body.className=theme;
+   put("kkCategory",invitation.product_type||"Undangan Digital");
+   put("kkTitle",title);
+   put("kkSubtitle",design||"Dengan penuh kebahagiaan");
+   put("kkMessage",content||"Dengan hormat, kami mengundang Anda untuk hadir dan berbagi kebahagiaan bersama kami.");
+   put("kkDate",dateText(invitation.event_date)||"Tanggal acara");
+   put("kkTime",invitation.event_time?(invitation.event_time.slice(0,5).replace(":","." )+" WIB"):"Waktu menyusul");
+   put("kkVenue",invitation.venue||"Lokasi acara");
+   put("kkRecipient","Kepada Yth. "+recipient);
+   const ornament=theme==="wedding"?"❦":theme==="birthday"?"✿":theme==="fitri"?"☾":theme==="adha"?"✧":theme==="newyear"?"✦":"❋";
+   put("kkOrnament",ornament);
+   const musicButton=$("musicButton");if(musicButton)musicButton.hidden=true;
  }else if(path==="natal-demo.html"){
    put("recipientGreeting",recipient);put("familyGreeting",content);
  }else if(path==="natal-fun.html"||path==="natal-royal.html"){
