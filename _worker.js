@@ -29,7 +29,7 @@ function cleanRecord(body) {
     throw new Error("Jenis layanan dan nama penerima wajib diisi.");
   }
   if (result.qris_image_url) {
-    const isUploadedImage = /^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(result.qris_image_url);
+    const isUploadedImage = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(result.qris_image_url);
     let isHttpsUrl = false;
     try { isHttpsUrl = new URL(result.qris_image_url).protocol === "https:"; } catch {}
     if (!isUploadedImage && !isHttpsUrl) {
