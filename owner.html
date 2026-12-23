@@ -1,67 +1,33 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edit Kartu Digital | KITAKANIKAH</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pengaturan Kartu Digital | KITAKANIKAH</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#292522;background:#f7f5f2}*{box-sizing:border-box}
-body{margin:0;padding:22px 14px}main{max-width:760px;margin:auto}
-h1{font-size:24px;margin:0 0 5px}.sub{color:#746d66;font-size:14px;margin:0 0 20px}
-.order{background:#fff;border:1px solid #e7e0d8;border-radius:13px;padding:16px;margin:12px 0}
-.order h2{font-size:17px;margin:0 0 5px}.meta{font-size:13px;color:#746d66;margin-bottom:12px}
-details{border-top:1px solid #eee6dd;padding-top:12px}summary{cursor:pointer;font-weight:700;color:#49372f}
-label{display:block;margin:12px 0;font-size:13px;font-weight:600}
-input,textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #d4ccc3;border-radius:8px;font:inherit;background:#fff}
-textarea{min-height:110px;resize:vertical}button{border:0;border-radius:8px;padding:12px 16px;background:#49372f;color:white;font:inherit;cursor:pointer;width:100%;margin-top:10px}
-button:disabled{opacity:.55}.preview{white-space:pre-wrap;background:#f5f2ed;border-radius:8px;padding:12px;margin-top:14px;font-size:13px}
-#message{font-size:14px;margin:12px 0}.error{color:#a32626}.success{color:#246b40}.empty{padding:20px;background:white;border-radius:12px;color:#746d66}
-</style>
-</head>
-<body><main>
-<header><h1>Edit Isi Kartu Digital</h1><p class="sub">Pilih pesanan untuk mengubah isi kartu digital pelanggan.</p></header>
-<p id="message"></p><div id="orders"></div>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#292522;background:#f7f5f2}*{box-sizing:border-box}body{margin:0;padding:22px 14px}main{max-width:820px;margin:auto}h1{font-size:25px;margin:0 0 5px}.sub{color:#746d66;margin:0 0 20px;font-size:14px}.panel,.order{background:#fff;border:1px solid #e7e0d8;border-radius:14px;padding:18px;margin:14px 0}.panel h2{font-size:18px;margin:0 0 5px}.hint,.meta{font-size:13px;color:#746d66;line-height:1.5}h3{font-size:15px;margin:20px 0 6px;border-bottom:1px solid #eee6dd;padding-bottom:7px}label{display:block;font-size:13px;font-weight:650;margin:12px 0}input,textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #d4ccc3;border-radius:8px;font:inherit;background:#fff}textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}button{border:0;border-radius:9px;padding:12px 16px;background:#49372f;color:#fff;font:inherit;cursor:pointer;margin-top:10px}button.secondary{background:#eee8e1;color:#49372f}button:disabled{opacity:.55}.preview{white-space:pre-wrap;background:#f5f2ed;border-radius:9px;padding:14px;margin-top:14px;font-size:14px;line-height:1.65}.notice{font-size:13px;margin:12px 0}.error{color:#a32626}.success{color:#246b40}.order h2{font-size:17px;margin:0}.empty{padding:18px;background:#fff;border-radius:10px;color:#746d66}.linkbox{word-break:break-all;background:#f5f2ed;padding:10px;border-radius:8px;font-size:13px;margin-top:8px}summary{cursor:pointer;font-weight:700;color:#49372f;margin:12px 0}
+@media(max-width:560px){.grid{grid-template-columns:1fr}body{padding:16px 10px}.panel,.order{padding:14px}}
+</style></head><body><main>
+<header><h1>Pengaturan Kartu Digital</h1><p class="sub">Atur isi umum kartu kapan saja, meskipun belum ada pesanan.</p></header><p id="message" class="notice"></p>
+<section class="panel"><h2>Pengaturan utama</h2><p class="hint">Isi hanya bagian yang ingin ditambahkan. Kolom kosong tidak menimpa elemen bawaan desain. Pengaturan ini menjadi isi tambahan untuk kartu yang dibuat berikutnya.</p>
+<form id="settings"><h3>Isi kartu</h3><div class="grid">
+<label>Nama pengirim<input name="sender_name" maxlength="160"></label><label>Judul / nama acara<input name="event_title" maxlength="200"></label>
+<label>Tanggal acara<input name="event_date" type="date"></label><label>Waktu acara<input name="event_time" maxlength="40"></label></div>
+<label>Lokasi acara<input name="venue" maxlength="500"></label><label>Ucapan / isi kartu<textarea name="invitation_text" maxlength="10000"></textarea></label>
+<h3>Informasi hadiah</h3><div class="grid">
+<label>Nama bank<input name="gift_bank_name"></label><label>Nomor rekening<input name="gift_bank_account_number"></label><label>Nama pemilik rekening<input name="gift_bank_owner"></label>
+<label>Nama e-wallet<input name="gift_ewallet_name"></label><label>Nomor e-wallet<input name="gift_ewallet_number"></label><label>Nama pemilik e-wallet<input name="gift_ewallet_owner"></label>
+</div><label>URL gambar QRIS (HTTPS)<input name="gift_qris_image_url" placeholder="https://..."></label><label>Nomor WhatsApp konfirmasi<input name="gift_whatsapp_number" placeholder="628..."></label>
+<button id="save" type="submit">Simpan pengaturan utama</button></form>
+<div class="preview" id="preview">Pratinjau isi tambahan akan tampil di sini.</div>
+</section>
+<section class="panel"><h2>Link khusus pembeli untuk nama penerima</h2><p class="hint">Setelah pesanan disetujui, buat satu link pengelolaan untuk pembeli. Pembeli dapat menambahkan setiap nama penerima dan memperoleh tautan kartu yang berbeda untuk masing-masing penerima.</p><div id="orders"><div class="empty">Memuat daftar pesanan…</div></div></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);let session=null;
-function msg(text,cls=""){const el=$("message");el.className=cls;el.textContent=text;}
-async function init(){try{const c=await fetch("/api/config").then(r=>r.json());if(!c.url||!c.key)throw Error("Konfigurasi belum tersedia.");session={access_token:c.key};await loadOrders();}catch(e){msg(e.message,"error");}}
-async function api(path,options={}){const r=await fetch(path,{...options,headers:{"content-type":"application/json","authorization":"Bearer "+session.access_token,...options.headers}});const data=await r.json();if(!r.ok)throw Error(data.error||"Permintaan gagal.");return data;}
-async function loadOrders(){try{const data=await api("/api/owner/orders");render(data.orders||[]);}catch(e){msg(e.message,"error");}}
-function render(rows){const root=$("orders");root.replaceChildren();if(!rows.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Belum ada pesanan.";root.append(empty);return;}
-for(const o of rows){const card=document.createElement("article");card.className="order";
-const title=document.createElement("h2");title.textContent=(o.event_title||o.product_type||"Pesanan")+" — "+(o.purchaser_name||"Pelanggan");
-const meta=document.createElement("div");meta.className="meta";meta.textContent=[o.design_name,o.recipient_name?"Penerima: "+o.recipient_name:"",o.created_at?new Date(o.created_at).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""].filter(Boolean).join(" • ");
-const panel=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Edit isi kartu digital";panel.append(summary);
-const fields={};
-const addField=(key,label,value,type="text",multi=false)=>{const wrap=document.createElement("label");wrap.textContent=label;const field=document.createElement(multi?"textarea":"input");if(!multi)field.type=type;field.value=value||"";wrap.append(field);panel.append(wrap);fields[key]=field;};
-addField("recipient_name","Nama penerima",o.recipient_name||"");
-addField("sender_name","Nama pengirim",o.sender_name||"");
-addField("event_title","Judul / nama acara",o.event_title||"");
-addField("invitation_text","Ucapan / isi kartu",o.invitation_text||"","text",true);
-addField("event_date","Tanggal acara",o.event_date?String(o.event_date).slice(0,10):"","date");
-addField("event_time","Waktu acara",o.event_time||"");
-addField("venue","Lokasi acara",o.venue||"");
-const preview=document.createElement("div");preview.className="preview";
-const updatePreview=()=>{preview.textContent="Pratinjau isi kartu\nKepada: "+fields.recipient_name.value+"\nDari: "+(fields.sender_name.value||"—")+"\n"+fields.event_title.value+(fields.event_date.value?"\n"+fields.event_date.value:"")+(fields.event_time.value?" • "+fields.event_time.value:"")+(fields.venue.value?"\n"+fields.venue.value:"")+"\n\n"+fields.invitation_text.value;};
-Object.values(fields).forEach(f=>f.addEventListener("input",updatePreview));updatePreview();panel.append(preview);
-const save=document.createElement("button");save.textContent="Simpan perubahan isi kartu";
-save.onclick=async()=>{save.disabled=true;try{await api("/api/owner/orders/content",{method:"PATCH",body:JSON.stringify({order_id:o.id,recipient_name:fields.recipient_name.value,sender_name:fields.sender_name.value,event_title:fields.event_title.value,invitation_text:fields.invitation_text.value,event_date:fields.event_date.value,event_time:fields.event_time.value,venue:fields.venue.value})});msg("Isi kartu berhasil diperbarui.","success");await loadOrders();}catch(e){msg(e.message,"error");}finally{save.disabled=false;}};
-panel.append(save);
-const giftPanel=document.createElement("details");giftPanel.style.marginTop="14px";giftPanel.style.borderTop="1px solid #eee6dd";giftPanel.style.paddingTop="12px";
-const giftSummary=document.createElement("summary");giftSummary.textContent="Edit informasi hadiah / rekening";giftPanel.append(giftSummary);
-const giftFields={};
-const addGiftField=(key,label,value,multi=false)=>{const wrap=document.createElement("label");wrap.textContent=label;const field=document.createElement(multi?"textarea":"input");field.value=value||"";wrap.append(field);giftPanel.append(wrap);giftFields[key]=field;};
-addGiftField("bank_name","Nama bank",o.gift_bank_name);
-addGiftField("bank_account_number","Nomor rekening",o.gift_bank_account_number);
-addGiftField("bank_owner","Nama pemilik rekening",o.gift_bank_owner);
-addGiftField("ewallet_name","Nama e-wallet",o.gift_ewallet_name);
-addGiftField("ewallet_number","Nomor e-wallet",o.gift_ewallet_number);
-addGiftField("ewallet_owner","Nama pemilik e-wallet",o.gift_ewallet_owner);
-addGiftField("qris_image_url","URL gambar QRIS",o.gift_qris_image_url,true);
-addGiftField("whatsapp_number","Nomor WhatsApp konfirmasi (format 62)",o.gift_whatsapp_number);
-const saveGift=document.createElement("button");saveGift.textContent="Simpan informasi hadiah";
-saveGift.onclick=async()=>{saveGift.disabled=true;try{await api("/api/owner/orders/gift",{method:"PATCH",body:JSON.stringify({order_id:o.id,bank_name:giftFields.bank_name.value,bank_account_number:giftFields.bank_account_number.value,bank_owner:giftFields.bank_owner.value,ewallet_name:giftFields.ewallet_name.value,ewallet_number:giftFields.ewallet_number.value,ewallet_owner:giftFields.ewallet_owner.value,qris_image_url:giftFields.qris_image_url.value,whatsapp_number:giftFields.whatsapp_number.value})});msg("Informasi hadiah berhasil diperbarui.","success");await loadOrders();}catch(e){msg(e.message,"error");}finally{saveGift.disabled=false;}};
-giftPanel.append(saveGift);card.append(title,meta,panel,giftPanel);root.append(card);
-}}
-init();
+const $=s=>document.querySelector(s);let token="";
+function message(t,c=""){const el=$("#message");el.textContent=t;el.className="notice "+c}
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{"content-type":"application/json","authorization":"Bearer "+token,...opts.headers}});const d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal");return d}
+const keys=["sender_name","event_title","event_date","event_time","venue","invitation_text","gift_bank_name","gift_bank_account_number","gift_bank_owner","gift_ewallet_name","gift_ewallet_number","gift_ewallet_owner","gift_qris_image_url","gift_whatsapp_number"];
+function formData(){return Object.fromEntries(keys.map(k=>[k,$('[name="'+k+'"]').value.trim()]));}
+function preview(){const d=formData();const lines=[d.event_title,d.sender_name?"Dari: "+d.sender_name:"",d.event_date,d.event_time,d.venue,d.invitation_text,d.gift_bank_name?[d.gift_bank_name,d.gift_bank_account_number,d.gift_bank_owner].filter(Boolean).join(" • "):"",d.gift_ewallet_name?[d.gift_ewallet_name,d.gift_ewallet_number,d.gift_ewallet_owner].filter(Boolean).join(" • "):"",d.gift_whatsapp_number?"WhatsApp: "+d.gift_whatsapp_number:""].filter(Boolean);$("#preview").textContent=lines.length?lines.join("\n"):"Pratinjau isi tambahan akan tampil di sini. Kolom kosong mempertahankan elemen bawaan desain."}
+async function load(){const cfg=await fetch("/api/config").then(r=>r.json());if(!cfg.key)throw Error("Konfigurasi belum tersedia");token=cfg.key;const d=await api("/api/owner/defaults");const v=d.settings||{};keys.forEach(k=>{const el=$('[name="'+k+'"]');el.value=v[k]||""});preview();const orders=await api("/api/owner/orders");renderOrders(orders.orders||[])}
+function renderOrders(rows){const root=$("#orders");root.replaceChildren();if(!rows.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada pesanan. Pengaturan utama di atas tetap bisa disimpan sekarang.";root.append(e);return}rows.forEach(o=>{const card=document.createElement("article");card.className="order";const h=document.createElement("h2");h.textContent=(o.purchaser_name||"Pembeli")+" — "+(o.design_name||o.product_type||"Kartu");const meta=document.createElement("p");meta.className="meta";meta.textContent="Status: "+(o.status||"-")+" • "+(o.recipient_name||"Nama penerima belum diatur");const btn=document.createElement("button");btn.className="secondary";btn.textContent="Buat / tampilkan link pengelolaan penerima";const result=document.createElement("div");btn.onclick=async()=>{btn.disabled=true;try{const d=await api("/api/owner/orders/recipient-management",{method:"POST",body:JSON.stringify({order_id:o.id})});const url=location.origin+"/kelola-penerima?token="+encodeURIComponent(d.management_token);result.className="linkbox";result.textContent=url;const copy=document.createElement("button");copy.className="secondary";copy.textContent="Salin link";copy.onclick=()=>navigator.clipboard.writeText(url).then(()=>message("Link pengelolaan berhasil disalin.","success"));result.append(document.createElement("br"),copy)}catch(e){message(e.message,"error")}finally{btn.disabled=false}};card.append(h,meta,btn,result);root.append(card)})}
+$("#settings").addEventListener("input",preview);$("#settings").addEventListener("submit",async e=>{e.preventDefault();const b=$("#save");b.disabled=true;try{await api("/api/owner/defaults",{method:"PUT",body:JSON.stringify({settings:formData()})});message("Pengaturan utama berhasil disimpan.","success")}catch(e){message(e.message,"error")}finally{b.disabled=false}});
+load().catch(e=>message(e.message,"error"));
 </script></body></html>
