@@ -16,38 +16,49 @@
 <label>Upload gambar QRIS</label><input id="qris_file" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted">Pilih gambar PNG, JPG, atau WebP dari galeri HP (maksimal 2,5 MB).</p><input id="qris_image_url" type="hidden"><img id="qris_preview" class="hidden" alt="Pratinjau QRIS" style="display:block;max-width:220px;max-height:220px;object-fit:contain;border:1px solid #ded5c2;border-radius:10px;margin-top:10px"><label>WhatsApp konfirmasi (kode negara 62)</label><input id="whatsapp_number" inputmode="numeric" placeholder="62812..."><label>Catatan hadiah</label><textarea id="gift_note"></textarea>
 <div class="actions"><button type="submit">SIMPAN DRAFT</button><button type="button" class="secondary" id="reset">KOSONGKAN FORM</button></div></form>
 <div id="appMsg" class="notice hidden"></div><h2>Data tersimpan</h2><div id="records"><p class="muted">Memuat...</p></div></section></main>
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const configResponse=await fetch("/api/config");
-if(!configResponse.ok) throw new Error("Konfigurasi Supabase belum tersedia di Cloudflare.");
-const supabaseConfig=await configResponse.json();
-const auth=createClient(supabaseConfig.url,supabaseConfig.key);
-const $=id=>document.getElementById(id), fields=["service_type","recipient_name","family_name","sender_name","greeting","bank_name","bank_account_number","bank_owner","ewallet_name","ewallet_number","ewallet_owner","qris_image_url","whatsapp_number","gift_note"];let records=[];
+<script>
+(async function(){
+const $=id=>document.getElementById(id);
 function msg(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error");if(error)el.classList.add("error")}
-async function bearer(){const r=await auth.auth.getSession();if(r.error||!r.data?.session?.access_token)throw Error(r.error?.message||"Sesi tidak tersedia.");return r.data.session.access_token}
+$("in").disabled=true;$("up").disabled=true;
+let cfg=null,session=null;
+try{
+ const cr=await fetch("/api/config");
+ if(!cr.ok)throw Error("Konfigurasi login belum tersedia ("+cr.status+").");
+ cfg=await cr.json();
+ if(!cfg.url||!cfg.key)throw Error("Konfigurasi Supabase belum lengkap.");
+}catch(e){msg("loginMsg","Gagal memuat sistem login: "+e.message,true);return;}
+async function authRequest(path,body){
+ const r=await fetch(cfg.url.replace(/\/$/,"")+"/auth/v1/"+path,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.key},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(d.msg||d.message||d.error_description||d.error||"Permintaan login gagal ("+r.status+").");
+ return d;
+}
+function saveSession(s){session=s||null;try{if(session)localStorage.setItem("kitakanikah_session",JSON.stringify(session));else localStorage.removeItem("kitakanikah_session");}catch{}}
+function getSavedSession(){try{return JSON.parse(localStorage.getItem("kitakanikah_session")||"null")}catch{return null}}
+const auth={
+ auth:{
+  signInWithPassword:async({email,password})=>{try{const d=await authRequest("token?grant_type=password",{email,password});saveSession(d);return {data:d,error:null}}catch(error){return {data:null,error}}},
+  signUp:async({email,password,options})=>{try{const d=await authRequest("signup",{email,password,data:options?.data||{}});if(d.access_token)saveSession(d);return {data:{user:d.user||d,session:d.access_token?d:null},error:null}}catch(error){return {data:null,error}}},
+  getSession:async()=>({data:{session:session?{...session,user:session.user}:null},error:null}),
+  signOut:async()=>{try{if(session?.access_token)await fetch(cfg.url.replace(/\/$/,"")+"/auth/v1/logout",{method:"POST",headers:{"apikey":cfg.key,"Authorization":"Bearer "+session.access_token}})}catch{}saveSession(null);return {error:null}}
+ }
+};
+session=getSavedSession();
+const fields=["service_type","recipient_name","family_name","sender_name","greeting","bank_name","bank_account_number","bank_owner","ewallet_name","ewallet_number","ewallet_owner","qris_image_url","whatsapp_number","gift_note"];
+async function bearer(){if(!session?.access_token)throw Error("Sesi tidak tersedia. Silakan masuk kembali.");return session.access_token}
 async function api(path,options={}){const t=await bearer(),r=await fetch(path,{...options,headers:{"content-type":"application/json","authorization":"Bearer "+t,...options.headers}}),d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal.");return d}
 async function openApp(user){$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("account").textContent=user?.email||"Akun pemilik";await load()}
-$("in").onclick=async()=>{try{const r=await auth.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error)throw Error(r.error.message);const s=await auth.auth.getSession();await openApp(s.data?.session?.user)}catch(e){msg("loginMsg",e.message,true)}};
-$("up").onclick=async()=>{try{const email=$("email").value.trim(),r=await auth.auth.signUp({email,password:$("password").value,options:{data:{name:email.split("@")[0]}}});if(r.error)throw Error(r.error.message);msg("loginMsg","Pendaftaran berhasil. Ikuti verifikasi email bila diminta.");if(r.data?.user)await openApp(r.data.user)}catch(e){msg("loginMsg",e.message,true)}};
+$("in").onclick=async()=>{try{const r=await auth.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error)throw Error(r.error.message);await openApp(r.data.user)}catch(e){msg("loginMsg",e.message,true)}};
+$("up").onclick=async()=>{try{const email=$("email").value.trim(),password=$("password").value;if(!email||!password)throw Error("Isi email dan kata sandi terlebih dahulu.");if(password.length<6)throw Error("Kata sandi minimal 6 karakter.");const r=await auth.auth.signUp({email,password,options:{data:{name:email.split("@")[0]}}});if(r.error)throw Error(r.error.message);if(r.data.session)await openApp(r.data.user);else msg("loginMsg","Pendaftaran berhasil. Periksa email untuk verifikasi, lalu masuk.");}catch(e){msg("loginMsg",e.message,true)}};
 $("out").onclick=async()=>{await auth.auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")};
-function showQris(value){
-  const preview=$("qris_preview");
-  if(value){preview.src=value;preview.classList.remove("hidden");}
-  else{preview.removeAttribute("src");preview.classList.add("hidden");}
-}
-$("qris_file").onchange=()=>{
-  const file=$("qris_file").files?.[0];
-  if(!file)return;
-  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){msg("appMsg","Format QRIS harus PNG, JPG, atau WebP.",true);$("qris_file").value="";return;}
-  if(file.size>2.5*1024*1024){msg("appMsg","Ukuran gambar QRIS maksimal 2,5 MB.",true);$("qris_file").value="";return;}
-  const reader=new FileReader();
-  reader.onload=()=>{ $("qris_image_url").value=String(reader.result);showQris(String(reader.result)); };
-  reader.onerror=()=>msg("appMsg","Gambar QRIS gagal dibaca.",true);
-  reader.readAsDataURL(file);
-};
-function reset(){ $("form").reset();$("id").value="";showQris(""); }
+function showQris(value){const preview=$("qris_preview");if(value){preview.src=value;preview.classList.remove("hidden")}else{preview.removeAttribute("src");preview.classList.add("hidden")}}
+$("qris_file").onchange=()=>{const file=$("qris_file").files?.[0];if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type)){msg("appMsg","Format QRIS harus PNG, JPG, atau WebP.",true);$("qris_file").value="";return}if(file.size>2.5*1024*1024){msg("appMsg","Ukuran gambar QRIS maksimal 2,5 MB.",true);$("qris_file").value="";return}const reader=new FileReader();reader.onload=()=>{$("qris_image_url").value=String(reader.result);showQris(String(reader.result))};reader.onerror=()=>msg("appMsg","Gambar QRIS gagal dibaca.",true);reader.readAsDataURL(file)};
+function reset(){$("form").reset();$("id").value="";showQris("")}
 $("reset").onclick=reset;
 $("form").onsubmit=async e=>{e.preventDefault();try{const data=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),id=$("id").value;await api(id?"/api/services/"+id:"/api/services",{method:id?"PUT":"POST",body:JSON.stringify(data)});msg("appMsg","Draft berhasil disimpan.");reset();await load()}catch(err){msg("appMsg",err.message,true)}};
-async function load(){const d=await api("/api/services");records=d.records||[];const root=$("records");root.replaceChildren();if(!records.length){root.textContent="Belum ada data layanan.";return}for(const r of records){const card=document.createElement("div");card.className="item";const title=document.createElement("strong");title.textContent=r.recipient_name+" · "+r.service_type;const status=document.createElement("p");status.className="muted";status.textContent="Status: "+r.status.toUpperCase()+" · "+new Date(r.updated_at).toLocaleString("id-ID");const edit=document.createElement("button");edit.className="secondary";edit.textContent="EDIT DATA";edit.onclick=()=>{fields.forEach(k=>$(k).value=r[k]||"");showQris(r.qris_image_url||"");$("qris_file").value="";$("id").value=r.id;window.scrollTo({top:0,behavior:"smooth"})};card.append(title,status,edit);root.append(card)}}
-(async()=>{try{const s=await auth.auth.getSession();if(s.data?.session?.user)await openApp(s.data.session.user)}catch(e){}})();
+async function load(){const d=await api("/api/services");const records=d.records||[];const root=$("records");root.replaceChildren();if(!records.length){root.textContent="Belum ada data layanan.";return}for(const r of records){const card=document.createElement("div");card.className="item";const title=document.createElement("strong");title.textContent=r.recipient_name+" · "+r.service_type;const status=document.createElement("p");status.className="muted";status.textContent="Status: "+r.status.toUpperCase()+" · "+new Date(r.updated_at).toLocaleString("id-ID");const edit=document.createElement("button");edit.className="secondary";edit.textContent="EDIT DATA";edit.onclick=()=>{fields.forEach(k=>$(k).value=r[k]||"");showQris(r.qris_image_url||"");$("qris_file").value="";$("id").value=r.id;window.scrollTo({top:0,behavior:"smooth"})};card.append(title,status,edit);root.append(card)}}
+$("in").disabled=false;$("up").disabled=false;
+if(session?.access_token){try{const r=await fetch(cfg.url.replace(/\/$/,"")+"/auth/v1/user",{headers:{"apikey":cfg.key,"Authorization":"Bearer "+session.access_token}});if(r.ok){const user=await r.json();await openApp(user)}else saveSession(null)}catch{saveSession(null)}}
+})();
 </script></body></html>
