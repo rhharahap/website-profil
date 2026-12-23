@@ -16,11 +16,11 @@ h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{text-align:center;font-
 .step{color:var(--gold);font-size:11px;letter-spacing:2px}h2{font-size:24px;margin:4px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,textarea{width:100%;border:1px solid #665b48;background:#111;color:#fff;border-radius:8px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
-.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.design{border:1px solid #5c503b;border-radius:10px;padding:14px;background:#151515;cursor:pointer;display:block}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.design{position:relative;border:1px solid #5c503b;border-radius:13px;padding:13px;background:linear-gradient(160deg,#1b1a17,#121212);cursor:pointer;display:block;transition:border-color .18s,box-shadow .18s,transform .18s;overflow:hidden}.design:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 2px #d6b87533,0 10px 28px #0008;transform:translateY(-2px)}.design:has(input:checked)::after{content:"✓ DESAIN DIPILIH";position:absolute;top:20px;right:20px;padding:6px 9px;border-radius:20px;background:#d6b875;color:#17130c;font: bold 10px Arial,sans-serif;letter-spacing:.5px;z-index:2}
 .design input{width:auto;margin:0 6px 0 0;accent-color:var(--gold)}
-.design-preview{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px;line-height:1.3}
-.preview-frame-wrap{height:145px;overflow:hidden;position:relative;border-radius:7px;margin-bottom:10px;background:#f5f0e6;display:flex;justify-content:center;align-items:flex-start}.preview-frame{width:360px;height:620px;border:0;transform:scale(.42);transform-origin:top center;pointer-events:none;background:#fff}
+.design-preview{height:220px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px;line-height:1.3}
+.preview-frame-wrap{height:220px;overflow:hidden;position:relative;border-radius:9px;margin-bottom:12px;background:linear-gradient(135deg,#f5f0e6,#d8c9a9);display:flex;justify-content:center;align-items:flex-start;box-shadow:inset 0 0 0 1px #0002}.preview-frame{width:390px;height:700px;flex:0 0 390px;border:0;transform:scale(.56);transform-origin:top center;pointer-events:none;background:#fff}.preview-frame-wrap::after{content:"PRATINJAU DESAIN";position:absolute;left:8px;bottom:8px;padding:4px 7px;border-radius:4px;background:#17130ccc;color:#fff;font:9px Arial,sans-serif;letter-spacing:1px;pointer-events:none}
 .design-preview.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}
 .design-preview.natal-one{background:radial-gradient(circle,#fff0c8,#c63b42 72%);color:white}
 .design-preview.natal-fun{background:radial-gradient(circle,#f9e8b2,#237449 72%);color:white}
@@ -29,12 +29,12 @@ label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,
 .design-name{display:block;font-weight:bold;color:var(--ink);font-size:14px}
 .design-desc{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:5px}
 .preview-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:9px 12px;border:1px solid var(--gold);border-radius:7px;background:#262117;color:var(--gold);font-size:12px;font-weight:bold;text-decoration:none;width:100%;min-height:38px}.preview-link:hover{background:#3a3020}
-.thumb{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px}
+.thumb{height:220px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px}
 .wedding{background:linear-gradient(145deg,#f8efdc,#c5a66c);color:#344638}.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}.christmas{background:linear-gradient(145deg,#173d2d,#9e2936);color:#f9e4aa}.custom{background:linear-gradient(145deg,#333,#80643b);color:#f6dfad}
 .note{font-size:13px;color:var(--muted)}.notice{padding:13px;background:#29251d;border-left:3px solid var(--gold);border-radius:7px;color:#e9dfcc;font-size:13px}
 button{width:100%;border:0;border-radius:8px;background:var(--gold);color:#17130c;padding:15px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:16px}
 footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #39332a;font-size:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:17px}.designs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:17px}.designs{grid-template-columns:1fr}.preview-frame-wrap{height:245px}.preview-frame{transform:scale(.62)}}
 </style>
 </head>
 <body>
