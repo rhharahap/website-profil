@@ -298,5 +298,47 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
 })();
 </script>
 
+
+<script id="kk-main-button-fallback">
+/* Fallback interaksi kartu: memastikan konten utama tetap terbuka
+   walau handler tema gagal dijalankan. */
+(function(){
+  document.addEventListener("click",function(event){
+    var target=event.target;
+    if(!target || !target.closest) return;
+    var button=target.closest("button");
+    if(!button) return;
+    var id=button.id;
+    if(id==="openGreeting"){
+      var greeting=document.getElementById("greeting");
+      if(greeting) greeting.classList.add("show");
+      button.textContent="✨ UCAPAN TELAH DIBUKA";
+      if(typeof window.launchOrnaments==="function") window.launchOrnaments(35);
+    } else if(id==="openGiftButton" || button.closest("#giftBox")){
+      var info=document.getElementById("giftInfo");
+      var giftBox=document.getElementById("giftBox");
+      if(info) info.classList.add("show");
+      if(giftBox) giftBox.classList.add("opened");
+      var recipient=document.getElementById("recipientGreeting");
+      var params=new URLSearchParams(location.search);
+      if(recipient) recipient.textContent="Selamat Natal untuk "+(params.get("untuk")||"keluarga dan sahabat") +"!";
+      button.textContent="💝 HADIAH TELAH DIBUKA";
+    } else if(id==="open"){
+      ["message","gifts","money","virtualGifts","moneyGifts"].forEach(function(name){
+        var el=document.getElementById(name); if(el) el.classList.add("show");
+      });
+      button.textContent="✨ KARTU TELAH DIBUKA";
+      button.disabled=true;
+    } else if(id==="openBtn"){
+      var inside=document.getElementById("inside");
+      if(inside) inside.style.display="block";
+      button.style.display="none";
+      var payment=document.getElementById("payment");
+      if(payment) payment.classList.add("reveal");
+    }
+  },true);
+})();
+</script>
+
 </body>
 </html>
