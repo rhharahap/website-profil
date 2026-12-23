@@ -222,5 +222,6 @@ function resize(){const r=canvas.getBoundingClientRect();canvas.width=r.width*de
 function snow(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle="rgba(255,255,255,.8)";for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.d;if(f.y>h){f.y=-5;f.x=Math.random()*w;}if(f.x>w)f.x=0;if(f.x<0)f.x=w;}requestAnimationFrame(snow);}
 window.addEventListener("resize",resize);resize();snow();
 </script>
+  <script src="assets/jingle-bells.js" defer></script>
 </body>
 </html>
