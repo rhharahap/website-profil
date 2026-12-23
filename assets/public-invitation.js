@@ -1,0 +1,48 @@
+/* KITAKANIKAH public invitation runtime.
+   Only public, approved invitation data is rendered. Text is assigned with textContent.
+   Audio playback always requires an explicit user gesture. */
+(async()=>{
+ const token=new URLSearchParams(location.search).get("token");
+ if(!token||!/^[0-9a-f-]{36}$/i.test(token))return;
+ const allowedTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html"]);
+ const $=id=>document.getElementById(id);
+ const put=(id,value)=>{const el=$(id);if(el&&value!=null)el.textContent=String(value);};
+ const dateText=value=>{if(!value)return "";const d=new Date(value+"T00:00:00");return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);};
+ let invitation;
+ try{const response=await fetch("/api/public/invitations/"+encodeURIComponent(token),{headers:{accept:"application/json"}});const body=await response.json();if(!response.ok||!body.invitation)throw Error(body.error||"Undangan belum diterbitkan.");invitation=body.invitation;}catch(e){const note=document.createElement("p");note.textContent=e.message||"Data undangan belum dapat dimuat.";note.style.cssText="position:fixed;z-index:10001;top:10px;left:10px;right:10px;padding:12px;background:#fff3cd;color:#473b16;border-radius:10px;text-align:center";document.body.append(note);return;}
+ const title=invitation.event_title||invitation.design_name||"Undangan Istimewa";
+ const recipient=invitation.recipient_name||"Nama Penerima";
+ const content=invitation.invitation_text||"";
+ const path=location.pathname.split("/").pop();
+ if(path==="aqiqah-demo.html"){
+   ["coverBabyName","heroBabyName","introBabyName","closingBabyName"].forEach(id=>put(id,title));
+   put("eventDateText",dateText(invitation.event_date));
+   put("eventAddressText",invitation.venue||"");
+   const intro=$("introBabyName");if(intro&&content){const p=document.createElement("p");p.textContent=content;p.className="quote";intro.insertAdjacentElement("afterend",p);}
+ }else if(path==="natal-demo.html"){
+   put("recipientGreeting",recipient);put("familyGreeting",content);
+ }else if(path==="natal-fun.html"||path==="natal-royal.html"){
+   put("recipient",recipient);
+   const box=$("message");
+   if(box&&content){const paragraphs=box.querySelectorAll("p");if(paragraphs.length>1)paragraphs[1].textContent=content;else if(paragraphs.length)paragraphs[0].textContent=content;}
+ }else if(path==="natal-wonderland.html"){
+   put("recipient",recipient);put("message",content||$("message")?.textContent||"");
+ }
+ const existingJingle=document.querySelector(".kk-jingle-toggle");if(existingJingle)existingJingle.hidden=true;
+ const musicUrl=typeof invitation.music_url==="string"&&/^https:\/\//i.test(invitation.music_url)?invitation.music_url:null;
+ if(musicUrl){
+   const box=document.createElement("aside");box.setAttribute("aria-label","Musik undangan KITAKANIKAH");
+   box.style.cssText="position:fixed;z-index:10000;left:12px;right:12px;bottom:12px;max-width:440px;margin:auto;padding:10px 12px;border:1px solid #c9ad70;border-radius:14px;background:rgba(20,31,25,.96);color:#fff8e8;box-shadow:0 8px 28px #0005;font:13px Arial,sans-serif";
+   const label=document.createElement("div");label.textContent="♫ "+(invitation.music_title||"Musik undangan");label.style.cssText="margin-bottom:6px;font-weight:600";
+   const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=musicUrl;audio.style.cssText="display:block;width:100%;height:34px";
+   box.append(label,audio);document.body.append(box);
+ }
+ const editor=document.createElement("details");editor.style.cssText="position:fixed;z-index:10000;left:12px;bottom:"+(musicUrl?"82px":"12px")+";max-width:min(300px,calc(100vw - 24px));padding:9px 12px;border-radius:12px;background:#fffdf5;color:#29251e;box-shadow:0 5px 22px #0004;font:13px Arial,sans-serif";
+ const summary=document.createElement("summary");summary.textContent="Ubah nama penerima";summary.style.cursor="pointer";
+ const form=document.createElement("form");form.style.cssText="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
+ const input=document.createElement("input");input.maxLength=160;input.required=true;input.value=recipient;input.setAttribute("aria-label","Nama penerima");input.style.cssText="min-width:0;flex:1;padding:8px;border:1px solid #aaa;border-radius:7px";
+ const save=document.createElement("button");save.type="submit";save.textContent="Simpan";save.style.cssText="padding:8px 10px;border:0;border-radius:7px;background:#284331;color:white";
+ const status=document.createElement("span");status.setAttribute("aria-live","polite");status.style.cssText="flex-basis:100%;";
+ form.append(input,save,status);editor.append(summary,form);document.body.append(editor);
+ form.addEventListener("submit",async event=>{event.preventDefault();const name=input.value.trim();if(!name)return;save.disabled=true;status.textContent="Menyimpan…";try{const r=await fetch("/api/public/invitations/"+encodeURIComponent(token)+"/recipient",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({recipient_name:name})});const result=await r.json();if(!r.ok)throw Error(result.error||"Nama belum dapat disimpan.");["recipient","recipientGreeting"].forEach(id=>put(id,name));status.textContent="Nama penerima diperbarui.";}catch(e){status.textContent=e.message;}finally{save.disabled=false;}});
+})();
