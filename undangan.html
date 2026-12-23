@@ -39,7 +39,7 @@ try{
  const r=await fetch("/api/public/invitations/"+encodeURIComponent(token));const d=await r.json();
  if(!r.ok||!d.invitation)throw Error(d.error||"Undangan belum diterbitkan.");
  const i=d.invitation;
- const safeTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html"]);
+ const safeTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html","service-design.html"]);
  const target=typeof i.design_preview_url==="string"?i.design_preview_url.trim():"";
  if(safeTemplates.has(target)&&!target.includes("/")&&!target.includes("\\")&&!target.includes("..")){
    location.replace(target+"?token="+encodeURIComponent(token));return;
