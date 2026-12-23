@@ -35,21 +35,22 @@ const token=new URLSearchParams(location.search).get("token");
 const $=id=>document.getElementById(id);
 function fail(t){$("title").textContent="Undangan belum tersedia";$("recipient").textContent="";$("copy").textContent=t;$("meta").textContent="Pastikan tautan yang Anda terima benar dan undangan telah disetujui.";}
 if(!token||!/^[0-9a-f-]{36}$/i.test(token)){fail("Tautan undangan tidak valid.");return;}
-let invitation;
-try{const r=await fetch("/api/public/invitations/"+token);const d=await r.json();if(!r.ok||!d.invitation)throw Error(d.error||"Undangan belum diterbitkan.");invitation=d.invitation;}
-catch(e){fail(e.message);return;}
-$("title").textContent=invitation.event_title||invitation.product_type||"Undangan Istimewa";
-$("recipient").textContent=invitation.recipient_name||"Nama Penerima";
-$("copy").textContent=invitation.invitation_text||"";
-$("meta").textContent=[invitation.event_date,invitation.venue].filter(Boolean).join(" · ");if(typeof invitation.music_url==="string"&&invitation.music_url.startsWith("https://")){const player=$("invitationMusic");player.src=invitation.music_url;player.load();$("musicLabel").textContent="Musik undangan: "+(invitation.music_title||"Backsound");$("musicBox").hidden=false;}
-$("editor").hidden=false;$("recipientInput").value=invitation.recipient_name||"";
-$("save").onclick=async()=>{
- const name=$("recipientInput").value.trim();$("message").classList.remove("error");
- if(!name){$("message").textContent="Nama penerima wajib diisi."; $("message").classList.add("error");return;}
- $("save").disabled=true;$("message").textContent="Menyimpan…";
- try{const r=await fetch("/api/public/invitations/"+token+"/recipient",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({recipient_name:name})});const d=await r.json();if(!r.ok)throw Error(d.error||"Nama gagal disimpan.");$("recipient").textContent=name;$("message").textContent="Nama penerima berhasil diperbarui. Isi undangan tetap tidak berubah.";}
- catch(e){$("message").textContent=e.message;$("message").classList.add("error");}
- finally{$("save").disabled=false;}
-};
-})();
+try{
+ const r=await fetch("/api/public/invitations/"+encodeURIComponent(token));const d=await r.json();
+ if(!r.ok||!d.invitation)throw Error(d.error||"Undangan belum diterbitkan.");
+ const i=d.invitation;
+ const safeTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html"]);
+ const target=typeof i.design_preview_url==="string"?i.design_preview_url.trim():"";
+ if(safeTemplates.has(target)&&!target.includes("/")&&!target.includes("\\")&&!target.includes("..")){
+   location.replace(target+"?token="+encodeURIComponent(token));return;
+ }
+ $("title").textContent=i.event_title||i.product_type||"Undangan Istimewa";
+ $("recipient").textContent=i.recipient_name||"Nama Penerima";
+ $("copy").textContent=i.invitation_text||"";
+ $("meta").textContent=[i.event_date,i.venue].filter(Boolean).join(" · ");
+ if(typeof i.music_url==="string"&&/^https:\/\//i.test(i.music_url)){const player=$("invitationMusic");player.src=i.music_url;player.load();$("musicLabel").textContent="Musik undangan: "+(i.music_title||"Backsound");$("musicBox").hidden=false;}
+ $("editor").hidden=false;$("recipientInput").value=i.recipient_name||"";
+ $("save").onclick=async()=>{const name=$("recipientInput").value.trim();$("message").classList.remove("error");if(!name){$("message").textContent="Nama penerima wajib diisi."; $("message").classList.add("error");return;}$("save").disabled=true;$("message").textContent="Menyimpan…";try{const r=await fetch("/api/public/invitations/"+encodeURIComponent(token)+"/recipient",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({recipient_name:name})});const result=await r.json();if(!r.ok)throw Error(result.error||"Nama belum dapat disimpan.");$("recipient").textContent=name;$("message").textContent="Nama penerima berhasil diperbarui.";}catch(e){$("message").textContent=e.message;$("message").classList.add("error");}finally{$("save").disabled=false;}};
+}catch(e){fail(e.message);}
+;
 </script></body></html>
