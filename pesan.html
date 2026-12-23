@@ -20,6 +20,7 @@ label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,
 .design{border:1px solid #5c503b;border-radius:10px;padding:14px;background:#151515;cursor:pointer;display:block}
 .design input{width:auto;margin:0 6px 0 0;accent-color:var(--gold)}
 .design-preview{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px;line-height:1.3}
+.preview-frame-wrap{height:145px;overflow:hidden;position:relative;border-radius:7px;margin-bottom:10px;background:#f5f0e6;display:flex;justify-content:center;align-items:flex-start}.preview-frame{width:360px;height:620px;border:0;transform:scale(.42);transform-origin:top center;pointer-events:none;background:#fff}
 .design-preview.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}
 .design-preview.natal-one{background:radial-gradient(circle,#fff0c8,#c63b42 72%);color:white}
 .design-preview.natal-fun{background:radial-gradient(circle,#f9e8b2,#237449 72%);color:white}
@@ -95,7 +96,8 @@ function renderDesigns(){
  if(!items.length){const p=document.createElement("p");p.className="notice";p.style.gridColumn="1/-1";p.textContent="Belum ada desain aktif untuk kategori ini. Silakan hubungi KITAKANIKAH untuk meminta penambahan desain.";designList.append(p);return;}
  items.forEach(item=>{
   const label=document.createElement("label");label.className="design";
-  if(item.thumbnail_url){const img=document.createElement("img");img.src=item.thumbnail_url;img.alt=item.name;img.loading="lazy";img.style.cssText="width:100%;height:115px;object-fit:cover;border-radius:7px;margin-bottom:10px";label.append(img);}
+  if(item.thumbnail_url){const img=document.createElement("img");img.src=item.thumbnail_url;img.alt=item.name;img.loading="lazy";img.style.cssText="width:100%;height:145px;object-fit:cover;border-radius:7px;margin-bottom:10px";label.append(img);}
+  else if(item.preview_url){const wrap=document.createElement("div");wrap.className="preview-frame-wrap";const frame=document.createElement("iframe");frame.className="preview-frame";frame.src=new URL(item.preview_url,location.href).href;frame.title="Pratinjau "+item.name;frame.loading="lazy";frame.setAttribute("sandbox","allow-scripts");wrap.append(frame);label.append(wrap);}
   else{const preview=document.createElement("div");preview.className="design-preview";preview.textContent=item.name;label.append(preview);}
   const input=document.createElement("input");input.type="radio";input.name="design";input.value=item.name;input.required=true;
   const name=document.createElement("span");name.className="design-name";name.textContent=item.name;
