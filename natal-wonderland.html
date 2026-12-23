@@ -114,53 +114,67 @@ const style=document.createElement("style");style.textContent=".kk-catalog-previ
 const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";bar.setAttribute("aria-label","Aksi preview desain");const order=document.createElement("a");order.className="kk-catalog-preview-order";order.textContent="PESAN DESAIN INI";order.href="https://wa.me/6282277859145?text="+encodeURIComponent("Halo KITAKANIKAH, saya ingin memesan kartu ucapan Natal.\n\nNama pemesanan :\nNama tujuan dan Nama keluarga tujuan :\n\nDesign yang dipilih : "+name+"\nKata kata yang dimasukkan ke kartu ucapan :\n[ ] Sesuai contoh kata-kata pada desain\n[ ] Sesuai permintaan saya (tulis di bawah)\n\nKata-kata/request khusus :\n\nRequest backsound: (Jika Ada)\n\nTerima Kasih atas kepercayaan memilih kami ada disetiap moment bahagiamu\nkitakanikah");const back=document.createElement("a");back.className="kk-catalog-preview-back";back.textContent="KEMBALI KE KATALOG";back.href="natal-katalog.html";bar.append(order,back);document.body.appendChild(bar);const spacer=document.createElement("div");spacer.className="kk-catalog-preview-spacer";document.body.appendChild(spacer);
 })();
 </script>
-<style id="kk-envelope-style">
-#kk-envelope-intro{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,var(--kk-glow),transparent 55%),var(--kk-bg);color:var(--kk-text);font-family:Georgia,serif;text-align:center;transition:opacity .75s ease,visibility .75s ease}
+
+
+<style id="kk-envelope-v2-style">
+#kk-envelope-intro{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 34%,var(--kk-glow),transparent 58%),var(--kk-bg);color:var(--kk-text);font-family:Georgia,serif;text-align:center;transition:opacity .75s ease,visibility .75s ease}
 #kk-envelope-intro.kk-opening{opacity:0;visibility:hidden;pointer-events:none}
-#kk-envelope-intro.classic{--kk-bg:#071b14;--kk-glow:#285c3b;--kk-text:#f7e7bb;--kk-envelope:#a51f32;--kk-flap:#c72d40;--kk-ribbon:#e9c875}
-#kk-envelope-intro.fun{--kk-bg:#401426;--kk-glow:#a52d4e;--kk-text:#fff0d4;--kk-envelope:#c52d4a;--kk-flap:#ed6a75;--kk-ribbon:#ffe08b}
-#kk-envelope-intro.royal{--kk-bg:#061810;--kk-glow:#24583b;--kk-text:#f4dfaa;--kk-envelope:#174b35;--kk-flap:#28734d;--kk-ribbon:#d9b66b}
-#kk-envelope-intro.wonder{--kk-bg:#0b2342;--kk-glow:#286c83;--kk-text:#eaf8ff;--kk-envelope:#28658a;--kk-flap:#438eae;--kk-ribbon:#ffd77b}
-#kk-envelope-intro .kk-wrap{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:14px}
-#kk-envelope-intro .kk-eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;opacity:.85}
-#kk-envelope-intro h1{font-size:clamp(27px,7vw,42px);margin:0;color:var(--kk-text);text-shadow:0 3px 18px #0005}
-#kk-envelope-intro .kk-hint{font-size:15px;line-height:1.6;margin:0 0 4px}
-#kk-envelope-intro .kk-envelope{position:relative;width:min(78vw,300px);height:190px;margin:8px auto 4px;filter:drop-shadow(0 18px 25px #0008);perspective:800px}
-#kk-envelope-intro .kk-paper{position:absolute;left:9%;top:8%;width:82%;height:82%;border-radius:5px;background:#fff8e8;color:#58452c;display:grid;place-items:center;font-size:30px;z-index:1;transition:transform .9s ease}
-#kk-envelope-intro .kk-back{position:absolute;inset:0;background:var(--kk-envelope);border-radius:8px;z-index:2}
+#kk-envelope-intro.classic{--kk-bg:#071b14;--kk-glow:#285c3b;--kk-text:#f7e7bb;--kk-env:#a51f32;--kk-flap:#c72d40;--kk-seal:#e9c875;--kk-edge:#f0d88d}
+#kk-envelope-intro.fun{--kk-bg:#401426;--kk-glow:#a52d4e;--kk-text:#fff0d4;--kk-env:#c52d4a;--kk-flap:#ed6a75;--kk-seal:#ffe08b;--kk-edge:#ffe9b3}
+#kk-envelope-intro.royal{--kk-bg:#061810;--kk-glow:#24583b;--kk-text:#f4dfaa;--kk-env:#174b35;--kk-flap:#28734d;--kk-seal:#d9b66b;--kk-edge:#e7d29a}
+#kk-envelope-intro.wonder{--kk-bg:#0b2342;--kk-glow:#286c83;--kk-text:#eaf8ff;--kk-env:#28658a;--kk-flap:#438eae;--kk-seal:#dff5ff;--kk-edge:#ffd77b}
+#kk-envelope-intro .kk-wrap{width:min(100%,440px);display:flex;flex-direction:column;align-items:center;gap:13px}
+#kk-envelope-intro .kk-eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;opacity:.88}
+#kk-envelope-intro h1{font-size:clamp(28px,7vw,43px);line-height:1.1;margin:0;color:var(--kk-text);text-shadow:0 3px 18px #0005}
+#kk-envelope-intro .kk-hint{font-size:15px;line-height:1.5;margin:0}
+#kk-envelope-intro .kk-envelope{position:relative;width:min(82vw,330px);height:205px;margin:8px auto 5px;filter:drop-shadow(0 18px 25px #0008);perspective:900px}
+#kk-envelope-intro .kk-back{position:absolute;inset:0;z-index:1;background:var(--kk-env);border:2px solid var(--kk-edge);border-radius:9px}
+#kk-envelope-intro .kk-letter{position:absolute;z-index:2;left:8%;top:7%;width:84%;height:84%;border-radius:4px;background:#fff8e8;color:#58452c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:12px;transition:transform .9s ease}
+#kk-envelope-intro .kk-letter small{font:9px Arial,sans-serif;letter-spacing:2px}
+#kk-envelope-intro .kk-letter strong{font: bold clamp(16px,4.5vw,21px) Georgia,serif;overflow-wrap:anywhere;max-width:100%}
 #kk-envelope-intro .kk-left,#kk-envelope-intro .kk-right,#kk-envelope-intro .kk-bottom{position:absolute;inset:0;z-index:3}
-#kk-envelope-intro .kk-left{background:color-mix(in srgb,var(--kk-envelope),#000 10%);clip-path:polygon(0 0,52% 52%,0 100%)}
-#kk-envelope-intro .kk-right{background:color-mix(in srgb,var(--kk-envelope),#fff 8%);clip-path:polygon(100% 0,48% 52%,100% 100%)}
+#kk-envelope-intro .kk-left{background:color-mix(in srgb,var(--kk-env),#000 12%);clip-path:polygon(0 0,52% 52%,0 100%)}
+#kk-envelope-intro .kk-right{background:color-mix(in srgb,var(--kk-env),#fff 9%);clip-path:polygon(100% 0,48% 52%,100% 100%)}
 #kk-envelope-intro .kk-bottom{background:var(--kk-flap);clip-path:polygon(0 100%,50% 43%,100% 100%)}
-#kk-envelope-intro .kk-top{position:absolute;inset:0;background:var(--kk-flap);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .75s ease;z-index:4;filter:brightness(1.06)}
-#kk-envelope-intro .kk-seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--kk-ribbon);color:#563d20;font-size:26px;box-shadow:0 3px 12px #0004}
+#kk-envelope-intro .kk-top{position:absolute;inset:0;z-index:4;background:var(--kk-flap);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .75s ease;filter:brightness(1.06)}
+#kk-envelope-intro .kk-address{position:absolute;z-index:6;left:50%;top:72%;transform:translate(-50%,-50%);width:78%;padding:7px 6px;border:1px solid color-mix(in srgb,var(--kk-edge),transparent 20%);border-radius:5px;background:#fff8e8ee;color:#513b27;box-shadow:0 2px 8px #0003;pointer-events:none}
+#kk-envelope-intro .kk-address small{display:block;font:8px Arial,sans-serif;letter-spacing:2px;margin-bottom:3px}
+#kk-envelope-intro .kk-address strong{display:block;font:bold clamp(13px,3.6vw,17px) Georgia,serif;line-height:1.2;overflow-wrap:anywhere}
+#kk-envelope-intro .kk-seal{position:absolute;z-index:7;left:50%;top:51%;transform:translate(-50%,-50%);width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:var(--kk-seal);color:#563d20;font-size:25px;border:2px solid var(--kk-edge);box-shadow:0 3px 12px #0005}
+#kk-envelope-intro.royal .kk-envelope{border-radius:2px;filter:drop-shadow(0 18px 25px #0009)}
+#kk-envelope-intro.royal .kk-back{border:5px double var(--kk-edge);border-radius:2px}
+#kk-envelope-intro.royal .kk-seal{border-radius:8px;transform:translate(-50%,-50%) rotate(45deg)}
+#kk-envelope-intro.royal .kk-seal span{transform:rotate(-45deg)}
+#kk-envelope-intro.fun .kk-envelope{transform:rotate(-1deg)}
+#kk-envelope-intro.fun .kk-seal{border-radius:15px 50% 50%;transform:translate(-50%,-50%) rotate(12deg)}
+#kk-envelope-intro.wonder .kk-back{border:3px solid #eaf8ff;border-radius:18px 18px 7px 7px;box-shadow:inset 0 0 0 4px #ffffff30}
+#kk-envelope-intro.wonder .kk-seal{border:3px solid #fff;border-radius:50%;box-shadow:0 0 18px #dff5ff99}
 #kk-envelope-intro.kk-opened .kk-top{transform:rotateX(180deg)}
-#kk-envelope-intro.kk-opened .kk-paper{transform:translateY(-95px);transition-delay:.25s}
-#kk-envelope-intro .kk-open{border:1px solid var(--kk-ribbon);border-radius:30px;padding:14px 27px;background:var(--kk-ribbon);color:#342719;font:bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #0005}
+#kk-envelope-intro.kk-opened .kk-letter{transform:translateY(-100px);transition-delay:.2s}
+#kk-envelope-intro .kk-open{border:1px solid var(--kk-edge);border-radius:30px;padding:14px 28px;background:var(--kk-seal);color:#342719;font:bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #0005}
 #kk-envelope-intro .kk-open:focus-visible{outline:3px solid white;outline-offset:4px}
-#kk-envelope-intro .kk-music{width:200px;height:200px;border:1px solid #ffffff55;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 8px 24px #0005}
-#kk-envelope-intro iframe{width:200px;height:200px;border:0;display:block}
-#kk-envelope-intro .kk-note{font:11px/1.5 Arial,sans-serif;opacity:.8;max-width:320px}
-#kk-envelope-intro .kk-music-dock{position:fixed;z-index:9998;left:12px;bottom:100px;width:200px;height:200px;border:1px solid #ffffff55;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 8px 24px #0007}
-@media(max-width:480px){#kk-envelope-intro .kk-envelope{height:170px}#kk-envelope-intro .kk-music-dock{left:8px;bottom:105px;transform:scale(.82);transform-origin:bottom left}}
+#kk-envelope-intro .kk-note{font:11px/1.5 Arial,sans-serif;opacity:.78;max-width:320px}
+@media(max-width:480px){#kk-envelope-intro .kk-envelope{height:180px}#kk-envelope-intro.kk-opened .kk-letter{transform:translateY(-86px)}}
 @media(prefers-reduced-motion:reduce){#kk-envelope-intro,#kk-envelope-intro *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
-<script id="kk-envelope-script">
+
+<script id="kk-envelope-v2-script">
 (()=> {
- const params=new URLSearchParams(location.search);
- const intro=document.createElement("section");
- intro.id="kk-envelope-intro"; intro.className="wonder";
- intro.innerHTML='<div class="kk-wrap"><div class="kk-eyebrow">KITAKANIKAH PRESENTS</div><h1>Winter Wonderland</h1><p class="kk-hint">Keajaiban kecil menantimu</p><div class="kk-envelope" aria-hidden="true"><div class="kk-paper">🎄</div><div class="kk-back"></div><div class="kk-left"></div><div class="kk-right"></div><div class="kk-bottom"></div><div class="kk-top"></div><div class="kk-seal">✦</div></div><button type="button" class="kk-open">✉ Buka Amplop</button><div class="kk-music"><iframe title="Pemutar musik Natal YouTube" src="https://www.youtube.com/embed/3CWJNqyub3o?enablejsapi=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="kk-note">Musik akan dicoba diputar saat amplop dibuka. Jika browser membatasi autoplay, tekan Play pada pemutar YouTube.</div></div>';
- document.body.appendChild(intro);
- document.documentElement.style.overflow="hidden";
- const frame=intro.querySelector("iframe");
+ const p=new URLSearchParams(location.search);
+ const recipient=(p.get("untuk")||p.get("nama")||p.get("to")||"Nama Penerima").trim();
+ const family=(p.get("keluarga")||p.get("family")||"").trim();
+ const title=document.title.toLowerCase();
+ const theme=title.includes("fun")?"fun":title.includes("royal")?"royal":title.includes("wonderland")?"wonder":"classic";
+ const titles={classic:"Merry Christmas",fun:"Christmas Fun",royal:"Royal Christmas",wonder:"Winter Wonderland"};
+ const hints={classic:"Sebuah salam hangat khusus untukmu",fun:"Ada keceriaan Natal yang menantimu",royal:"Salam Natal penuh keanggunan",wonder:"Keajaiban Natal menantimu"};
+ const intro=document.createElement("section");intro.id="kk-envelope-intro";intro.className=theme;
+ const safe=(s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ intro.innerHTML='<div class="kk-wrap"><div class="kk-eyebrow">KITAKANIKAH PRESENTS</div><h1>'+titles[theme]+'</h1><p class="kk-hint">'+hints[theme]+'</p><div class="kk-envelope" aria-label="Amplop ucapan Natal"><div class="kk-back"></div><div class="kk-letter"><small>SEPucuk SALAM NATAL</small><strong>🎄</strong></div><div class="kk-left"></div><div class="kk-right"></div><div class="kk-bottom"></div><div class="kk-top"></div><div class="kk-address"><small>UNTUK YANG TERKASIH</small><strong>'+safe(recipient)+(family?'<br>&amp; '+safe(family):'')+'</strong></div><div class="kk-seal"><span>'+(theme==="wonder"?"❄":theme==="fun"?"🎁":theme==="royal"?"✦":"✧")+'</span></div></div><button type="button" class="kk-open">✉ Buka Amplop</button><p class="kk-note">Sentuh tombol untuk membuka kartu ucapan Natal.</p></div>';
+ document.body.appendChild(intro);document.documentElement.style.overflow="hidden";
  let opened=false;
  intro.querySelector(".kk-open").addEventListener("click",()=>{
-  if(opened)return; opened=true;
-  intro.classList.add("kk-opened");
-  try{frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"https://www.youtube.com");}catch(e){}
-  const dock=document.createElement("div");dock.className="kk-music-dock";dock.appendChild(frame);document.body.appendChild(dock);
-  window.setTimeout(()=>{intro.classList.add("kk-opening");document.documentElement.style.overflow="";window.setTimeout(()=>intro.remove(),800);},650);
+  if(opened)return;opened=true;intro.classList.add("kk-opened");
+  window.setTimeout(()=>{intro.classList.add("kk-opening");document.documentElement.style.overflow="";window.setTimeout(()=>intro.remove(),800);},700);
  });
 })();
 </script>
