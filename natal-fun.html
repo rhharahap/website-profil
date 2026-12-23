@@ -291,7 +291,23 @@ const bar=document.createElement("nav");bar.className="kk-catalog-preview-bar";b
   var target=document.getElementById("kk-entry-recipient");
   if(target)target.textContent=recipient+(family?" & "+family:"");
   var overlay=document.getElementById("kk-envelope-entry");
-  if(overlay)document.documentElement.style.overflow="hidden";
+  if(overlay){
+   document.documentElement.style.overflow="hidden";
+   var openButton=overlay.querySelector("[data-kk-open-envelope]");
+   if(openButton){
+    openButton.addEventListener("click",function(){
+     if(overlay.dataset.opening==="1")return;
+     overlay.dataset.opening="1";
+     openButton.disabled=true;
+     overlay.classList.add("opened");
+     window.setTimeout(function(){
+      if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
+      document.documentElement.style.overflow="";
+      document.body.style.overflow="";
+     },1100);
+    },{once:true});
+   }
+  }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initEnvelope,{once:true});
  else initEnvelope();
