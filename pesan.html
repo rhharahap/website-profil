@@ -103,7 +103,8 @@ const categorySelect=document.getElementById("category");
 const designList=document.getElementById("designList");
 let catalog={categories:[],designs:[],music:[]};
 function renderCategories(){
- const selected=categorySelect.value;
+ const requestedCategory=new URLSearchParams(location.search).get("category");
+ const selected=categorySelect.value||requestedCategory||"";
  categorySelect.replaceChildren(new Option("Pilih jenis produk",""));
  catalog.categories.forEach(c=>categorySelect.add(new Option(c.name,c.name)));
  if(catalog.categories.some(c=>c.name===selected))categorySelect.value=selected;
@@ -127,11 +128,16 @@ function renderDesigns(){
   if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=previewHref(item,category);link.target="_blank";link.rel="noopener";link.textContent="Buka demo desain di halaman website ↗";link.setAttribute("aria-label","Buka pratinjau penuh desain "+item.name+" di tab baru");link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
   designList.append(label);
  });
+ const requestedDesign=new URLSearchParams(location.search).get("design");
+ if(requestedDesign){const match=[...designList.querySelectorAll('input[name="design"]')].find(el=>el.value===requestedDesign);if(match)match.checked=true;}
 }
 categorySelect.addEventListener("change",renderDesigns);
 async function loadCatalog(){
  designList.textContent="Memuat katalog desain…";
- try{const response=await fetch("/api/catalog");const data=await response.json();if(!response.ok)throw Error(data.error||"Katalog gagal dimuat.");catalog=data;renderCategories();renderDesigns();renderMusic();}
+ try{const response=await fetch("/api/catalog");const data=await response.json();if(!response.ok)throw Error(data.error||"Katalog gagal dimuat.");catalog=data;renderCategories();
+ const requestedCategory=new URLSearchParams(location.search).get("category");
+ if(requestedCategory&&catalog.categories.some(c=>c.name===requestedCategory))categorySelect.value=requestedCategory;
+ renderDesigns();renderMusic();}
  catch(e){designList.textContent="Katalog belum dapat dimuat. Muat ulang halaman atau hubungi KITAKANIKAH.";}
 }
 loadCatalog();
