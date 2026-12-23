@@ -18,7 +18,16 @@ h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{text-align:center;font-
 label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,textarea{width:100%;border:1px solid #665b48;background:#111;color:#fff;border-radius:8px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
 .designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .design{border:1px solid #5c503b;border-radius:10px;padding:14px;background:#151515;cursor:pointer;display:block}
-.design input{width:auto;margin-right:6px;accent-color:var(--gold)}
+.design input{width:auto;margin:0 6px 0 0;accent-color:var(--gold)}
+.design-preview{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px;line-height:1.3}
+.design-preview.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}
+.design-preview.natal-one{background:radial-gradient(circle,#fff0c8,#c63b42 72%);color:white}
+.design-preview.natal-fun{background:radial-gradient(circle,#f9e8b2,#237449 72%);color:white}
+.design-preview.natal-royal{background:radial-gradient(circle,#fff8df,#b79a5d 72%);color:#51452a}
+.design-preview.natal-wonderland{background:radial-gradient(circle,#dff5ff,#245b83 72%);color:white}
+.design-name{display:block;font-weight:bold;color:var(--ink);font-size:14px}
+.design-desc{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:5px}
+.preview-link{display:inline-block;margin-top:9px;font-size:12px;text-decoration:underline}
 .thumb{height:115px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px}
 .wedding{background:linear-gradient(145deg,#f8efdc,#c5a66c);color:#344638}.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}.christmas{background:linear-gradient(145deg,#173d2d,#9e2936);color:#f9e4aa}.custom{background:linear-gradient(145deg,#333,#80643b);color:#f6dfad}
 .note{font-size:13px;color:var(--muted)}.notice{padding:13px;background:#29251d;border-left:3px solid var(--gold);border-radius:7px;color:#e9dfcc;font-size:13px}
@@ -45,12 +54,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <section class="panel">
 <div class="step">LANGKAH 02</div><h2>Pilih desain</h2>
 <p class="note">Pilih konsep yang tersedia atau minta tim kami merekomendasikan desain yang sesuai.</p>
-<div class="designs">
-<label class="design"><div class="thumb wedding">The Wedding<br>Classic</div><input type="radio" name="design" value="Elegant Classic" required> Elegant Classic</label>
-<label class="design"><div class="thumb aqiqah">Sweet Moment</div><input type="radio" name="design" value="Modern Minimalist"> Modern Minimalist</label>
-<label class="design"><div class="thumb christmas">Festive Greeting</div><input type="radio" name="design" value="Festive Greeting"> Festive Greeting</label>
-<label class="design"><div class="thumb custom">Custom Design</div><input type="radio" name="design" value="Mohon rekomendasi desain"> Mohon rekomendasi</label>
-</div>
+<div id="designList" class="designs" aria-live="polite"><p class="note">Pilih kategori terlebih dahulu untuk melihat desain yang tersedia.</p></div>
 </section>
 <section class="panel">
 <div class="step">LANGKAH 03</div><h2>Informasi pemesan dan materi</h2>
@@ -74,6 +78,41 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 </main>
 <footer>© 2026 KITAKANIKAH · Undangan Digital untuk Momen Istimewa</footer>
 <script>
+const categorySelect=document.getElementById("category");
+const designList=document.getElementById("designList");
+const designCatalog={
+ "Undangan Aqiqah":[
+  {name:"Undangan Tasyakuran Aqiqah",value:"Undangan Tasyakuran Aqiqah",desc:"Desain aqiqah bernuansa hijau alami dan emas.",url:"aqiqah-demo.html",className:"aqiqah",art:"✿ Aqiqah ✿"}
+ ],
+ "Kartu Ucapan Natal":[
+  {name:"Ucapan Natal Istimewa",value:"Ucapan Natal Istimewa",desc:"Nuansa hangat dan elegan dengan hadiah digital.",url:"natal-demo.html",className:"natal-one",art:"🎁 🎄"},
+  {name:"Merry Christmas Fun",value:"Merry Christmas Fun",desc:"Desain ceria dengan Sinterklas, rusa, dan salju.",url:"natal-fun.html",className:"natal-fun",art:"🎅 🦌 ☃️"},
+  {name:"Christmas Royal Elegance",value:"Christmas Royal Elegance",desc:"Nuansa ivory dan emas dengan sentuhan mewah.",url:"natal-royal.html",className:"natal-royal",art:"✨ 🎄"},
+  {name:"Christmas Wonderland",value:"Christmas Wonderland",desc:"Negeri dongeng dengan desa bersalju dan cahaya hangat.",url:"natal-wonderland.html",className:"natal-wonderland",art:"🏘️ ❄️"}
+ ]
+};
+function renderDesigns(){
+ const category=categorySelect.value,items=designCatalog[category]||[];
+ designList.replaceChildren();
+ const intro=document.createElement("p");intro.className="note";intro.style.gridColumn="1/-1";
+ intro.textContent=items.length?"Desain khusus untuk "+category+". Pilih salah satu dan buka contoh untuk melihat tampilannya.":"Belum ada katalog desain khusus untuk kategori ini. Anda dapat meminta tim KITAKANIKAH merekomendasikan desain.";
+ designList.append(intro);
+ const choices=items.length?items:[{name:"Mohon rekomendasi desain",value:"Mohon rekomendasi desain",desc:"Tim KITAKANIKAH akan membantu memilih atau menyiapkan desain yang sesuai.",className:"",art:"✦ Desain khusus ✦"}];
+ choices.forEach((item,index)=>{
+  const label=document.createElement("label");label.className="design";
+  const preview=document.createElement("div");preview.className="design-preview "+(item.className||"");preview.textContent=item.art;
+  const input=document.createElement("input");input.type="radio";input.name="design";input.value=item.value;input.required=true;
+  if(index===0)input.checked=true;
+  const name=document.createElement("span");name.className="design-name";name.textContent=item.name;
+  const desc=document.createElement("span");desc.className="design-desc";desc.textContent=item.desc;
+  label.append(preview,input,name,desc);
+  if(item.url){const link=document.createElement("a");link.className="preview-link";link.href=item.url;link.target="_blank";link.rel="noopener";link.textContent="Lihat contoh desain ↗";link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
+  designList.append(label);
+ });
+}
+categorySelect.addEventListener("change",renderDesigns);
+renderDesigns();
+
 document.getElementById("orderForm").addEventListener("submit",async function(event){
  event.preventDefault();
  const $=id=>document.getElementById(id);
