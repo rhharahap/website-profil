@@ -80,7 +80,7 @@ main{overflow:hidden}.section{padding:82px 22px;text-align:center;position:relat
    if(!second)$(".artist-grid>div:nth-child(2)").forEach(el=>el.style.display="none");
    $("#recipient").textContent="Kepada Yth. "+[v.recipient_name,v.family_name].filter(Boolean).join(" ");
    const date=dateText(v.event_date), time=v.event_time||"";
-   $(".cover-date").forEach(el=>el.textContent=date.toLocaleUpperCase()+" · "+time+" WIB");
+   $(".cover-date").forEach(el=>el.textContent=date.toUpperCase()+" · "+time+" WIB");
    const event=$(".event-list"); if(event){const firstEvent=event.querySelector(".event");if(firstEvent){const ps=firstEvent.querySelectorAll("p");if(ps[0])ps[0].textContent=date+" · "+time+" WIB";if(ps[1])ps[1].textContent=v.venue||"";}const secondEvent=event.querySelectorAll(".event")[1];if(secondEvent)secondEvent.remove();}
    const map=$('a[href*="maps.google"]');if(map&&v.venue)map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(v.venue);
    const intro=$(".section.light .body-copy");if(intro&&v.invitation_text)intro.textContent=v.invitation_text;
