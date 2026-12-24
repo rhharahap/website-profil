@@ -172,7 +172,7 @@ async function loadCatalog(){
 loadCatalog();
 
 const packageTier=document.getElementById("packageTier"),packageSummary=document.getElementById("packageSummary");
-const packageFeatures={basic:"Google Maps · Countdown · Nama tamu otomatis",premium:"Semua fitur Basic · Musik otomatis · Galeri foto dan video · RSVP",exclusive:"Semua fitur Premium · Buku tamu · Amplop digital"};
+const packageFeatures={basic:"Google Maps · Countdown · Nama tamu otomatis · Amplop digital · Informasi rekening / hadiah",premium:"Semua fitur Basic · Musik otomatis · Galeri foto dan video · RSVP",exclusive:"Semua fitur Premium · Buku tamu"};
 function syncPackage(){const tier=packageTier.value;packageSummary.textContent=packageFeatures[tier];}
 const requestedPackage=(new URLSearchParams(location.search).get("paket")||"basic").toLowerCase();
 if(["basic","premium","exclusive"].includes(requestedPackage))packageTier.value=requestedPackage;
