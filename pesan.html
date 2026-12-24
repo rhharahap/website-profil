@@ -52,6 +52,16 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #3
 <option>Undangan Pernikahan</option><option>Undangan Aqiqah</option><option>Undangan Ulang Tahun</option><option>Kartu Ucapan Idul Fitri</option><option>Kartu Ucapan Idul Adha</option><option>Kartu Ucapan Natal</option><option>Kartu Ucapan Tahun Baru</option><option>Kartu Ucapan Lainnya</option>
 </select>
 </section>
+<section class="panel" id="packagePanel">
+<div class="step">LANGKAH 01A</div><h2>Pilih paket undangan</h2>
+<label for="packageTier">Paket dan harga</label>
+<select id="packageTier" required>
+<option value="basic">BASIC — Rp25.000</option>
+<option value="premium">PREMIUM — Rp50.000</option>
+<option value="exclusive">EXCLUSIVE — Rp100.000</option>
+</select>
+<div id="packageSummary" class="notice" aria-live="polite" style="margin-top:12px">Google Maps · Countdown · Nama tamu otomatis</div>
+</section>
 <section class="panel">
 <div class="step">LANGKAH 02</div><h2>Pilih desain</h2>
 <p class="note">Pilih konsep yang tersedia atau minta tim kami merekomendasikan desain yang sesuai.</p>
@@ -161,6 +171,13 @@ async function loadCatalog(){
 }
 loadCatalog();
 
+const packageTier=document.getElementById("packageTier"),packageSummary=document.getElementById("packageSummary");
+const packageFeatures={basic:"Google Maps · Countdown · Nama tamu otomatis",premium:"Semua fitur Basic · Musik otomatis · Galeri foto dan video · RSVP",exclusive:"Semua fitur Premium · Buku tamu · Amplop digital"};
+function syncPackage(){const tier=packageTier.value;packageSummary.textContent=packageFeatures[tier];}
+const requestedPackage=(new URLSearchParams(location.search).get("paket")||"basic").toLowerCase();
+if(["basic","premium","exclusive"].includes(requestedPackage))packageTier.value=requestedPackage;
+packageTier.addEventListener("change",syncPackage);syncPackage();
+
 const giftPanel=document.getElementById("giftDetailsPanel"),giftQrisFile=document.getElementById("giftQrisFile");
 function syncGiftPanel(){giftPanel.hidden=!/natal/i.test(categorySelect.value);}
 categorySelect.addEventListener("change",syncGiftPanel);
@@ -183,7 +200,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
  const button=$("submitOrder"),message=$("formMsg");
  button.disabled=true;button.textContent="MENYIMPAN PESANAN…";message.hidden=false;message.textContent="Sedang menyimpan pesanan Anda.";
  let giftDetails;try{giftDetails=/natal/i.test(val("category"))?collectGiftDetails():{gift_bank_name:"",gift_bank_account_number:"",gift_bank_owner:"",gift_ewallet_name:"",gift_ewallet_number:"",gift_ewallet_owner:"",gift_qris_image_url:"",gift_whatsapp_number:""};}catch(e){message.hidden=false;message.textContent=e.message;button.disabled=false;button.textContent="KIRIM PESANAN";return;}
- const order={...giftDetails,product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),event_time:val("time"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
+ const packageTier=val("packageTier");const packagePrice={basic:25000,premium:50000,exclusive:100000}[packageTier];const order={...giftDetails,package_tier:packageTier,package_price:packagePrice,product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),event_time:val("time"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
  try{
   const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(order)});
   const data=await response.json().catch(()=>({}));
@@ -191,7 +208,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
   const record=data.order||{},ref=record.id||"tercatat";
   const manageLink=record.recipient_management_token?location.origin+"/kelola-penerima.html?token="+encodeURIComponent(record.recipient_management_token):"";
   message.textContent="Pesanan berhasil disimpan. Nomor pesanan: "+ref+". Link pengelolaan penerima akan aktif setelah pesanan disetujui. Anda akan diarahkan ke WhatsApp KITAKANIKAH.";
-  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Desain: "+order.design_name,"Pilihan backsound: "+(order.music_choice_type==="none"?"Tanpa backsound":order.music_choice_type==="catalog"?(catalog.music.find(m=>m.id===order.music_catalog_id)?.title||"Katalog"):"Lagu sendiri"),...(manageLink?["Link pengelolaan penerima (simpan, aktif setelah pesanan disetujui): "+manageLink]:[]),"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
+  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Paket: "+order.package_tier.toUpperCase()+" (Rp"+order.package_price.toLocaleString("id-ID")+")","Desain: "+order.design_name,"Pilihan backsound: "+(order.music_choice_type==="none"?"Tanpa backsound":order.music_choice_type==="catalog"?(catalog.music.find(m=>m.id===order.music_catalog_id)?.title||"Katalog"):"Lagu sendiri"),...(manageLink?["Link pengelolaan penerima (simpan, aktif setelah pesanan disetujui): "+manageLink]:[]),"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
   setTimeout(()=>{window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(text);},700);
  }catch(error){message.textContent=error.message;message.style.borderLeftColor="#b24a3c";button.disabled=false;button.textContent="KIRIM PESANAN";}
 });
