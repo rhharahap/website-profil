@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7efdf">
+<title>Undangan Digital | KITAKANIKAH</title>
+<style>
+:root{--cream:#f7efdf;--paper:#fffaf0;--green:#304b3b;--gold:#b69a61;--ink:#27372d}
+*{box-sizing:border-box}body{margin:0;padding:24px 14px;background:var(--cream);color:var(--ink);font:16px/1.7 Georgia,serif}
+main{max-width:680px;margin:auto}.card{background:var(--paper);border:1px solid #d5c49d;border-radius:18px;padding:clamp(22px,6vw,48px);box-shadow:0 12px 36px #4b3a1a18;text-align:center}
+.brand{font:11px Arial,sans-serif;letter-spacing:4px;color:var(--gold)}h1{font-weight:normal;color:var(--green);font-size:clamp(28px,6vw,42px);line-height:1.2;margin:14px 0}
+.small{font:12px Arial,sans-serif;letter-spacing:1px;color:#777;margin-top:28px}
+.recipient{font-size:24px;color:var(--green);margin:8px 0 22px;overflow-wrap:anywhere}
+.copy{white-space:pre-wrap;text-align:left;margin:26px 0;padding:22px 0;border-top:1px solid #e5dcc8;border-bottom:1px solid #e5dcc8}
+.meta{color:#6e735f;font:14px/1.8 Arial,sans-serif}
+.editor{margin:22px auto 0;padding-top:18px;border-top:1px dashed #d5c49d;text-align:left}
+label{display:block;font:13px Arial,sans-serif;margin-bottom:7px}input{width:100%;padding:12px;border:1px solid #cfc3a7;border-radius:8px;font:16px Arial,sans-serif}
+button{width:100%;margin-top:10px;padding:13px;background:var(--green);color:white;border:0;border-radius:8px;font-weight:bold}
+#message{font:13px Arial,sans-serif;color:#53654f;margin-top:10px}.error{color:#a43b32!important}
+footer{text-align:center;color:#777;font:11px Arial,sans-serif;margin:18px}
+</style>
+</head>
+<body><main><article class="card">
+<div class="brand">KITAKANIKAH</div><h1 id="title">Undangan Istimewa</h1>
+<div class="small">KEPADA YANG TERHORMAT</div><div class="recipient" id="recipient">Memuat nama penerima…</div>
+<div class="meta" id="meta"></div><div id="musicBox" hidden style="margin:18px 0"><p id="musicLabel" class="meta"></p><audio id="invitationMusic" controls preload="none" style="width:100%"></audio></div><div class="copy" id="copy"></div>
+<div class="editor" id="editor" hidden>
+<label for="recipientInput">Personalisasi nama penerima</label>
+<input id="recipientInput" maxlength="160" placeholder="Nama penerima">
+<button id="save">SIMPAN NAMA PENERIMA</button><div id="message" aria-live="polite"></div>
+</div>
+</article><footer>Undangan digital · KITAKANIKAH</footer></main>
+<script>
+(async()=>{
+const token=new URLSearchParams(location.search).get("token");
+const $=id=>document.getElementById(id);
+function fail(t){$("title").textContent="Undangan belum tersedia";$("recipient").textContent="";$("copy").textContent=t;$("meta").textContent="Pastikan tautan yang Anda terima benar dan undangan telah disetujui.";}
+if(!token||!/^[0-9a-f-]{36}$/i.test(token)){fail("Tautan undangan tidak valid.");return;}
+try{
+ const r=await fetch("/api/public/invitations/"+encodeURIComponent(token));const d=await r.json();
+ if(!r.ok||!d.invitation)throw Error(d.error||"Undangan belum diterbitkan.");
+ const i=d.invitation;
+ const safeTemplates=new Set(["aqiqah-demo.html","natal-demo.html","natal-fun.html","natal-royal.html","natal-wonderland.html","service-design.html"]);
+ const target=typeof i.design_preview_url==="string"?i.design_preview_url.trim():"";
+ let safeTarget=null;try{const parsed=new URL(target,location.origin);const file=parsed.pathname.split("/").pop();if(parsed.origin===location.origin&&safeTemplates.has(file)&&!parsed.pathname.includes("..")&&parsed.pathname.split("/").length===2)safeTarget=parsed.pathname.slice(1)+parsed.search;}catch{}
+ if(safeTarget){location.replace(safeTarget+(safeTarget.includes("?")?"&":"?")+"token="+encodeURIComponent(token));return;}
+ $("title").textContent=i.event_title||i.product_type||"Undangan Istimewa";
+ $("recipient").textContent=[i.recipient_name,i.family_name].filter(Boolean).join(" ")||"Nama Penerima";
+ $("copy").textContent=i.invitation_text||"";
+ $("meta").textContent=[i.event_date,i.venue].filter(Boolean).join(" · ");
+ if(typeof i.music_url==="string"&&/^https:\/\//i.test(i.music_url)){const player=$("invitationMusic");player.src=i.music_url;player.load();$("musicLabel").textContent="Musik undangan: "+(i.music_title||"Backsound");$("musicBox").hidden=false;}
+ $("editor").hidden=true;
+ $("save").onclick=async()=>{const name=$("recipientInput").value.trim();$("message").classList.remove("error");if(!name){$("message").textContent="Nama penerima wajib diisi."; $("message").classList.add("error");return;}$("save").disabled=true;$("message").textContent="Menyimpan…";try{const r=await fetch("/api/public/invitations/"+encodeURIComponent(token)+"/recipient",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({recipient_name:name})});const result=await r.json();if(!r.ok)throw Error(result.error||"Nama belum dapat disimpan.");$("recipient").textContent=name;$("message").textContent="Nama penerima berhasil diperbarui.";}catch(e){$("message").textContent=e.message;$("message").classList.add("error");}finally{$("save").disabled=false;}};
+}catch(e){fail(e.message);}
+})();
+</script></body></html>

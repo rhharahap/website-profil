@@ -8,7 +8,7 @@
 <style>
 :root{--red:#b52d36;--green:#17452f;--gold:#f4d27a;--cream:#fff8e9}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at top,#286344,#102d20 65%,#0b2118);min-height:100vh}
+body{margin:0;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at top,#286344,#102d20 65%,#0b2118);min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;z-index:5;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#d84a4a,#f4d27a,#4ca66b,#d84a4a);box-shadow:0 0 16px #f4d27a99;pointer-events:none}.snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4;aria-hidden:true}.snowflake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);filter:drop-shadow(0 0 5px #d9f3ff);animation:snow-fall var(--d) linear var(--delay) infinite}.snowflake:nth-child(3n){border-radius:2px;transform:rotate(45deg)}@keyframes snow-fall{0%{transform:translate3d(0,-15px,0) rotate(0deg)}50%{transform:translate3d(var(--drift),52vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.55),110vh,0) rotate(360deg)}}.lights{height:18px;position:relative;margin:-1px 6% 0;border-top:2px solid #d9c58b;background:radial-gradient(circle at 5% 8px,#ff6666 0 4px,transparent 5px),radial-gradient(circle at 18% 8px,#ffe58b 0 4px,transparent 5px),radial-gradient(circle at 31% 8px,#77e6a0 0 4px,transparent 5px),radial-gradient(circle at 44% 8px,#ff6666 0 4px,transparent 5px),radial-gradient(circle at 57% 8px,#ffe58b 0 4px,transparent 5px),radial-gradient(circle at 70% 8px,#77e6a0 0 4px,transparent 5px),radial-gradient(circle at 83% 8px,#ff6666 0 4px,transparent 5px),radial-gradient(circle at 96% 8px,#ffe58b 0 4px,transparent 5px);filter:drop-shadow(0 0 5px #f4d27a);animation:twinkle 2.4s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.65;filter:drop-shadow(0 0 3px #f4d27a)}to{opacity:1;filter:drop-shadow(0 0 10px #fff0a8)}}.hero h1{text-shadow:0 0 18px #f4d27a55}.card{position:relative}.card:after{content:"✦";position:absolute;top:12px;right:15px;color:#fff5c6;font-size:18px;text-shadow:0 0 10px #fff;opacity:0;transition:opacity .25s;pointer-events:none}.card:hover:after{opacity:1}
 header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff24}
 .logo{font-weight:800;letter-spacing:2px;color:var(--gold)}
 .back{color:#fff;text-decoration:none;font-size:13px}
@@ -30,16 +30,18 @@ h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,58px);font-weight:normal;m
 .info p{font-size:14px;color:#586456;line-height:1.6;margin:0 0 18px}
 .btn{margin-top:auto;text-align:center;padding:12px 16px;background:var(--red);color:white;border-radius:9px;font-weight:bold;font-size:13px}
 .fun .btn{background:var(--green)}
-.note{text-align:center;color:#e5e9df;font-size:12px;margin-top:30px}
+.order-cta{margin:34px auto 0;max-width:560px;text-align:center;padding:25px 20px;border:1px solid var(--gold);border-radius:16px;background:#0b2118aa}.order-cta h2{font:normal 27px Georgia,serif;color:var(--gold);margin:0 0 8px}.order-cta p{color:#e5e9df;font-size:14px;line-height:1.6;margin:0 0 16px}.order-button{display:inline-block;padding:13px 22px;border-radius:9px;background:var(--gold);color:#173322;font-weight:bold;text-decoration:none;font-size:13px}.note{text-align:center;color:#e5e9df;font-size:12px;margin-top:30px}
 footer{text-align:center;padding:24px;color:#d7dfd5;font-size:12px;border-top:1px solid #ffffff24}
-@media(max-width:520px){header{padding:15px 5%}main{padding-top:38px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:15px 5%}main{padding-top:38px}.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.snowflake,.lights{animation:none!important}.snowfall{display:none}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
+<div class="snowfall" aria-hidden="true"></div>
 <header>
   <div class="logo">KITAKANIKAH</div>
   <a class="back" href="index.html">← Kembali ke Beranda</a>
 </header>
+<div class="lights" aria-hidden="true"></div>
 <main>
   <section class="hero">
     <div class="eyebrow">MERRY & BRIGHT</div>
@@ -47,41 +49,37 @@ footer{text-align:center;padding:24px;color:#d7dfd5;font-size:12px;border-top:1p
     <p>Pilih kartu ucapan Natal favoritmu. Setiap desain menghadirkan cara berbeda untuk berbagi sukacita, kehangatan, dan kasih di hari Natal.</p>
   </section>
   <section class="grid">
-    <a class="card" href="natal-demo.html">
-      <div class="art"><div class="emoji">🎁🎄</div><small>WARM & ELEGANT CHRISTMAS</small></div>
-      <div class="info">
-        <h2>Ucapan Natal Istimewa</h2>
-        <p>Kartu ucapan Natal dengan nuansa hangat, elegan, dan hadiah digital untuk orang-orang tercinta.</p>
-        <span class="btn">BUKA KARTU UCAPAN</span>
-      </div>
-    </a>
-    <a class="card" href="natal-fun.html">
+<a class="card" href="natal-fun.html?catalog_preview=1&amp;design=Merry%20Christmas%20Fun">
       <div class="art fun"><div class="emoji">🎅🦌☃️</div><small>LET'S HAVE CHRISTMAS FUN</small></div>
       <div class="info">
         <h2>Merry Christmas Fun</h2>
         <p>Ucapan Natal ceria dengan Sinterklas, rusa, manusia salju, efek salju, dan pilihan kado interaktif.</p>
-        <span class="btn">BUKA CHRISTMAS FUN</span>
+        <span class="btn">PILIH DESAIN &amp; PESAN</span>
       </div>
     </a>
-    <a class="card" href="natal-royal.html">
+    <a class="card" href="natal-royal.html?catalog_preview=1&amp;design=Christmas%20Royal%20Elegance">
       <div class="art royal"><div class="emoji">✨🎄</div><small>CHRISTMAS ROYAL ELEGANCE</small></div>
       <div class="info">
         <h2>Christmas Royal Elegance</h2>
         <p>Kartu Natal bernuansa ivory dan emas dengan sentuhan mewah, animasi salju, hadiah virtual, serta Christmas Gift Corner.</p>
-        <span class="btn">BUKA KARTU UCAPAN</span>
+        <span class="btn">PILIH DESAIN &amp; PESAN</span>
       </div>
     </a>
-    <a class="card" href="natal-wonderland.html">
+    <a class="card" href="natal-wonderland.html?catalog_preview=1&amp;design=Christmas%20Wonderland">
       <div class="art" style="background:radial-gradient(circle,#dff5ff,#245b83 72%)"><div class="emoji">🏘️❄️✨</div><small>CHRISTMAS WONDERLAND</small></div>
       <div class="info">
         <h2>Christmas Wonderland</h2>
         <p>Kartu Natal bernuansa negeri dongeng dengan desa bersalju, cahaya hangat, pesan personal, hadiah virtual, dan Christmas Gift Corner.</p>
-        <span class="btn">MASUK KE WONDERLAND</span>
+        <span class="btn">PILIH DESAIN &amp; PESAN</span>
       </div>
     </a>
   </section>
+  <section class="order-cta"><h2>Sudah menemukan kartu favorit?</h2><p>Pilih desain untuk melihat pratinjau, lalu kirim detail ucapan Natal Anda melalui formulir pemesanan KITAKANIKAH.</p><a class="order-button" href="pesan.html?category=Kartu%20Ucapan%20Natal">PESAN KARTU NATAL</a></section>
   <p class="note">✨ Pilih salah satu kartu untuk melihat pengalaman ucapan Natal. ✨</p>
 </main>
 <footer>© 2026 KITAKANIKAH · Berbagi kebahagiaan di setiap momen.</footer>
+<script>
+(()=>{const layer=document.querySelector(".snowfall");if(!layer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const count=window.innerWidth<600?24:42;for(let i=0;i<count;i++){const flake=document.createElement("i");flake.className="snowflake";flake.style.setProperty("--x",`${Math.random()*100}%`);flake.style.setProperty("--s",`${2+Math.random()*4}px`);flake.style.setProperty("--o",`${.35+Math.random()*.6}`);flake.style.setProperty("--d",`${9+Math.random()*13}s`);flake.style.setProperty("--delay",`${-Math.random()*20}s`);flake.style.setProperty("--drift",`${-35+Math.random()*70}px`);layer.appendChild(flake)}})();
+</script>
 </body>
 </html>

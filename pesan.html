@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Pemesanan Undangan | KITAKANIKAH</title>
+<style>
+:root{--gold:#d6b875;--bg:#101010;--panel:#1d1d1d;--muted:#b5b0a5;--ink:#f5f0e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Arial,sans-serif}
+header{padding:18px 6%;border-bottom:1px solid #39332a;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{color:var(--gold);font-weight:bold;letter-spacing:2px}a{color:var(--gold);text-decoration:none}
+main{max-width:850px;margin:auto;padding:34px 16px 70px}.eyebrow{text-align:center;color:var(--gold);letter-spacing:3px;font-size:11px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{text-align:center;font-size:clamp(32px,6vw,48px);margin:8px 0} .lead{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 28px}
+.panel{background:var(--panel);border:1px solid #55482f;border-radius:14px;padding:22px;margin:18px 0}
+.step{color:var(--gold);font-size:11px;letter-spacing:2px}h2{font-size:24px;margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:13px;color:#e8dfcd;margin:10px 0 6px}input,select,textarea{width:100%;border:1px solid #665b48;background:#111;color:#fff;border-radius:8px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.design{position:relative;border:1px solid #5c503b;border-radius:13px;padding:13px;background:linear-gradient(160deg,#1b1a17,#121212);cursor:pointer;display:block;transition:border-color .18s,box-shadow .18s,transform .18s;overflow:hidden}.design:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 2px #d6b87533,0 10px 28px #0008;transform:translateY(-2px)}.design:has(input:checked)::after{content:"✓ DESAIN DIPILIH";position:absolute;top:20px;right:20px;padding:6px 9px;border-radius:20px;background:#d6b875;color:#17130c;font: bold 10px Arial,sans-serif;letter-spacing:.5px;z-index:2}
+.design input{width:auto;margin:0 6px 0 0;accent-color:var(--gold)}
+.design-preview{height:220px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px;line-height:1.3}
+.preview-frame-wrap{height:220px;overflow:hidden;position:relative;border-radius:9px;margin-bottom:12px;background:linear-gradient(135deg,#f5f0e6,#d8c9a9);display:flex;justify-content:center;align-items:flex-start;box-shadow:inset 0 0 0 1px #0002}.preview-frame{width:390px;height:700px;flex:0 0 390px;border:0;transform:scale(.56);transform-origin:top center;pointer-events:none;background:#fff}.preview-frame-wrap::after{content:"PRATINJAU DESAIN";position:absolute;left:8px;bottom:8px;padding:4px 7px;border-radius:4px;background:#17130ccc;color:#fff;font:9px Arial,sans-serif;letter-spacing:1px;pointer-events:none}
+.design-preview.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}
+.design-preview.natal-one{background:radial-gradient(circle,#fff0c8,#c63b42 72%);color:white}
+.design-preview.natal-fun{background:radial-gradient(circle,#f9e8b2,#237449 72%);color:white}
+.design-preview.natal-royal{background:radial-gradient(circle,#fff8df,#b79a5d 72%);color:#51452a}
+.design-preview.natal-wonderland{background:radial-gradient(circle,#dff5ff,#245b83 72%);color:white}
+.design-name{display:block;font-weight:bold;color:var(--ink);font-size:14px}
+.design-desc{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:5px}
+.preview-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:9px 12px;border:1px solid var(--gold);border-radius:7px;background:#262117;color:var(--gold);font-size:12px;font-weight:bold;text-decoration:none;width:100%;min-height:38px}.preview-link:hover{background:#3a3020}
+.thumb{height:220px;border-radius:7px;display:grid;place-items:center;text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;padding:8px}
+.wedding{background:linear-gradient(145deg,#f8efdc,#c5a66c);color:#344638}.aqiqah{background:linear-gradient(145deg,#f7f2e6,#b6c8a7);color:#36513e}.christmas{background:linear-gradient(145deg,#173d2d,#9e2936);color:#f9e4aa}.custom{background:linear-gradient(145deg,#333,#80643b);color:#f6dfad}
+.note{font-size:13px;color:var(--muted)}.notice{padding:13px;background:#29251d;border-left:3px solid var(--gold);border-radius:7px;color:#e9dfcc;font-size:13px}
+button{width:100%;border:0;border-radius:8px;background:var(--gold);color:#17130c;padding:15px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:16px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #39332a;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:17px}.designs{grid-template-columns:1fr}.preview-frame-wrap{height:245px}.preview-frame{transform:scale(.62)}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">KITAKANIKAH</a><a href="index.html">Kembali ke beranda</a></header>
+<main>
+<div class="eyebrow">FORMULIR PEMESANAN</div>
+<h1>Wujudkan Undangan Istimewa</h1>
+<p class="lead">Pilih jenis undangan, tentukan desain, lalu kirimkan materi yang ingin dimasukkan. Tim KITAKANIKAH akan menyiapkan pratinjau untuk Anda setujui.</p>
+<form id="orderForm">
+<section class="panel">
+<div class="step">LANGKAH 01</div><h2>Pilih jenis produk</h2>
+<label for="category">Jenis undangan atau kartu ucapan</label>
+<select id="category" required>
+<option value="">Pilih jenis produk</option>
+<option>Undangan Pernikahan</option><option>Undangan Aqiqah</option><option>Undangan Ulang Tahun</option><option>Kartu Ucapan Idul Fitri</option><option>Kartu Ucapan Idul Adha</option><option>Kartu Ucapan Natal</option><option>Kartu Ucapan Tahun Baru</option><option>Kartu Ucapan Lainnya</option>
+</select>
+</section>
+<section class="panel" id="packagePanel">
+<div class="step">LANGKAH 01A</div><h2>Pilih paket undangan</h2>
+<label for="packageTier">Paket dan harga</label>
+<select id="packageTier" required>
+<option value="basic">BASIC — Rp25.000</option>
+<option value="premium">PREMIUM — Rp50.000</option>
+<option value="exclusive">EXCLUSIVE — Rp100.000</option>
+</select>
+<div id="packageSummary" class="notice" aria-live="polite" style="margin-top:12px">Google Maps · Countdown · Nama tamu otomatis</div>
+</section>
+<section class="panel">
+<div class="step">LANGKAH 02</div><h2>Pilih desain</h2>
+<p class="note">Pilih konsep yang tersedia atau minta tim kami merekomendasikan desain yang sesuai.</p>
+<div id="designList" class="designs" aria-live="polite"><p class="note">Pilih kategori terlebih dahulu untuk melihat desain yang tersedia.</p></div>
+</section>
+<section class="panel">
+<div class="step">LANGKAH 02A</div><h2>Pilih backsound (opsional)</h2>
+<label for="musicChoice">Pilihan musik</label>
+<select id="musicChoice"><option value="none">Tanpa backsound</option><option value="catalog">Pilih dari katalog KITAKANIKAH</option><option value="custom">Saya punya lagu / tautan sendiri</option></select>
+<div id="catalogMusicBox" hidden>
+<label for="musicCatalog">Pilih musik katalog</label><select id="musicCatalog"><option value="">Pilih musik</option></select>
+<p id="musicPreviewHint" class="note">Pilih lagu untuk melihat pratinjau.</p>
+<button type="button" id="musicPreview" hidden>Dengarkan contoh</button>
+<audio id="musicAudioPreview" controls preload="none" hidden></audio>
+</div>
+<div id="customMusicBox" hidden>
+<label for="customMusicUrl">Tautan lagu (HTTPS)</label><input id="customMusicUrl" type="url" maxlength="500" placeholder="https://…">
+<p class="note">Tautan YouTube/Spotify tidak otomatis dapat dipakai sebagai backsound. Tim kami akan memeriksa tautan dan meminta file audio yang dapat digunakan secara sah bila diperlukan.</p>
+</div>
+<label id="musicRightsWrap" hidden style="display:flex;gap:10px;align-items:flex-start"><input id="musicRights" type="checkbox" style="width:auto;margin-top:4px"> Saya memiliki izin/hak penggunaan lagu ini atau lagu tersebut bebas digunakan, dan mengizinkan KITAKANIKAH memasangnya pada undangan saya.</label>
+<p class="note">Musik tidak diputar otomatis. Penerima harus menekan tombol putar pada undangan.</p>
+</section>
+<section class="panel">
+<div class="step">LANGKAH 03</div><h2>Informasi pemesan dan materi</h2>
+<div class="grid">
+<div><label for="customer">Nama pemesan *</label><input id="customer" required maxlength="100" placeholder="Nama Anda"></div>
+<div><label for="phone">Nomor WhatsApp *</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>
+<div><label for="title">Nama / judul acara</label><input id="title" maxlength="140" placeholder="Contoh: Pernikahan Andi & Sari"></div>
+<div><label for="date">Tanggal acara</label><input id="date" type="date"></div>
+<div><label for="time">Jam acara</label><input id="time" type="time" aria-describedby="timeHint"><span id="timeHint" class="note">Opsional. Gunakan waktu setempat acara.</span></div>
+</div>
+<label for="venue">Lokasi atau alamat acara</label><input id="venue" maxlength="250" placeholder="Alamat atau tautan Google Maps">
+<label for="details">Isi dan keterangan yang ingin dimasukkan *</label><textarea id="details" required maxlength="5000" placeholder="Tuliskan nama lengkap, susunan acara, waktu, doa, pesan, alamat, kontak, dan keterangan lain yang perlu dicantumkan."></textarea>
+
+<div id="giftDetailsPanel" hidden style="margin-top:18px;padding:16px;border:1px solid #8a744d;border-radius:10px;background:#171611">
+<h3 style="margin:0 0 6px;color:var(--gold)">Informasi Hadiah (opsional)</h3>
+<p class="note">Isi informasi rekening, dompet digital, QRIS, atau WhatsApp milik Anda sebagai pemilik kartu. Data ini akan ditampilkan kepada penerima undangan. Anda boleh mengisi satu atau beberapa metode sekaligus.</p>
+<div class="grid">
+<div><label for="giftBankName">Nama bank</label><input id="giftBankName" maxlength="80" placeholder="Contoh: BCA / BRI"></div>
+<div><label for="giftBankNumber">Nomor rekening</label><input id="giftBankNumber" maxlength="80" inputmode="numeric" placeholder="Nomor rekening"></div>
+</div>
+<label for="giftBankOwner">Nama pemilik rekening</label><input id="giftBankOwner" maxlength="120" placeholder="Nama sesuai rekening">
+<div class="grid">
+<div><label for="giftWalletName">Layanan dompet digital</label><input id="giftWalletName" maxlength="80" placeholder="DANA / GoPay / OVO"></div>
+<div><label for="giftWalletNumber">Nomor dompet digital</label><input id="giftWalletNumber" maxlength="80" inputmode="tel" placeholder="Nomor akun"></div>
+</div>
+<label for="giftWalletOwner">Nama pemilik dompet digital</label><input id="giftWalletOwner" maxlength="120" placeholder="Nama pemilik akun">
+<label for="giftQrisFile">Gambar QRIS (PNG, JPG, atau WebP; maksimal 2,5 MB)</label><input id="giftQrisFile" type="file" accept="image/png,image/jpeg,image/webp">
+<p id="giftQrisStatus" class="note">Unggah gambar QRIS jika ingin menampilkan pembayaran melalui QRIS.</p>
+<label for="giftWhatsApp">WhatsApp konfirmasi hadiah (opsional)</label><input id="giftWhatsApp" maxlength="24" inputmode="tel" placeholder="628xxxxxxxxxx">
+</div>
+<label for="notes">Catatan tambahan</label><textarea id="notes" maxlength="2000" placeholder="Warna pilihan, gaya bahasa, permintaan khusus, dan sebagainya."></textarea>
+<div class="notice">Pesanan akan disimpan terlebih dahulu. Jika ada foto, logo, atau dokumen pendukung, lampirkan melalui WhatsApp setelah pengiriman. Tim KITAKANIKAH akan mengirimkan pratinjau untuk persetujuan Anda.</div>
+<label for="website" style="position:absolute;left:-10000px" aria-hidden="true">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-10000px" aria-hidden="true">
+</section>
+<section class="panel">
+<div class="step">LANGKAH 04</div><h2>Kirim untuk diproses</h2>
+<p class="note">Pesanan disimpan dengan status menunggu pemeriksaan. Tautan undangan hanya diterbitkan setelah isi disetujui dan diterbitkan oleh KITAKANIKAH.</p>
+<div id="formMsg" class="notice" role="status" hidden></div>
+<button id="submitOrder" type="submit">KIRIM PESANAN</button>
+</section>
+</form>
+</main>
+<footer>© 2026 KITAKANIKAH · Undangan Digital untuk Momen Istimewa</footer>
+<script>
+const categorySelect=document.getElementById("category");
+const designList=document.getElementById("designList");
+let catalog={categories:[],designs:[],music:[]};
+function renderCategories(){
+ const requestedCategory=new URLSearchParams(location.search).get("category");
+ const selected=categorySelect.value||requestedCategory||"";
+ categorySelect.replaceChildren(new Option("Pilih jenis produk",""));
+ catalog.categories.forEach(c=>categorySelect.add(new Option(c.name,c.name)));
+ if(catalog.categories.some(c=>c.name===selected))categorySelect.value=selected;
+}
+function previewHref(item,category){const url=new URL(item.preview_url,location.href);const n=(category?.name||"").toLowerCase();if(n.includes("natal")){url.searchParams.set("catalog_preview","1");url.searchParams.set("design",item.name);}if(url.pathname.endsWith("/service-design.html")){if(!url.searchParams.has("theme"))url.searchParams.set("theme",n.includes("pernikahan")?"wedding":n.includes("ulang tahun")?"birthday":n.includes("idul fitri")?"fitri":n.includes("idul adha")?"adha":n.includes("tahun baru")?"newyear":"other");}return url.href;}
+function renderDesigns(){
+ if(typeof syncGiftPanel==="function")syncGiftPanel();
+ const category=catalog.categories.find(c=>c.name===categorySelect.value);
+ const items=category?catalog.designs.filter(d=>d.category_id===category.id):[];
+ designList.replaceChildren();
+ if(!category){const p=document.createElement("p");p.className="note";p.textContent="Pilih kategori terlebih dahulu untuk melihat katalog desain.";designList.append(p);return;}
+ if(!items.length){const p=document.createElement("p");p.className="notice";p.style.gridColumn="1/-1";p.textContent="Belum ada desain aktif untuk kategori ini. Silakan hubungi KITAKANIKAH untuk meminta penambahan desain.";designList.append(p);return;}
+ items.forEach(item=>{
+  const label=document.createElement("label");label.className="design";
+  if(item.thumbnail_url){const img=document.createElement("img");img.src=item.thumbnail_url;img.alt=item.name;img.loading="lazy";img.style.cssText="width:100%;height:145px;object-fit:cover;border-radius:7px;margin-bottom:10px";label.append(img);}
+  else if(item.preview_url){const wrap=document.createElement("div");wrap.className="preview-frame-wrap";const frame=document.createElement("iframe");frame.className="preview-frame";frame.src=previewHref(item,category);frame.title="Pratinjau "+item.name;frame.loading="lazy";frame.setAttribute("sandbox","allow-scripts");wrap.append(frame);label.append(wrap);}
+  else{const preview=document.createElement("div");preview.className="design-preview";preview.textContent=item.name;label.append(preview);}
+  const input=document.createElement("input");input.type="radio";input.name="design";input.value=item.name;input.required=true;
+  const name=document.createElement("span");name.className="design-name";name.textContent=item.name;
+  const desc=document.createElement("span");desc.className="design-desc";desc.textContent=item.description||"Desain KITAKANIKAH";
+  label.append(input,name,desc);
+  if(item.preview_url){const link=document.createElement("a");link.className="preview-link";link.href=previewHref(item,category);link.target="_blank";link.rel="noopener";link.textContent="Buka demo desain di halaman website ↗";link.setAttribute("aria-label","Buka pratinjau penuh desain "+item.name+" di tab baru");link.addEventListener("click",e=>e.stopPropagation());label.append(link);}
+  designList.append(label);
+ });
+ const requestedDesign=new URLSearchParams(location.search).get("design");
+ if(requestedDesign){const match=[...designList.querySelectorAll('input[name="design"]')].find(el=>el.value===requestedDesign);if(match)match.checked=true;}
+}
+categorySelect.addEventListener("change",renderDesigns);
+async function loadCatalog(){
+ designList.textContent="Memuat katalog desain…";
+ try{const response=await fetch("/api/catalog");const data=await response.json();if(!response.ok)throw Error(data.error||"Katalog gagal dimuat.");catalog=data;renderCategories();
+ const requestedCategory=new URLSearchParams(location.search).get("category");
+ if(requestedCategory&&catalog.categories.some(c=>c.name===requestedCategory))categorySelect.value=requestedCategory;
+ renderDesigns();renderMusic();}
+ catch(e){designList.textContent="Katalog belum dapat dimuat. Muat ulang halaman atau hubungi KITAKANIKAH.";}
+}
+loadCatalog();
+
+const packageTier=document.getElementById("packageTier"),packageSummary=document.getElementById("packageSummary");
+const packageFeatures={basic:"Google Maps · Countdown · Nama tamu otomatis · Amplop digital · Informasi rekening / hadiah",premium:"Semua fitur Basic · Musik otomatis · Galeri foto dan video · RSVP",exclusive:"Semua fitur Premium · Buku tamu"};
+function syncPackage(){const tier=packageTier.value;packageSummary.textContent=packageFeatures[tier];}
+const requestedPackage=(new URLSearchParams(location.search).get("paket")||"basic").toLowerCase();
+if(["basic","premium","exclusive"].includes(requestedPackage))packageTier.value=requestedPackage;
+packageTier.addEventListener("change",syncPackage);syncPackage();
+
+const giftPanel=document.getElementById("giftDetailsPanel"),giftQrisFile=document.getElementById("giftQrisFile");
+function syncGiftPanel(){giftPanel.hidden=!/natal/i.test(categorySelect.value);}
+categorySelect.addEventListener("change",syncGiftPanel);
+let giftQrisData="";
+giftQrisFile.addEventListener("change",()=>{const file=giftQrisFile.files&&giftQrisFile.files[0];giftQrisData="";document.getElementById("giftQrisStatus").textContent="";if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type)){giftQrisFile.value="";document.getElementById("giftQrisStatus").textContent="Format QRIS harus PNG, JPG, atau WebP.";return;}if(file.size>2500000){giftQrisFile.value="";document.getElementById("giftQrisStatus").textContent="Ukuran QRIS maksimal 2,5 MB.";return;}const reader=new FileReader();reader.onload=()=>{giftQrisData=String(reader.result||"");document.getElementById("giftQrisStatus").textContent="QRIS siap disertakan dalam pesanan.";};reader.onerror=()=>{giftQrisFile.value="";document.getElementById("giftQrisStatus").textContent="Gambar QRIS gagal dibaca. Silakan pilih ulang.";};reader.readAsDataURL(file);});
+function giftValue(id){return document.getElementById(id).value.trim();}
+function collectGiftDetails(){const bank=[giftValue("giftBankName"),giftValue("giftBankNumber"),giftValue("giftBankOwner")],wallet=[giftValue("giftWalletName"),giftValue("giftWalletNumber"),giftValue("giftWalletOwner")];if(bank.some(Boolean)&&!bank.every(Boolean))throw Error("Untuk transfer bank, lengkapi nama bank, nomor rekening, dan nama pemilik rekening.");if(wallet.some(Boolean)&&!wallet.every(Boolean))throw Error("Untuk dompet digital, lengkapi layanan, nomor akun, dan nama pemilik akun.");if(giftQrisFile.files&&giftQrisFile.files.length&&!giftQrisData)throw Error("Tunggu hingga gambar QRIS selesai dibaca, lalu kirim pesanan kembali.");const whatsapp=giftValue("giftWhatsApp");if(whatsapp&&!/^[0-9+() .-]{8,24}$/.test(whatsapp))throw Error("Nomor WhatsApp konfirmasi hadiah tidak valid.");return {gift_bank_name:bank[0],gift_bank_account_number:bank[1],gift_bank_owner:bank[2],gift_ewallet_name:wallet[0],gift_ewallet_number:wallet[1],gift_ewallet_owner:wallet[2],gift_qris_image_url:giftQrisData,gift_whatsapp_number:whatsapp};}
+const musicChoice=document.getElementById("musicChoice"),musicCatalog=document.getElementById("musicCatalog"),catalogMusicBox=document.getElementById("catalogMusicBox"),customMusicBox=document.getElementById("customMusicBox"),musicRightsWrap=document.getElementById("musicRightsWrap"),musicPreview=document.getElementById("musicPreview"),musicAudioPreview=document.getElementById("musicAudioPreview");
+function renderMusic(){musicCatalog.replaceChildren(new Option("Pilih musik",""));(catalog.music||[]).forEach(m=>musicCatalog.add(new Option(m.title,m.id)));syncMusicFields();}
+function syncMusicFields(){const v=musicChoice.value;catalogMusicBox.hidden=v!=="catalog";customMusicBox.hidden=v!=="custom";musicRightsWrap.hidden=v==="none";musicRightsWrap.style.display=v==="none"?"none":"flex";musicPreview.hidden=true;musicAudioPreview.hidden=true;}
+musicChoice.addEventListener("change",syncMusicFields);
+musicCatalog.addEventListener("change",()=>{const m=(catalog.music||[]).find(x=>x.id===musicCatalog.value);musicPreview.hidden=!m||m.preview_kind!=="synth";musicAudioPreview.hidden=!m||m.preview_kind!=="audio";if(m?.preview_kind==="audio"&&m.preview_audio_url){musicAudioPreview.src=m.preview_audio_url;musicAudioPreview.load();}else{musicAudioPreview.removeAttribute("src");}document.getElementById("musicPreviewHint").textContent=m?.description||"Pratinjau musik."});
+musicPreview.addEventListener("click",()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error();const track=(catalog.music||[]).find(x=>x.id===musicCatalog.value);const melodies={"Jingle Bells (instrumental demo)":[659.25,659.25,659.25,659.25,659.25,659.25,659.25,783.99,523.25,587.33,659.25],"Romantic Piano (demo)":[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,523.25,440,349.23],"Soft Celebration (demo)":[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99]};const notes=melodies[track?.title]||melodies["Jingle Bells (instrumental demo)"];const ctx=new C();let t=ctx.currentTime+.05;notes.forEach((hz,n)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.11,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.3);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.32);t+=.32;});setTimeout(()=>ctx.close(),6000);}catch{document.getElementById("musicPreviewHint").textContent="Pratinjau audio tidak didukung browser ini.";}});
+document.getElementById("orderForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ const $=id=>document.getElementById(id);
+ const val=id=>$(id).value.trim();
+ const design=document.querySelector('input[name="design"]:checked');
+ if(!design){alert("Silakan pilih desain terlebih dahulu.");return;}
+ const button=$("submitOrder"),message=$("formMsg");
+ button.disabled=true;button.textContent="MENYIMPAN PESANAN…";message.hidden=false;message.textContent="Sedang menyimpan pesanan Anda.";
+ let giftDetails;try{giftDetails=/natal/i.test(val("category"))?collectGiftDetails():{gift_bank_name:"",gift_bank_account_number:"",gift_bank_owner:"",gift_ewallet_name:"",gift_ewallet_number:"",gift_ewallet_owner:"",gift_qris_image_url:"",gift_whatsapp_number:""};}catch(e){message.hidden=false;message.textContent=e.message;button.disabled=false;button.textContent="KIRIM PESANAN";return;}
+ const packageTier=val("packageTier");const packagePrice={basic:25000,premium:50000,exclusive:100000}[packageTier];const order={...giftDetails,package_tier:packageTier,package_price:packagePrice,product_type:val("category"),design_name:design.value,purchaser_name:val("customer"),purchaser_whatsapp:val("phone"),event_title:val("title"),event_date:val("date"),event_time:val("time"),venue:val("venue"),invitation_text:val("details"),extra_notes:val("notes"),website:val("website"),music_choice_type:val("musicChoice"),music_catalog_id:val("musicCatalog"),custom_music_url:val("customMusicUrl"),music_rights_confirmed:$("musicRights").checked};
+ try{
+  const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(order)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(data.error||"Pesanan belum dapat disimpan. Silakan coba lagi nanti.");
+  const record=data.order||{},ref=record.id||"tercatat";
+  const manageLink=record.recipient_management_token?location.origin+"/kelola-penerima.html?token="+encodeURIComponent(record.recipient_management_token):"";
+  message.textContent="Pesanan berhasil disimpan. Nomor pesanan: "+ref+". Link pengelolaan penerima akan aktif setelah pesanan disetujui. Anda akan diarahkan ke WhatsApp KITAKANIKAH.";
+  const text=["Halo KITAKANIKAH, pesanan saya sudah dikirim melalui website.","Nomor pesanan: "+ref,"Nama pemesan: "+order.purchaser_name,"Jenis produk: "+order.product_type,"Paket: "+order.package_tier.toUpperCase()+" (Rp"+order.package_price.toLocaleString("id-ID")+")","Desain: "+order.design_name,"Pilihan backsound: "+(order.music_choice_type==="none"?"Tanpa backsound":order.music_choice_type==="catalog"?(catalog.music.find(m=>m.id===order.music_catalog_id)?.title||"Katalog"):"Lagu sendiri"),...(manageLink?["Link pengelolaan penerima (simpan, aktif setelah pesanan disetujui): "+manageLink]:[]),"Mohon konfirmasi penerimaan pesanan dan panduan pengiriman lampiran."].join("\n");
+  setTimeout(()=>{window.location.href="https://wa.me/6282277859145?text="+encodeURIComponent(text);},700);
+ }catch(error){message.textContent=error.message;message.style.borderLeftColor="#b24a3c";button.disabled=false;button.textContent="KIRIM PESANAN";}
+});
+</script>
+</body>
+</html>
