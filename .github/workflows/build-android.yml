@@ -47,11 +47,11 @@ jobs:
       - name: Remove all conflicting default Capacitor launcher icons
         run: |
           set -e
-          find android/app/src/main/res -type f \\
-            \\( -name 'ic_launcher_foreground.xml' -o -name '$ic_launcher_foreground__0.xml' \\) -print -delete
-          if find android/app/src/main/res -type f \\
-            \\( -name 'ic_launcher_foreground.xml' -o -name '$ic_launcher_foreground__0.xml' \\) | grep -q .; then
-            echo "Default launcher foreground resource still exists"
+          find android/app/src/main/res -type f \( -name 'ic_launcher_foreground.xml' -o -name '$ic_launcher_foreground__0.xml' \) -print -delete
+          remaining=$(find android/app/src/main/res -type f \( -name 'ic_launcher_foreground.xml' -o -name '$ic_launcher_foreground__0.xml' \))
+          if [ -n "$remaining" ]; then
+            echo "Default launcher foreground resource still exists:"
+            echo "$remaining"
             exit 1
           fi
       - name: Generate Indonesiaku launcher icons
