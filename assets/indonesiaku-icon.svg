@@ -1,14 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#073b2b"/><stop offset="1" stop-color="#031f1a"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".5" stop-color="#d7a83b"/><stop offset="1" stop-color="#9b6b17"/></linearGradient></defs>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#073b2b"/><stop offset="1" stop-color="#031f1a"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".5" stop-color="#d7a83b"/><stop offset="1" stop-color="#9b6b17"/></linearGradient>
+</defs>
 <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
 <rect x="52" y="52" width="920" height="920" rx="185" fill="none" stroke="url(#gold)" stroke-width="24"/>
-<path d="M512 130 L512 215" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
-<path d="M512 215 L540 244 L512 273 L484 244 Z" fill="url(#gold)"/>
-<path d="M474 280 L550 280 L563 315 L461 315 Z" fill="url(#gold)"/>
-<path d="M486 315 L538 315 L556 630 L468 630 Z" fill="url(#gold)"/>
-<path d="M468 630 L556 630 L580 690 L444 690 Z" fill="url(#gold)"/>
-<path d="M438 690 L586 690 L612 730 L412 730 Z" fill="url(#gold)"/>
-<path d="M390 730 L634 730" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
-<text x="512" y="875" text-anchor="middle" font-family="Arial,sans-serif" font-size="190" font-weight="800" letter-spacing="8" fill="#ffffff">ID</text>
-<path d="M225 910 H799" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+<!-- Monas silhouette enlarged and centered in the Android adaptive-icon safe area -->
+<path d="M512 170 L512 250" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
+<path d="M512 238 L546 272 L512 306 L478 272 Z" fill="url(#gold)"/>
+<path d="M462 310 L562 310 L578 354 L446 354 Z" fill="url(#gold)"/>
+<path d="M474 354 L550 354 L572 675 L452 675 Z" fill="url(#gold)"/>
+<path d="M452 675 L572 675 L602 730 L422 730 Z" fill="url(#gold)"/>
+<path d="M414 730 L610 730 L638 778 L386 778 Z" fill="url(#gold)"/>
+<path d="M366 786 H658" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
+<text x="512" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="104" font-weight="800" letter-spacing="12" fill="#ffffff">ID</text>
 </svg>
