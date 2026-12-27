@@ -47,31 +47,26 @@ jobs:
       - name: Remove all conflicting default Capacitor launcher icons
         run: |
           set -e
-          find android/app/src/main/res -type f \( -name 'ic_launcher_foreground.xml' -o -name '$ic_launcher_foreground__0.xml' \) -print -delete
-          remaining=$(find android/app/src/main/res -type f \( -name 'ic_launcher_foreground.xml' -o -name '$ic_launcher_foreground__0.xml' \))
-          if [ -n "$remaining" ]; then
-            echo "Default launcher foreground resource still exists:"
-            echo "$remaining"
-            exit 1
-          fi
+          # Capacitor may leave density-qualified foreground resources that override our custom adaptive icon.
+          find android/app/src/main/res -type f \\( -name 'ic_launcher_foreground*' -o -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \\) -print -delete
+          find android/app/src/main/res -type f -name 'ic_launcher_foreground*' -print -quit | grep -q . && { echo "Conflicting foreground icon remains"; exit 1; } || true
       - name: Generate Indonesiaku launcher icons
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick
+          sudo apt-get install -y librsvg2-bin
           set -e
           for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             density="${spec%%:*}"
             pixels="${spec##*:}"
             dir="android/app/src/main/res/mipmap-${density}"
             mkdir -p "$dir"
-            convert -background none assets/indonesiaku-icon.svg -resize "${pixels}x${pixels}" "$dir/ic_launcher.png"
+            rsvg-convert -w "$pixels" -h "$pixels" assets/indonesiaku-icon.svg > "$dir/ic_launcher.png"
             cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
           done
-          # Android 8+ prefers adaptive icons; explicitly replace those too.
           mkdir -p android/app/src/main/res/mipmap-anydpi-v26
           mkdir -p android/app/src/main/res/drawable-nodpi
           mkdir -p android/app/src/main/res/values
-          convert -background none assets/indonesiaku-icon.svg -resize 380x380 -gravity center -extent 432x432 android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
+          rsvg-convert -w 432 -h 432 assets/indonesiaku-icon.svg > android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources>
             <color name="ic_launcher_background">#052D22</color>
@@ -84,6 +79,19 @@ jobs:
           </adaptive-icon>
           EOF
           cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          # Fail the build if generated launcher PNGs do not contain the Monas/gold palette.
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for path in [Path("android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"), Path("android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png")]:
+              im = Image.open(path).convert("RGB")
+              colors = im.getcolors(maxcolors=1000000) or []
+              gold = sum(n for n, (r,g,b) in colors if r > 130 and g > 85 and b < 150 and r > g)
+              green = sum(n for n, (r,g,b) in colors if g > r and g > b and g < 150)
+              if gold < 100 or green < 100:
+                  raise SystemExit(f"Icon palette check failed for {path}: gold={gold}, green={green}")
+              print(f"Verified custom icon palette: {path}; gold={gold}, green={green}")
+          PY
       - name: Build debug APK
         working-directory: android
         run: ./gradlew clean assembleDebug
