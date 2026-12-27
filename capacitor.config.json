@@ -1,0 +1,6 @@
+{
+  "appId": "id.indonesiaku.app",
+  "appName": "Indonesiaku",
+  "webDir": "www",
+  "server": { "url": "https://portal.indonesiaku.workers.dev", "cleartext": false, "allowNavigation": ["portal.indonesiaku.workers.dev"] }
+}
