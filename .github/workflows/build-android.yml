@@ -48,8 +48,8 @@ jobs:
         run: |
           set -e
           # Capacitor may leave density-qualified foreground resources that override our custom adaptive icon.
-          find android/app/src/main/res -type f \\( -name 'ic_launcher_foreground*' -o -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \\) -print -delete
-          find android/app/src/main/res -type f -name 'ic_launcher_foreground*' -print -quit | grep -q . && { echo "Conflicting foreground icon remains"; exit 1; } || true
+          find android/app/src/main/res -type f \( -name 'ic_launcher_foreground*' -o -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \) -print -delete
+          if find android/app/src/main/res -type f -name 'ic_launcher_foreground*' -print -quit | grep -q .; then echo "Conflicting foreground icon remains"; exit 1; fi
       - name: Generate Indonesiaku launcher icons
         run: |
           sudo apt-get update
