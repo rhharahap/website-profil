@@ -44,6 +44,15 @@ jobs:
           grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
           test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+      - name: Remove conflicting default Capacitor launcher foreground
+        run: |
+          set -e
+          # Capacitor creates an anydpi XML foreground that takes precedence over our PNG.
+          # Remove both generated variants so the adaptive icon uses our Indonesiaku PNG.
+          rm -f android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/drawable-anydpi-v24/\$ic_launcher_foreground__0.xml
+          test ! -e android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
+          test ! -e android/app/src/main/res/drawable-anydpi-v24/\$ic_launcher_foreground__0.xml
       - name: Generate Indonesiaku launcher icons
         run: |
           sudo apt-get update
