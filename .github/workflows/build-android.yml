@@ -23,6 +23,26 @@ jobs:
         run: npx cap add android
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Force Indonesiaku app icon in Android manifest
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          start = s.index("<application")
+          end = s.index(">", start)
+          tag = s[start:end]
+          import re
+          tag = re.sub(r'\\s+android:icon="[^"]*"', '', tag)
+          tag = re.sub(r'\\s+android:roundIcon="[^"]*"', '', tag)
+          tag += ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"'
+          s = s[:start] + tag + s[end:]
+          p.write_text(s)
+          print(p.read_text())
+          PY
+          grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
+          test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
       - name: Generate Indonesiaku launcher icons
         run: |
           sudo apt-get update
